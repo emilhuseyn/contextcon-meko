@@ -61,8 +61,8 @@ is scored, so a correction can only help later repositories, as a human review w
 
 | | Baseline (no Meko) | Meko |
 |---|---|---|
-| Handbook | the whole handbook (5 files) in every call | `context_search`: the 4 passages that match this decision |
-| Lessons | every lesson so far, a shared blackboard in every call | `context_search`: the 3 lessons that match |
+| Handbook | the whole handbook (5 files) in every call | `context_search` over the knowledge base, with the decision phrased as the policy question: up to 4 passages |
+| Lessons | every lesson so far, a shared blackboard in every call | `context_search` over shared memory: up to 3 lessons that match the code |
 | Handoffs | upstream agents' outputs for the repository, as a shared transcript in every call | read back from the upstream agent's Meko conversation (`conversation_get`) |
 | Decision record | local log | a turn in the agent's Meko conversation: input, output, reasoning, plan, metadata; Meko adds the call trace |
 | Prompts | local log | Meko artifact per decision (`artifact_put`), for replay |
@@ -77,12 +77,12 @@ Same model, same instructions, same task text, temperature 0, JSON-schema output
 |---|---|---|
 | Datapack | one per run (`pindesk-<run>`) | isolates a run's knowledge, memory and traces |
 | Knowledge base (`knowledgebase_upload_document`) | the handbook | agents get the policy passages that matter for a decision instead of the whole policy |
-| `context_search` | before every model call | one call returns handbook passages and lessons; Meko logs it in the decision trace |
+| `context_search` | twice before every model call: knowledge base, then memory | the agent gets only the passages and lessons that fit; Meko logs both searches in the decision trace |
 | Shared memory (`memory_add`, `memory_search`) | Curator writes, every agent reads | a correction made on one repository helps every agent on the next |
 | Collective memory (`memory_promote`) | lessons confirmed in two repositories | confirmed lessons join the knowledge base for all agents |
 | Conversations and turns (`conversation_create`, `conversation_add_message`) | one conversation per agent per repository, one turn per decision | the decision trace: reasoning, plan, metadata (tokens, latency, retrieved ids, evidence), and Meko's own record of the calls made before the turn |
 | Handoffs (`conversation_get`) | Verifier reads Scout, Reviewer reads Verifier | the record an auditor reads is the record the next agent acted on |
-| Artifacts (`artifact_put`, `artifact_get`) | every prompt, every checkpoint | replay a decision exactly; resume a stopped run |
+| Artifacts (`artifact_put`, `artifact_get`) | every prompt, every checkpoint | replay a decision exactly (with or without the lessons: `pindesk replay`, `pindesk ablate`); resume a stopped run |
 | REST trace data (`/datapacks/:id/conversations/:cid`) | `pindesk audit`, `pindesk explain` | the audit report and explain pages are built from what Meko recorded |
 | Context Gaps (`/datapacks/:id/questions`) | Meko web UI | searches Meko answered poorly, visible per run |
 

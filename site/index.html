@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'><title>PinDesk</title><style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:1100px;margin:32px auto;
+padding:0 20px;color:#1f2328}h1{font-size:30px}h2{margin-top:36px;border-bottom:1px solid #d1d9e0;padding-bottom:6px}
+table{border-collapse:collapse;margin:12px 0;font-size:14px}td,th{border:1px solid #d1d9e0;padding:6px 10px;
+text-align:left;vertical-align:top}th{background:#f6f8fa}code{font-size:13px;background:#f6f8fa;padding:1px 4px;
+border-radius:4px}pre{background:#f6f8fa;padding:10px;border-radius:6px;overflow-x:auto}img{max-width:100%}.big{font-size:22px}.m{color:#0969da}.cards{display:flex;gap:14px;
+flex-wrap:wrap}.card{border:1px solid #d1d9e0;border-radius:8px;padding:14px 18px;min-width:200px}
+.card b{display:block;font-size:26px}</style></head><body><h1>PinDesk</h1><p class=big>Four agents audit how open-source builds download binaries, and remember
+    what the maintainer taught them. <b class=m>Meko</b> is the context layer: knowledge base, shared and collective
+    memory, conversations with decision traces, artifacts. A YugabyteDB ledger holds every decision.</p>
+    <div class=cards><div class=card>Fewer tokens with Meko<b>66.8%</b></div><div class=card>Tokens per task<b>35,013 → 11,640</b></div><div class=card>Problem-site F1<b>0.922 → 0.914</b></div><div class=card>Runs × tasks per mode<b>3 × 21</b></div></div>
+    <h2>Look at the output</h2><ul>
+    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, 3 seeds each)</li>
+    <li><a href="audit.html">Audit report for run meko-s1</a>, built from Meko trace data and the YugabyteDB
+    ledger</li>
+    <li><a href="ablation.html">What the team's lessons changed</a>: every decision that used a lesson from Meko's
+    shared memory, replayed without it</li>
+    <li>Explain this decision (plain language, one page each):<ul>
+    <li><a href="explain/alertmanager_verify_Makefile.common_402.html">alertmanager verify Makefile.common 402</a></li><li><a href="explain/alertmanager_verify_Makefile.common_415.html">alertmanager verify Makefile.common 415</a></li><li><a href="explain/argocd-operator_verify_Makefile_125.html">argocd-operator verify Makefile 125</a></li><li><a href="explain/golang_verify_1.26_bookworm_Dockerfile_50.html">golang verify 1.26 bookworm Dockerfile 50</a></li><li><a href="explain/gonka_curate.html">gonka curate</a></li><li><a href="explain/gonka_verify_decentralized-api_Makefile_153.html">gonka verify decentralized-api Makefile 153</a></li><li><a href="explain/gonka_verify_inference-chain_Makefile_91.html">gonka verify inference-chain Makefile 91</a></li><li><a href="explain/juno_verify_Dockerfile_36.html">juno verify Dockerfile 36</a></li><li><a href="explain/node_exporter_review.html">node exporter review</a></li><li><a href="explain/osmosis_verify_Dockerfile_34.html">osmosis verify Dockerfile 34</a></li><li><a href="explain/postgres_verify_16_bookworm_Dockerfile_48.html">postgres verify 16 bookworm Dockerfile 48</a></li><li><a href="explain/prometheus_scout_Makefile.common.html">prometheus scout Makefile.common</a></li><li><a href="explain/prometheus_verify_Makefile.common_402.html">prometheus verify Makefile.common 402</a></li>
+    </ul></li>
+    <li><a href="PinDesk-slides.pdf">Slides (PDF)</a></li>
+    <li>Source, setup and architecture: <a href="https://github.com/emilhuseyn/contextcon-meko">
+    github.com/emilhuseyn/contextcon-meko</a></li></ul>
+    <h2>Tokens by scale</h2><img src="tokens-by-scale.png" alt="Cumulative tokens by repositories audited">
+    <p>Everything here was generated from the measured runs in the repository's <code>runs/</code> folder.</p></body></html>

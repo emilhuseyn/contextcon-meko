@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why PinDesk decided: osmosis:verify:Dockerfile:34</title>
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;
+color:#1f2328} h1{font-size:24px;margin:0 0 6px} .sub{color:#59636e;margin:0 0 28px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#59636e;margin:30px 0 8px}
+.answer{font-size:18px;padding:14px 18px;border-radius:8px;background:#f6f8fa;border-left:5px solid
+#9a6700}
+pre{background:#f6f8fa;padding:12px;border-radius:6px;overflow-x:auto;font-size:12.5px;line-height:1.45}
+li{margin:4px 0} code{font-size:13px} .muted{color:#59636e;font-size:13px}
+</style></head><body>
+<h1>Why did PinDesk decide this?</h1>
+<p class="sub">Run <code>meko-s1</code> · decision <code>osmosis:verify:Dockerfile:34</code> · verifier agent</p>
+<h2>The question</h2><p>When <b>osmosis-labs/osmosis</b> builds, line 34 of <code>Dockerfile</code> downloads a file from the internet. Does the build check that it got the right file?</p>
+<h2>The answer</h2><div class="answer"><b>Only weakly.</b> The build checks the file against a checksum list that it downloads from the same place as the file. Whoever can replace the file can replace the list too, so a swapped file would pass.</div>
+<p>The agent's own words: “Checksum is fetched from same origin, but not pinned to repo”</p>
+<p>Evidence line: <code>Dockerfile:34</code></p>
+<h2>Was it right?</h2><p>The maintainer's review agrees.</p>
+<h2>What the agent looked at</h2>
+<pre>  29|     --mount=type=cache,target=/root/go/pkg/mod \
+  30|     go mod download
+  31| 
+  32| # Cosmwasm - Download correct libwasmvm version
+  33| RUN ARCH=$(uname -m) &amp;&amp; WASMVM_VERSION=$(go list -m github.com/CosmWasm/wasmvm/v2 | sed &#x27;s/.* //&#x27;) &amp;&amp; \
+<mark style="background:#fff8c5">  34|     wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \</mark>
+  35|     -O /lib/libwasmvm_muslc.$ARCH.a &amp;&amp; \
+  36|     # verify checksum
+  37|     wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/checksums.txt -O /tmp/checksums.txt &amp;&amp; \
+  38|     sha256sum /lib/libwasmvm_muslc.$ARCH.a | grep $(cat /tmp/checksums.txt | grep libwasmvm_muslc.$ARCH | cut -d &#x27; &#x27; -f 1) 
+  39| 
+  40| # Copy the remaining files
+  41| COPY . .</pre>
+<p class="muted">Source: <a href="https://github.com/osmosis-labs/osmosis/blob/56a701a596bc81d14a34bf387e57fe057eb9995a/Dockerfile#L34">https://github.com/osmosis-labs/osmosis/blob/56a701a596bc81d14a34bf387e57fe057eb9995a/Dockerfile#L34</a></p>
+<h2>What it knew from the team (Meko)</h2>
+<ul><li>Handbook: 01-policy &gt; The three classes</li><li>Handbook: 03-weak-checks &gt; SAME_ORIGIN: the expected hash is downloaded too</li><li>Handbook: 02-pinned-idioms &gt; Detached signatures with a pinned key</li>
+<li>Lesson: a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`</li></ul>
+<h2>What happened, step by step</h2><ol><li>Searched the handbook in Meko (706 ms): 3 passages matched.</li><li>Searched the team's shared memory in Meko (121 ms): 1 lessons matched.</li><li>Gave the agent the best 3 handbook passages and 1 lessons.</li><li>Asked the model <code>qwen/qwen3-4b</code> (1,177 tokens in, 46 out, 0.8 s).</li><li>Saved the exact prompt in Meko as an artifact (<code>5caadf13bb9c</code>), so the decision can be replayed.</li><li>Recorded the decision as turn <code>ea7c29e04b00</code> in the verifier's Meko conversation, with its reasoning and plan.</li></ol>
+<p class="muted">Plan recorded with the decision: search Meko (knowledge base + shared memory) for the rules and lessons that fit → read lines 29-41 of Dockerfile → look up where its variables are set → classify: SAME_ORIGIN, evidence Dockerfile:34</p>
+<p class="muted">Replay it: <code>py -m pindesk replay meko-s1 osmosis:verify:Dockerfile:34</code> (add
+<code>--without-memory</code> to see the answer without the team's lessons).</p>
+</body></html>

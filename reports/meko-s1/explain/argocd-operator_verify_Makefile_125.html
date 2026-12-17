@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why PinDesk decided: argocd-operator:verify:Makefile:125</title>
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;
+color:#1f2328} h1{font-size:24px;margin:0 0 6px} .sub{color:#59636e;margin:0 0 28px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:#59636e;margin:30px 0 8px}
+.answer{font-size:18px;padding:14px 18px;border-radius:8px;background:#f6f8fa;border-left:5px solid
+#cf222e}
+pre{background:#f6f8fa;padding:12px;border-radius:6px;overflow-x:auto;font-size:12.5px;line-height:1.45}
+li{margin:4px 0} code{font-size:13px} .muted{color:#59636e;font-size:13px}
+</style></head><body>
+<h1>Why did PinDesk decide this?</h1>
+<p class="sub">Run <code>meko-s1</code> · decision <code>argocd-operator:verify:Makefile:125</code> · verifier agent</p>
+<h2>The question</h2><p>When <b>argoproj-labs/argocd-operator</b> builds, line 125 of <code>Makefile</code> downloads a file from the internet. Does the build check that it got the right file?</p>
+<h2>The answer</h2><div class="answer"><b>No, it is not checked.</b> The build uses the downloaded file without checking it. If the file on the server were replaced, the build would use the replacement without noticing.</div>
+<p>The agent's own words: “The line downloads a YAML file without checking its contents against a hash or signature.”</p>
+
+<h2>Was it right?</h2><p>The maintainer's review agrees.</p>
+<h2>What the agent looked at</h2>
+<pre> 120| vet: ## Run go vet against code.
+ 121| 	go vet ./...
+ 122| 
+ 123| get-image-updater-crd: ## Download Image Updater CRD.
+ 124| 	@echo &quot;downloading image updater crd&quot;
+<mark style="background:#fff8c5"> 125| 	@curl -sSLo config/crd/bases/argocd-image-updater.argoproj.io_imageupdaters.yaml https://raw.githubusercontent.com/argoproj-labs/argocd-image-updater/master/config/crd/bases/argocd-image-updater.argoproj.io_imageupdaters.yaml</mark>
+ 126| 
+ 127| 
+ 128| # Exclude E2E tests from the list of unit test packages</pre>
+<p class="muted">Source: <a href="https://github.com/argoproj-labs/argocd-operator/blob/41eb8405a317624695bcd15c7df37836619e6ac8/Makefile#L125">https://github.com/argoproj-labs/argocd-operator/blob/41eb8405a317624695bcd15c7df37836619e6ac8/Makefile#L125</a></p>
+<h2>What it knew from the team (Meko)</h2>
+<ul><li>Handbook: 03-weak-checks &gt; SAME_ORIGIN: the expected hash is downloaded too</li><li>Handbook: 01-policy &gt; The three classes</li><li>Handbook: 02-pinned-idioms &gt; Dockerfile ADD --checksum</li><li>Handbook: 02-pinned-idioms &gt; Detached signatures with a pinned key</li>
+<li>Lesson: a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f &quot;${version_url}&quot; \`</li><li>Lesson: a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o &quot;$$archive&quot; &#x27;$(WASMVM_STATIC_LINUX_X64_URL)&#x27;; \`</li><li>Lesson: a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`</li></ul>
+<h2>What happened, step by step</h2><ol><li>Searched the handbook in Meko (618 ms): 7 passages matched.</li><li>Searched the team's shared memory in Meko (52 ms): 3 lessons matched.</li><li>Gave the agent the best 4 handbook passages and 3 lessons.</li><li>Asked the model <code>qwen/qwen3-4b</code> (1,281 tokens in, 41 out, 0.8 s).</li><li>Saved the exact prompt in Meko as an artifact (<code>abde9037b57a</code>), so the decision can be replayed.</li><li>Recorded the decision as turn <code>2822d317f2f0</code> in the verifier's Meko conversation, with its reasoning and plan.</li></ol>
+<p class="muted">Plan recorded with the decision: search Meko (knowledge base + shared memory) for the rules and lessons that fit → read lines 120-128 of Makefile → look up where its variables are set → classify: NONE</p>
+<p class="muted">Replay it: <code>py -m pindesk replay meko-s1 argocd-operator:verify:Makefile:125</code> (add
+<code>--without-memory</code> to see the answer without the team's lessons).</p>
+</body></html>

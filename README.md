@@ -51,6 +51,7 @@ Architecture and every Meko feature used: [docs/ARCHITECTURE.md](docs/ARCHITECTU
 | `py -m pindesk audit <run>` | `reports/<run>/AUDIT.md`: verdicts, every finding with its reason, fix, the Meko context it used and its trace, lessons and where they were reused, trace completeness. Built from Meko's REST trace data and SQL over the YugabyteDB ledger. |
 | `py -m pindesk explain <run> <decision>` | one decision as a plain-language page a non-engineer can follow in two minutes |
 | `py -m pindesk replay <run> <decision> [--without-memory]` | re-asks the model with the exact recorded prompt (a Meko artifact), or without the team's lessons; the replay is recorded as a Meko turn |
+| `py -m pindesk ablate <run>` | replays every Scout and Verifier decision that used team lessons, without them, and scores both answers against the labels: `reports/<run>/ABLATION.md` |
 | `py -m pindesk run ... --stop-after N`, then `--resume` | stops a run, then continues it from the checkpoint artifact in its Meko orchestrator conversation |
 | Meko web UI, `http://127.0.0.1:7777` | each agent's conversations, every decision's trace (searches, memories seen, reasoning, plan), memories, collective memory, Context Gaps |
 

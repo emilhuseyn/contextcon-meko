@@ -242,14 +242,14 @@ def s_race(mv: Movie, D: dict) -> None:
             for i, t in enumerate(tasks[:k]):
                 y = 175 + i * 36
                 d.text((x0, y), f"{i + 1:2d} {t['repo_id'][:20]:20s}", font=MONO_S, fill=TEXT)
-                bw = int(520 * t["total_tokens"] / maxv)
+                bw = int(400 * t["total_tokens"] / maxv)
                 d.rectangle((x0 + 300, y + 6, x0 + 300 + bw, y + 26), fill=color)
                 d.text((x0 + 310 + bw, y + 2), f"{t['total_tokens'] / 1000:.1f}k", font=MONO_S, fill=DIM)
                 ev = [x["action"] for x in t.get("lessons", [])]
                 if ev:
                     tag = ("+lesson" if "added" in ev else "") + (" ↑collective" if "promoted" in ev else "")
-                    d.text((x0 + 760, y + 2), tag.strip(), font=MONO_S, fill=PURPLE)
-        mv.add(img, 1.4 if k < n else 4)
+                    d.text((x0 + 790, y + 2), tag.strip(), font=MONO_S, fill=PURPLE)
+        mv.add(img, 1.0 if k < n else 4)
 
 
 def s_results(mv: Movie, D: dict) -> None:
@@ -315,22 +315,65 @@ def s_terminal(mv: Movie, name: str, title: str, caption: str, scene: str, secon
         for part in textwrap.wrap(ln, 128) or [""]:
             if y > 860:
                 break
-            col = (GREEN if "PASS" in part or "same" in part and "true" in part else
-                   RED if "simulated crash" in part or "false" in part else
+            col = (GREEN if "same answer" in part else
+                   RED if "simulated crash" in part or "DIFFERENT" in part else
                    BLUE if part.startswith(("$", "resume", ">")) else TEXT)
             d.text((90, y), part, font=MONO_S, fill=col)
             y += 28
     mv.add(img, seconds)
 
 
+def s_ablation(mv: Movie, D: dict) -> None:
+    sums = []
+    for r in ("meko-s1", "meko-s2", "meko-s3"):
+        p = ROOT / "reports" / r / "ablation.json"
+        if p.exists():
+            sums.append(json.loads(p.read_text(encoding="utf-8"))["summary"])
+    if not sums:
+        print("missing ablation")
+        return
+    img, d = base("Counterfactual replay: every Scout and Verifier decision that used team lessons was asked again from "
+                  "its Meko prompt artifact without them. Same model, temperature 0, scored against the labels.",
+                  "Did the shared memory matter?")
+    heads = ["Run", "Replayed", "Changed", "Lessons fixed it", "Lessons broke it", "Right with / without"]
+    xs = [100, 420, 680, 920, 1220, 1500]
+    for x, h in zip(xs, heads):
+        d.text((x, 130), h, font=UI_B, fill=DIM)
+    tot = {k: 0 for k in ("replayed", "changed", "helped", "hurt", "right_with", "right_without")}
+    for i, sm in enumerate(sums):
+        y = 200 + i * 70
+        vals = [sm["run"], str(sm["replayed"]), str(sm["changed"]), str(sm["helped"]), str(sm["hurt"]),
+                f"{sm['right_with']} / {sm['right_without']}"]
+        for k in tot:
+            tot[k] += sm[k]
+        for j, (x, v) in enumerate(zip(xs, vals)):
+            d.text((x, y), v, font=UI_M, fill=GREEN if j == 3 else RED if j == 4 else TEXT)
+    y = 200 + len(sums) * 70 + 20
+    d.line((100, y - 10, 1820, y - 10), fill=BORDER, width=2)
+    vals = ["all", str(tot["replayed"]), str(tot["changed"]), str(tot["helped"]), str(tot["hurt"]),
+            f"{tot['right_with']} / {tot['right_without']}"]
+    for j, (x, v) in enumerate(zip(xs, vals)):
+        d.text((x, y), v, font=UI_B, fill=GREEN if j == 3 else RED if j == 4 else TEXT)
+    d.text((100, y + 110), f"The maintainer's corrections, remembered in Meko, fixed {tot['helped']} answers and broke "
+                           f"{tot['hurt']}.", font=UI_L, fill=MEKO_C)
+    d.text((100, y + 180), "Each replay is recorded as an auditor turn in Meko; per-decision detail in "
+                           "reports/<run>/ABLATION.md.", font=UI_S, fill=DIM)
+    mv.add(img, 14)
+
+
 def s_close(mv: Movie, D: dict) -> None:
     a = D["agg"]
     red = (1 - a["meko"]["sum_tokens"] / a["baseline"]["sum_tokens"]) * 100
+    sums = [json.loads(p.read_text(encoding="utf-8"))["summary"]
+            for p in sorted((ROOT / "reports").glob("meko-s*/ablation.json"))]
+    abl = (sum(x["helped"] for x in sums), sum(x["hurt"] for x in sums))
     img, d = base()
     center(d, 0, W, 260, "PinDesk", UI_XL)
-    lines = [f"{red:.1f}% fewer tokens over {a['meko']['tasks']} repository audits, quality within the noise",
+    lines = [f"{red:.1f}% fewer tokens over {a['meko']['tasks']} repository audits; problem-site F1 "
+             f"{a['baseline']['problem_f1']:.3f} vs {a['meko']['problem_f1']:.3f}",
              "every decision a Meko turn: reasoning, plan, retrieved context, call trace, prompt artifact",
-             "lessons shared by all four agents, promoted to collective memory when confirmed",
+             f"lessons shared by all four agents: replayed without them, {abl[0]} answers get worse and {abl[1]} "
+             "get better",
              "audit report, explain page, replay and resume, built from Meko's trace data",
              "",
              "github.com/emilhuseyn/contextcon-meko   ·   py -m pindesk run --mode meko --seed 1"]
@@ -351,20 +394,27 @@ def main(frames: str, out: str) -> None:
     s_chart(mv, D)
     s_shot(mv, "meko-trace.png", "Meko's web UI, unchanged: a Verifier decision with its trace: the context_search "
            "it made, the lessons it saw on the memory map, its reasoning and plan.", "Decision trace in Meko", 16)
-    s_shot(mv, "meko-memories.png", "The lessons the Curator wrote, shared by all four agents; the ones confirmed in "
-           "two repositories were promoted to the datapack's collective memory.", "Shared and collective memory", 12)
+    s_shot(mv, "meko-memories.png", "The lessons the Curator wrote from the maintainer's corrections, in Meko's shared "
+           "memory: every agent's context_search can return them.", "Shared memory", 10)
+    s_shot(mv, "meko-collective.png", "A lesson that a second repository teaches again, or confirms, is promoted with "
+           "memory_promote to the datapack's collective memory and becomes part of its knowledge.",
+           "Collective memory", 9)
+    s_ablation(mv, D)
     s_shot(mv, "explain-top.png", "pindesk explain: one decision in plain language for a non-engineer, built from "
            "the Meko turn and the prompt artifact.", "Explain this decision", 14)
     s_shot(mv, "explain-bottom.png", "What the agent looked at, what it took from the team's memory, and each step "
            "Meko recorded, with timings.", "Explain this decision", 12)
     s_shot(mv, "audit.png", "pindesk audit: the audit report, generated from Meko's trace data and SQL over the "
-           "YugabyteDB ledger. Every decision has a trace; 0 missing.", "Audit report", 12)
+           "YugabyteDB ledger. 155 decisions, every one with a Meko trace, 0 missing.", "Audit report", 12)
+    s_shot(mv, "audit-finding.png", "Each unsafe download with the Verifier's reason, the Reviewer's fix, what Meko "
+           "supplied, and the trace to open, so an auditor can check every finding.", "Audit report", 12)
     s_terminal(mv, "resume.txt", "terminal: stop a run, then resume it from its Meko checkpoint",
-               "A run stopped after 5 repositories picks up from the checkpoint artifact in its Meko orchestrator "
-               "conversation, with its shared memory intact.", "Resume", 12)
+               "A run stopped after 4 repositories picks up from the checkpoint artifact in its Meko orchestrator "
+               "conversation, with its shared memory and promotion state intact.", "Resume", 12)
     s_terminal(mv, "replay.txt", "terminal: replay a recorded decision from its prompt artifact",
-               "Replay re-asks the model with the exact recorded prompt, or without the team's lessons, to show "
-               "what a memory changed.", "Replay", 12)
+               "Replay re-asks the model with the exact recorded prompt. Without the team's lessons (the first was "
+               "learned from the maintainer's correction on mysqld_exporter) the Verifier gets this line wrong.",
+               "Replay", 14)
     s_terminal(mv, "ledger.txt", "terminal: SQL over the YugabyteDB ledger",
                "Every run in YSQL: decisions joined to their Meko turns, sites with the maintainer's labels, lessons.",
                "YugabyteDB ledger", 10)

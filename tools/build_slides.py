@@ -20,6 +20,24 @@ from pindesk import corpus  # noqa: E402
 e = html.escape
 
 
+def ablation_slide() -> str:
+    sums = [json.loads(p.read_text(encoding="utf-8"))["summary"]
+            for p in sorted((ROOT / "reports").glob("meko-s*/ablation.json"))]
+    if not sums:
+        return "<h1>Shared memory</h1><p>(run <code>pindesk ablate</code>)</p>"
+    rows = "".join(f"<tr><td>{e(x['run'])}</td><td>{x['replayed']}</td><td>{x['changed']}</td>"
+                   f"<td class=m>{x['helped']}</td><td>{x['hurt']}</td><td>{x['right_with']} / {x['right_without']}"
+                   f"</td></tr>" for x in sums)
+    h = sum(x["helped"] for x in sums)
+    k = sum(x["hurt"] for x in sums)
+    return (f"""<h1>Did the shared memory matter?</h1><p>Every Scout and Verifier decision that used team lessons
+    was asked again from its Meko prompt artifact without them (same model, temperature 0).</p>
+    <table><tr><th>Run</th><th>Replayed</th><th>Changed</th><th class=m>Lessons fixed it</th><th>Lessons broke it
+    </th><th>Right with / without</th></tr>{rows}</table>
+    <p class=big>The maintainer's corrections, remembered in Meko, fixed <b class=m>{h}</b> answers and broke {k}.
+    </p>""")
+
+
 def main() -> None:
     rows = json.loads((ROOT / "docs" / "results.json").read_text(encoding="utf-8"))
     A = {}
@@ -86,6 +104,7 @@ def main() -> None:
         <p class=big><b class=m>{red:.1f}% fewer tokens</b> · same model, prompts, task text, temperature 0, same
         repository orders</p>""",
         """<h1>Reduction at different scales</h1><img src="tokens-by-scale.png">""",
+        ablation_slide(),
         """<h1>Auditability</h1><ul><li>every decision is a Meko turn: input, output, reasoning, plan, metadata
         (tokens, latency, evidence, retrieved passages and memory ids), plus Meko's call trace</li>
         <li><code>pindesk audit &lt;run&gt;</code>: report from Meko trace data and SQL over the YugabyteDB ledger;
@@ -93,6 +112,8 @@ def main() -> None:
         <li><code>pindesk explain &lt;run&gt; &lt;decision&gt;</code>: one decision in plain language for a
         non-engineer</li>
         <li><code>pindesk replay … [--without-memory]</code>: re-ask the model from the prompt artifact</li>
+        <li><code>pindesk ablate &lt;run&gt;</code>: replay every decision that used team lessons without them, scored
+        against the labels</li>
         <li><code>pindesk run … --resume</code>: continue a stopped run from its Meko checkpoint</li></ul>""",
         """<h1>Methodology, in short</h1><ul><li>Same agents, instructions, task text, model (qwen3-4b, LM Studio),
         temperature 0, JSON-schema outputs; only the context provider differs</li>

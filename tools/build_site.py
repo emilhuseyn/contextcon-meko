@@ -29,7 +29,14 @@ def md_to_html(md: str) -> str:
     out, lines, i = [], md.splitlines(), 0
     while i < len(lines):
         ln = lines[i]
-        if ln.startswith("#"):
+        if ln.strip().startswith("```"):
+            body = []
+            i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                body.append(lines[i].strip())
+                i += 1
+            out.append("<pre><code>" + e("\n".join(body)) + "</code></pre>")
+        elif ln.startswith("#"):
             n = len(ln) - len(ln.lstrip("#"))
             out.append(f"<h{n}>{inline(ln[n:].strip())}</h{n}>")
         elif ln.startswith("|"):
@@ -63,7 +70,7 @@ CSS = """body{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-wid
 padding:0 20px;color:#1f2328}h1{font-size:30px}h2{margin-top:36px;border-bottom:1px solid #d1d9e0;padding-bottom:6px}
 table{border-collapse:collapse;margin:12px 0;font-size:14px}td,th{border:1px solid #d1d9e0;padding:6px 10px;
 text-align:left;vertical-align:top}th{background:#f6f8fa}code{font-size:13px;background:#f6f8fa;padding:1px 4px;
-border-radius:4px}img{max-width:100%}.big{font-size:22px}.m{color:#0969da}.cards{display:flex;gap:14px;
+border-radius:4px}pre{background:#f6f8fa;padding:10px;border-radius:6px;overflow-x:auto}img{max-width:100%}.big{font-size:22px}.m{color:#0969da}.cards{display:flex;gap:14px;
 flex-wrap:wrap}.card{border:1px solid #d1d9e0;border-radius:8px;padding:14px 18px;min-width:200px}
 .card b{display:block;font-size:26px}"""
 
@@ -96,6 +103,10 @@ def main(run_id: str) -> None:
                           (re.sub(r"[^\w.-]+", "_", m.group(1)) + ".html")).exists() else f"`{m.group(0)[1:-1]}`",
                       audit_md)
     (SITE / "audit.html").write_text(page(f"PinDesk audit report {run_id}", md_to_html(audit_md)), encoding="utf-8")
+    abl = ROOT / "reports" / run_id / "ABLATION.md"
+    if abl.exists():
+        (SITE / "ablation.html").write_text(page(f"PinDesk lessons replay {run_id}",
+                                                 md_to_html(abl.read_text(encoding="utf-8"))), encoding="utf-8")
     explains = sorted((ROOT / "reports" / run_id / "explain").glob("*.html"))
     for p in explains:
         shutil.copy(p, SITE / "explain" / p.name)
@@ -112,6 +123,8 @@ def main(run_id: str) -> None:
     <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, 3 seeds each)</li>
     <li><a href="audit.html">Audit report for run {e(run_id)}</a>, built from Meko trace data and the YugabyteDB
     ledger</li>
+    <li><a href="ablation.html">What the team's lessons changed</a>: every decision that used a lesson from Meko's
+    shared memory, replayed without it</li>
     <li>Explain this decision (plain language, one page each):<ul>
     {''.join(f'<li><a href="explain/{e(p.name)}">{e(p.stem.replace("_", " "))}</a></li>' for p in explains)}
     </ul></li>

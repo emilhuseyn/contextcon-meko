@@ -144,10 +144,13 @@ def report(run_id: str, out: str | None = None) -> Path:
         lines.append(f"- Verifier: {why}." + (f" Evidence `{md.get('evidence')}`." if md.get("evidence") else ""))
         rv = _fix_for(fixes.get(rid, []), by_did, rid, path, line)
         if rv:
-            lines.append(f"- Fix (Reviewer): {rv}")
+            head, _, rest = rv.strip().partition("\n")
+            lines.append(f"- Fix (Reviewer): {head.strip()}")
+            if rest.strip():
+                lines += ["", "  ```sh"] + [f"  {x}" for x in rest.strip().splitlines()] + ["  ```", ""]
         lines.append(f"- Maintainer: {'agrees' if ok == 't' else f'disagrees, label {lab}'}")
         if refs:
-            lines.append(f"- Context from Meko: {', '.join(refs.get('kb_sections') or []) or 'no handbook excerpt'}; "
+            lines.append(f"- Context from Meko: {', '.join(dict.fromkeys(refs.get('kb_sections') or [])) or 'no handbook excerpt'}; "
                          f"{len(refs.get('memories') or [])} team lessons")
         if t:
             lines.append(f"- Trace: turn `{t['message_id']}` in conversation `{t['conversation_id']}`; "
@@ -157,11 +160,14 @@ def report(run_id: str, out: str | None = None) -> Path:
 
     lines += ["## What the team learned", "",
               "Lessons the Curator wrote from the maintainer's corrections, and the later decisions whose Meko search "
-              "returned them.", "", "| After | Action | Lesson | Returned to later decisions |", "|---|---|---|---|"]
+              "returned them (as a shared memory, or after promotion as a collective-memory passage). A lesson is "
+              "promoted when a second repository teaches it again or confirms it.", "", "| After | Action | Lesson | Returned to later decisions |", "|---|---|---|---|"]
     for rid, idx, action, mid, text in q("SELECT repo_id, task_idx, action, memory_id, text FROM lessons "
                                          "WHERE run_id = :run ORDER BY task_idx;"):
+        cond = [f"memories LIKE {ledger._lit('%' + mid + '%')}"] if mid else []
+        cond.append(f"kb_sections LIKE {ledger._lit('%collective memory): ' + text[:60].replace('%', '') + '%')}")
         used = q(f"SELECT count(*) FROM decisions WHERE run_id = :run AND task_idx > {int(idx)} "
-                 f"AND memories LIKE {ledger._lit('%' + mid + '%')};")[0][0] if mid else "0"
+                 f"AND ({' OR '.join(cond)});")[0][0]
         lines.append(f"| {rid} | {action} | {text[:160].replace('|', '/')} | {used} |")
 
     acc = q("""SELECT count(*), count(*) FILTER (WHERE correct) FROM sites WHERE run_id = :run;""")[0]
@@ -239,25 +245,65 @@ def explain(run_id: str, did: str, out: str | None = None) -> Path:
                  f"The maintainer's review disagrees: the right answer is {e(label.get('verify') or 'not a download')}"
                  f" ({e(label.get('note', ''))}).")
         link = repo.url(path, line)
+    elif agent == "scout":
+        path = did.split(":", 2)[2]
+        what = e(t.get("input") or "")
+        verdict = e(out_j.get("why") or t.get("reasoning") or "")
+        ids = dict(re.findall(r"^(C\d+): line (\d+):", prompt["user"], flags=re.M))
+        said = {int(ids[x["id"]]): bool(x.get("download")) for x in out_j.get("sites", []) if x.get("id") in ids}
+        ok = [ln for ln, d in said.items() if (lab.get(f"{repo.id}|{path}|{ln}") or {}).get("download") == d]
+        bad = sorted(set(said) - set(ok))
+        maint = (f"The maintainer's labels agree on {len(ok)} of {len(said)} candidate lines"
+                 + (f"; they disagree on line {', '.join(map(str, bad))}." if bad else "."))
+        link = repo.url(path)
+    elif agent == "reviewer":
+        what = e(t.get("input") or "")
+        verdict = e(t.get("reasoning") or "")
+        rows = [v for k, v in lab.items() if k.startswith(f"{repo.id}|") and v["download"]]
+        right = "NO_DOWNLOADS" if not rows else "PASS" if all(v["verify"] == "PINNED" for v in rows) else "FAIL"
+        got = md.get("verdict") or out_j.get("verdict")
+        maint = (f"The verdict is {e(str(got))}; from the maintainer's labels it is {right}: "
+                 + ("agrees." if got == right else "disagrees."))
+        link = f"https://github.com/{repo.repo}/tree/{repo.sha}"
     else:
         what = e(t.get("input") or "")
         verdict = e(t.get("reasoning") or "")
-        maint, link = "", repo.url(repo.files[0])
+        maint = ("The Curator does not decide about code: it turns the maintainer's corrections into lessons, and "
+                 "the next repositories show whether they help (see the audit report).")
+        link = f"https://github.com/{repo.repo}/tree/{repo.sha}"
     calls = t.get("calls") or []
-    steps = []
+    steps, searched = [], False
     for c in calls:
         if c["tool"] == "context_search":
-            steps.append(f"Searched the team's knowledge in Meko ({c['ms']} ms): {c.get('kb_n', 0)} handbook passages "
-                         f"and {c.get('memory_n', 0)} lessons matched; the best {len(sections)} passages and "
-                         f"{len(lessons)} lessons were given to the agent.")
+            if c.get("kb_n") or not c.get("memory_n"):
+                steps.append(f"Searched the handbook in Meko ({c['ms']} ms): {c.get('kb_n', 0)} passages matched.")
+            else:
+                steps.append(f"Searched the team's shared memory in Meko ({c['ms']} ms): {c.get('memory_n', 0)} "
+                             "lessons matched.")
+            searched = True
         elif c["tool"] == "artifact_put":
             steps.append(f"Saved the exact prompt in Meko as an artifact (<code>{e(md['prompt_artifact'][:12])}</code>), "
                          "so the decision can be replayed.")
+        elif c["tool"] == "memory_search":
+            steps.append(f"Searched the team's shared memory for similar lessons ({c['ms']} ms)." if not any(
+                "similar lessons" in x for x in steps) else
+                f"Checked whether the new lesson is already in shared memory ({c['ms']} ms).")
+        elif c["tool"] == "memory_add":
+            steps.append(f"Added a new lesson to the team's shared memory in Meko ({c['ms']} ms).")
+        elif c["tool"] == "memory_promote":
+            steps.append(f"Promoted a lesson confirmed by another repository to collective memory ({c['ms']} ms).")
         else:
             steps.append(f"{e(c['tool'])} ({c['ms']} ms)")
-    steps.insert(1 if steps else 0, f"Asked the model <code>{e(md.get('model', ''))}</code> "
-                                    f"({md.get('prompt_tokens', 0):,} tokens in, {md.get('completion_tokens', 0)} out, "
-                                    f"{md.get('latency_ms', 0) / 1000:.1f} s).")
+    at = max((i + 1 for i, c in enumerate(calls) if c["tool"] == "context_search"), default=0)
+    if agent == "curator" and calls and calls[0]["tool"] == "memory_search":
+        at = 1
+    model_step = (f"Asked the model <code>{e(md.get('model', ''))}</code> "
+                  f"({md.get('prompt_tokens', 0):,} tokens in, {md.get('completion_tokens', 0)} out, "
+                  f"{md.get('latency_ms', 0) / 1000:.1f} s).")
+    if searched:
+        steps.insert(at, f"Gave the agent the best {len(sections)} handbook passages and {len(lessons)} lessons.")
+        at += 1
+    steps.insert(at, model_step)
     steps.append(f"Recorded the decision as turn <code>{e(t['message_id'][:12])}</code> in the {e(agent)}'s Meko "
                  f"conversation, with its reasoning and plan.")
     doc = f"""<!DOCTYPE html>
@@ -278,12 +324,12 @@ li{{margin:4px 0}} code{{font-size:13px}} .muted{{color:#59636e;font-size:13px}}
 <h2>The answer</h2><div class="answer">{verdict}</div>
 <p>The agent's own words: “{e(out_j.get('why', '') or t.get('reasoning', ''))}”</p>
 {f'<p>Evidence line: <code>{e(md.get("evidence", ""))}</code></p>' if md.get('evidence') else ''}
-<h2>Was it right?</h2><p>{maint or 'Not a per-line decision; see the audit report.'}</p>
+<h2>Was it right?</h2><p>{maint}</p>
 <h2>What the agent looked at</h2>
 <pre>{_mark(e(code.group(1) if code else prompt['user'][:2500]), md.get('line'))}</pre>
 <p class="muted">Source: <a href="{e(link)}">{e(link)}</a></p>
 <h2>What it knew from the team (Meko)</h2>
-<ul>{''.join(f'<li>Handbook: {e(s)}</li>' for s in sections) or '<li>No handbook passage</li>'}
+<ul>{''.join(f'<li>Collective memory: {e(s.split(": ", 1)[1])}</li>' if s.startswith('team lesson') else f'<li>Handbook: {e(s)}</li>' for s in dict.fromkeys(sections)) or '<li>No handbook passage</li>'}
 {''.join(f'<li>Lesson: {e(x[:300])}</li>' for x in lessons if x and not x.startswith('(none'))}</ul>
 <h2>What happened, step by step</h2><ol>{''.join(f'<li>{s}</li>' for s in steps)}</ol>
 <p class="muted">Plan recorded with the decision: {e(' → '.join(t.get('plan') or []))}</p>
@@ -305,7 +351,17 @@ def _mark(code: str, line) -> str:
 
 
 # ---- replay -------------------------------------------------------------------------------------------------
-def replay(run_id: str, did: str, without_memory: bool = False) -> dict:
+def _say(core, agent: str) -> str:
+    if agent == "scout":
+        return "download sites at lines " + ", ".join(map(str, core)) if core else "no download sites"
+    if agent == "verifier":
+        return f"class {core}"
+    if agent == "reviewer":
+        return f"verdict {core}"
+    return core[:100]
+
+
+def replay(run_id: str, did: str, without_memory: bool = False, as_json: bool = False) -> dict:
     m = Meko()
     dp, t, row = _decision(m, run_id, did)
     md = _md(t)
@@ -330,7 +386,22 @@ def replay(run_id: str, did: str, without_memory: bool = False) -> dict:
            {"replay_of": did, "original_message_id": t["message_id"], "without_memory": without_memory,
             "same": res["same"], "prompt_tokens": call.prompt_tokens},
            f"{run_id}:replay:{did}:{int(without_memory)}:{int(time.time())}")
-    print(json.dumps(res, indent=1, ensure_ascii=False))
+    if as_json:
+        print(json.dumps(res, indent=1, ensure_ascii=False))
+        return res
+    lessons = [x[2:] for x in _section_of(prompt["system"], "Team lessons").splitlines() if x.startswith("- ")]
+    print(f"decision     {did}")
+    print(f"recorded as  turn {t['message_id'][:12]} in the {agent}'s Meko conversation; "
+          f"prompt artifact {md['prompt_artifact'][:12]}")
+    if without_memory:
+        print(f"prompt       {call.prompt_tokens:,} tokens, the recorded prompt minus {len(lessons)} team lessons:")
+        for x in lessons:
+            print(f"               - {x[:110]}")
+    else:
+        print(f"prompt       {call.prompt_tokens:,} tokens, exactly as recorded")
+    print(f"recorded     {_say(_core(before, agent, prompt['user']), agent)}")
+    print(f"replayed     {_say(_core(call.output, agent, prompt['user']), agent)}")
+    print(f"result       {'same answer' if res['same'] else 'DIFFERENT answer'}; logged as an auditor turn in Meko")
     return res
 
 
@@ -345,3 +416,99 @@ def _core(o: dict, agent: str, user: str = ""):
     if agent == "reviewer":
         return o.get("verdict")
     return json.dumps(o, sort_keys=True)
+
+
+# ---- what did the lessons change? ---------------------------------------------------------------------------
+def _right(agent: str, did: str, core, lab: dict):
+    if agent == "verifier":
+        rid, _, path, line = did.split(":", 3)
+        return core == ((lab.get(f"{rid}|{path}|{line}") or {}).get("verify") or None)
+    rid, _, path = did.split(":", 2)
+    return core == sorted(int(k.split("|")[2]) for k, v in lab.items()
+                          if k.startswith(f"{rid}|{path}|") and v["download"])
+
+
+def ablate(run_id: str) -> Path:
+    """Replay every Scout and Verifier decision that had team lessons in its prompt, without them, and compare."""
+    m = Meko()
+    lab = corpus.labels()
+    rows = [json.loads(x) for x in (ROOT / "runs" / run_id / "calls.jsonl").read_text(encoding="utf-8").splitlines()]
+    res = []
+    for r in rows:
+        if r["agent"] not in ("scout", "verifier"):
+            continue
+        did = r["decision_id"]
+        dp, t, _ = _decision(m, run_id, did)
+        md = _md(t)
+        prompt = json.loads(m.get_artifact(dp, t["conversation_id"], r["agent"], md["prompt_artifact"]))
+        lessons = [x[2:] for x in _section_of(prompt["system"], "Team lessons").splitlines() if x.startswith("- ")]
+        if not lessons:
+            continue
+        system = re.sub(r"## Team lessons[^\n]*\n.*?(?=\n## |\n\nAnswer with one JSON object only\.)", "",
+                        prompt["system"], flags=re.S)
+        call = llm.chat(system, prompt["user"], agents.SCHEMA[r["agent"]], agents.MAX_TOKENS[r["agent"]], r["agent"])
+        with_ = _core(json.loads(t["output"]), r["agent"], prompt["user"])
+        without = _core(call.output, r["agent"], prompt["user"])
+        res.append({"decision_id": did, "agent": r["agent"], "task_idx": r.get("task_idx"), "with": with_,
+                    "without": without, "right_with": _right(r["agent"], did, with_, lab),
+                    "right_without": _right(r["agent"], did, without, lab), "lessons": lessons,
+                    "prompt_tokens_with": md.get("prompt_tokens"), "prompt_tokens_without": call.prompt_tokens,
+                    "message_id": t["message_id"]})
+        print(f"{did}: {'same' if with_ == without else 'CHANGED'}", flush=True)
+    changed = [x for x in res if x["with"] != x["without"]]
+    helped = [x for x in changed if x["right_with"] and not x["right_without"]]
+    hurt = [x for x in changed if x["right_without"] and not x["right_with"]]
+    cost = sum(x["prompt_tokens_with"] - x["prompt_tokens_without"] for x in res)
+    summary = {"run": run_id, "replayed": len(res), "changed": len(changed), "helped": len(helped),
+               "hurt": len(hurt), "neither": len(changed) - len(helped) - len(hurt),
+               "right_with": sum(x["right_with"] for x in res), "right_without": sum(x["right_without"] for x in res),
+               "lesson_tokens": cost}
+    out_dir = REPORTS / run_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "ablation.json").write_text(json.dumps({"summary": summary, "decisions": res}, indent=1,
+                                                      ensure_ascii=False), encoding="utf-8")
+    fmt = lambda v: "not a download" if v is None else ", ".join(map(str, v)) if isinstance(v, list) else str(v)  # noqa
+    lines = [f"# What the team's lessons changed: run `{run_id}`", "",
+             f"Every Scout and Verifier decision whose prompt carried lessons from Meko's shared memory "
+             f"({len(res)} decisions) was asked again with the exact recorded prompt (a Meko artifact) minus the "
+             "lessons, with the same model at temperature 0. Answers are compared with the maintainer's labels.", "",
+             "| | Decisions |", "|---|---|",
+             f"| Replayed without lessons | {len(res)} |",
+             f"| Answer changed | {len(changed)} |",
+             f"| Lessons made it right (wrong without them) | {len(helped)} |",
+             f"| Lessons made it wrong (right without them) | {len(hurt)} |",
+             f"| Changed, wrong both ways | {summary['neither']} |",
+             f"| Right with lessons / without | {summary['right_with']} / {summary['right_without']} |",
+             f"| Prompt tokens the lessons cost, in total | {cost:,} |", "",
+             "## Decisions the lessons changed", "",
+             "| Decision | With lessons | Without | Right answer | Lessons in the prompt |", "|---|---|---|---|---|"]
+    for x in changed:
+        rid = x["decision_id"].split(":")[0]
+        if x["agent"] == "verifier":
+            _, _, path, line = x["decision_id"].split(":", 3)
+            right = (lab.get(f"{rid}|{path}|{line}") or {}).get("verify") or "not a download"
+        else:
+            path = x["decision_id"].split(":", 2)[2]
+            right = fmt(sorted(int(k.split("|")[2]) for k, v in lab.items()
+                               if k.startswith(f"{rid}|{path}|") and v["download"]))
+        mark = " ✓" if x["right_with"] else ""
+        mark2 = " ✓" if x["right_without"] else ""
+        ls = "<br>".join(e[:90].replace("|", "/") for e in x["lessons"])
+        lines.append(f"| `{x['decision_id']}` | {fmt(x['with'])}{mark} | {fmt(x['without'])}{mark2} | {right} | {ls} |")
+    lines += ["", "Scout answers list the candidate lines it called download sites. ✓ marks agreement with the "
+              "maintainer's labels. Reproduce: `py -m pindesk ablate " + run_id + "`.", ""]
+    path = out_dir / "ABLATION.md"
+    path.write_text("\n".join(lines), encoding="utf-8")
+    dp = _datapack(m, run_id)
+    conv = m.conversation(dp, "auditor", f"{run_id}:replays", f"Replays of run {run_id}",
+                          {"run": run_id, "stage": "auditor"}, run_id)
+    h = m.put_artifact(dp, conv, "auditor", f"ablation-{run_id}.json",
+                       json.dumps({"summary": summary, "decisions": res}, ensure_ascii=False).encode(),
+                       "application/json")
+    m.turn(dp, conv, "auditor", f"Replay every decision of {run_id} that used team lessons, without them",
+           json.dumps(summary), f"lessons changed {len(changed)} of {len(res)} answers: {len(helped)} for the better, "
+           f"{len(hurt)} for the worse", ["read each prompt artifact", "drop the team lessons", "ask the same model",
+                                          "compare with the recorded answer and the labels"],
+           {"ablation": summary, "artifact": h}, f"{run_id}:ablation:{int(time.time())}")
+    print(json.dumps(summary))
+    return path

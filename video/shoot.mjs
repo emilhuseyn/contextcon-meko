@@ -2,7 +2,7 @@
 // Starts a headless Edge or Chrome with its own empty profile, follows a shot list, saves PNGs.
 // Usage: node video/shoot.mjs shots.json        (Node 22+, for the built-in WebSocket)
 // shots.json: [{"url": "...", "out": "video/shots/x.png", "click": ["Decision trace"], "wait": 2500,
-//               "scroll": 0, "width": 1920, "height": 1080}]
+//               "eval": "document.body.style.zoom = 1.5", "scroll": 0, "width": 1920, "height": 1080}]
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -62,6 +62,10 @@ try {
     for (const c of shot.click || []) {
       await send("Runtime.evaluate", { expression: clickText(c) });
       await sleep(900);
+    }
+    if (shot.eval) {
+      await send("Runtime.evaluate", { expression: shot.eval });
+      await sleep(600);
     }
     if (shot.scroll) {
       await send("Runtime.evaluate", { expression: `(document.querySelector('main') || document.scrollingElement)` +

@@ -1,0 +1,46 @@
+{
+  "run_id": "meko-resume-demo",
+  "mode": "meko",
+  "seed": 4,
+  "order": [
+    "node_exporter",
+    "blackbox_exporter",
+    "osmosis",
+    "neutron",
+    "mysqld_exporter",
+    "prometheus",
+    "alertmanager",
+    "juno"
+  ],
+  "model": "qwen/qwen3-4b",
+  "price_in_per_m": 3.0,
+  "price_out_per_m": 15.0,
+  "started": "2026-12-17T18:05:05",
+  "setup": {
+    "datapack_id": "61a51e86-29c8-4e49-8cd1-372ad95e41b1",
+    "orchestrator_conversation": "296004a31e2bd495ea37d901754b6107",
+    "handbook": [
+      {
+        "file": "01-policy.md",
+        "state": "completed"
+      },
+      {
+        "file": "02-pinned-idioms.md",
+        "state": "completed"
+      },
+      {
+        "file": "03-weak-checks.md",
+        "state": "completed"
+      },
+      {
+        "file": "04-not-downloads.md",
+        "state": "completed"
+      },
+      {
+        "file": "05-fix-templates.md",
+        "state": "completed"
+      }
+    ],
+    "setup_ms": 10472
+  }
+}

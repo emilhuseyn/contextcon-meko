@@ -1,0 +1,22 @@
+yugabyte=# -- Quality and tokens per mode, all measured runs
+mode     | runs | lines_right | lines | pct  | tokens 
+---------+------+-------------+-------+------+--------
+baseline | 3    | 354         | 393   | 90.1 | 2205810
+meko     | 3    | 342         | 393   | 87.0 | 733302 
+(2 rows)
+
+yugabyte=# -- Unsafe downloads found in run meko-s1, each joined to its Meko trace turn
+repo_id         | site                     | class | meko_turn    | tokens
+----------------+--------------------------+-------+--------------+-------
+alertmanager    | Makefile.common:402      | NONE  | 19f86ff2b865 | 1553  
+alertmanager    | Makefile.common:415      | NONE  | 397e22a9a6b0 | 1438  
+argocd-operator | build/util/Dockerfile:31 | NONE  | bc1c6b85636f | 1320  
+argocd-operator | build/util/Dockerfile:37 | NONE  | 838dd20f6f81 | 1250  
+argocd-operator | build/util/Dockerfile:41 | NONE  | 7455457dded3 | 1311  
+argocd-operator | Makefile:125             | NONE  | 2822d317f2f0 | 1281  
+argocd-operator | Makefile:344             | NONE  | b463f7ea223b | 1677  
+awx-operator    | Makefile:142             | NONE  | 4b0d931735fe | 1403  
+awx-operator    | Makefile:158             | NONE  | c934dd069b26 | 1352  
+awx-operator    | Makefile:174             | NONE  | fb0d0f2f4c7c | 1406  
+(10 rows)
+

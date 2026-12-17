@@ -1,0 +1,2270 @@
+{
+ "summary": {
+  "run": "meko-s1",
+  "replayed": 122,
+  "changed": 21,
+  "helped": 18,
+  "hurt": 3,
+  "neither": 0,
+  "right_with": 106,
+  "right_without": 91,
+  "lesson_tokens": 21591
+ },
+ "decisions": [
+  {
+   "decision_id": "osmosis:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 1,
+   "with": [
+    34
+   ],
+   "without": [
+    34
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1194,
+   "prompt_tokens_without": 1108,
+   "message_id": "d8cc92331bbdc93413d409c801b37156"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile.cosmovisor",
+   "agent": "scout",
+   "task_idx": 1,
+   "with": [
+    35
+   ],
+   "without": [
+    35
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1093,
+   "prompt_tokens_without": 1007,
+   "message_id": "5fcc0aa6363e553bf9a8c42d7cc64805"
+  },
+  {
+   "decision_id": "osmosis:scout:scripts/archivenode.bash",
+   "agent": "scout",
+   "task_idx": 1,
+   "with": [
+    24,
+    34
+   ],
+   "without": [
+    24,
+    34
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1405,
+   "prompt_tokens_without": 1319,
+   "message_id": "704376a82a24da93d767892303867b7d"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile:34",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1177,
+   "prompt_tokens_without": 1091,
+   "message_id": "ea7c29e04b00736c1b824d61b30f2377"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile.cosmovisor:35",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1332,
+   "prompt_tokens_without": 1246,
+   "message_id": "e69ac4d200e87363974bb631732a491d"
+  },
+  {
+   "decision_id": "osmosis:verify:scripts/archivenode.bash:24",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1395,
+   "prompt_tokens_without": 1309,
+   "message_id": "70bb829f6d93ba695a1dcb221b1b04b2"
+  },
+  {
+   "decision_id": "osmosis:verify:scripts/archivenode.bash:34",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1357,
+   "prompt_tokens_without": 1271,
+   "message_id": "75bcd93a60bcf2c9acab5372897f048f"
+  },
+  {
+   "decision_id": "vault-config-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "without": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2784,
+   "prompt_tokens_without": 2625,
+   "message_id": "7b9982c1cbc64b311107cc7c78f72a89"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:519",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1566,
+   "prompt_tokens_without": 1407,
+   "message_id": "2749f15fdfcf7e94b5296bc36e4c2670"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:553",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1629,
+   "prompt_tokens_without": 1470,
+   "message_id": "041552f5179ff74f018aee4a2cc4423c"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:719",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1525,
+   "prompt_tokens_without": 1366,
+   "message_id": "4156b9a6444478272a541593c86aece1"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:732",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1679,
+   "prompt_tokens_without": 1520,
+   "message_id": "5c0934e331ce90f9c109b530b2e13fff"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:747",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1561,
+   "prompt_tokens_without": 1402,
+   "message_id": "8ab1ab3003e3f471d4fa2bdae46a5a16"
+  },
+  {
+   "decision_id": "awx-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "without": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2039,
+   "prompt_tokens_without": 1880,
+   "message_id": "2a3719e623b85dfefeb74e013262dce0"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:142",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1403,
+   "prompt_tokens_without": 1244,
+   "message_id": "4b0d931735fe07af9e45cababd6e4ae8"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:158",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1352,
+   "prompt_tokens_without": 1193,
+   "message_id": "c934dd069b26377891ed91b622134807"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:174",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1406,
+   "prompt_tokens_without": 1247,
+   "message_id": "fb0d0f2f4c7cd96b842a0a89752d5630"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:206",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1470,
+   "prompt_tokens_without": 1311,
+   "message_id": "74c9ce77f4c98185519c520fe6fe4ad1"
+  },
+  {
+   "decision_id": "juno:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    36
+   ],
+   "without": [
+    36
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1357,
+   "prompt_tokens_without": 1198,
+   "message_id": "26348bd554bef76fe04a1d082e2f67ec"
+  },
+  {
+   "decision_id": "juno:scout:proto/Dockerfile",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1038,
+   "prompt_tokens_without": 879,
+   "message_id": "85691016f4ec7dfced7bfb1221de0b53"
+  },
+  {
+   "decision_id": "juno:scout:scripts/statesync.bash",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    14
+   ],
+   "without": [
+    14,
+    36
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1145,
+   "prompt_tokens_without": 986,
+   "message_id": "9815f1bc47050c65e9c1c89fec207bcc"
+  },
+  {
+   "decision_id": "juno:verify:Dockerfile:36",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1492,
+   "prompt_tokens_without": 1333,
+   "message_id": "bb23e1164f5aeac1f139dc28f96da56b"
+  },
+  {
+   "decision_id": "juno:verify:scripts/statesync.bash:14",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1234,
+   "prompt_tokens_without": 1075,
+   "message_id": "2906fd17962c60441ee3c99ea893ee86"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1106,
+   "prompt_tokens_without": 947,
+   "message_id": "331120890074df856a68d60bd1baa042"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile.builder",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    33
+   ],
+   "without": [
+    33
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1279,
+   "prompt_tokens_without": 1120,
+   "message_id": "2de7aee060ae41f96c77922faa7a9405"
+  },
+  {
+   "decision_id": "neutron:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    40
+   ],
+   "without": [
+    40,
+    69
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1350,
+   "prompt_tokens_without": 1191,
+   "message_id": "97c95a7696357d37375971c5ac2531b5"
+  },
+  {
+   "decision_id": "neutron:verify:Dockerfile.builder:33",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1262,
+   "prompt_tokens_without": 1103,
+   "message_id": "15ac58f29b5c73b7396f5a2745c8a5dd"
+  },
+  {
+   "decision_id": "neutron:verify:contrib/statesync.bash:40",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1289,
+   "prompt_tokens_without": 1130,
+   "message_id": "a2c76135fcf05386a1b3c6e2ba786f70"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    145
+   ],
+   "without": [
+    145
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1117,
+   "prompt_tokens_without": 958,
+   "message_id": "8b51ed346ff65a93738b67a64510afeb"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1375,
+   "prompt_tokens_without": 1216,
+   "message_id": "f71a5961e28210b907d013244a4afe93"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/check-go-mod-version.sh",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    11
+   ],
+   "without": [
+    11
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1321,
+   "prompt_tokens_without": 1162,
+   "message_id": "f5e8fa31be81e354e3a35a23d5202bb8"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/ui_release.sh",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    61
+   ],
+   "without": [
+    61
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1479,
+   "prompt_tokens_without": 1320,
+   "message_id": "80a26ea22bb52537f555dd2be42b9e2e"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile:145",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1429,
+   "prompt_tokens_without": 1270,
+   "message_id": "28543ce5f80eeb547d6150ce636db502"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1496,
+   "prompt_tokens_without": 1337,
+   "message_id": "41e198891032e56376418f20abed56f6"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1401,
+   "prompt_tokens_without": 1242,
+   "message_id": "364700812c60ac1cb48e9e49a89f8c12"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/check-go-mod-version.sh:11",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1268,
+   "prompt_tokens_without": 1109,
+   "message_id": "b633fb8f83151a74dba8ca3c7beca9d4"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/ui_release.sh:61",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1262,
+   "prompt_tokens_without": 1103,
+   "message_id": "ebecafe0d072a6692df16955eac89760"
+  },
+  {
+   "decision_id": "postgres:scout:16/bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    48
+   ],
+   "without": [
+    48,
+    49
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1622,
+   "prompt_tokens_without": 1463,
+   "message_id": "426e9c797d783bfae30e9b1b5907bc74"
+  },
+  {
+   "decision_id": "postgres:verify:16/bookworm/Dockerfile:48",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1510,
+   "prompt_tokens_without": 1416,
+   "message_id": "3a3cbf54811ca851675856222f4779bc"
+  },
+  {
+   "decision_id": "gonka:scout:inference-chain/Makefile",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "without": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 3716,
+   "prompt_tokens_without": 3540,
+   "message_id": "189062d7f4391708c5a2b99bfc39655d"
+  },
+  {
+   "decision_id": "gonka:scout:decentralized-api/Makefile",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    153
+   ],
+   "without": [
+    153
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1564,
+   "prompt_tokens_without": 1388,
+   "message_id": "367e52244a30dcb983f24b2c664011bd"
+  },
+  {
+   "decision_id": "gonka:scout:scripts/fetch-libwasmvm.sh",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    23,
+    27
+   ],
+   "without": [
+    23,
+    27
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1281,
+   "prompt_tokens_without": 1104,
+   "message_id": "3581169510c80217b9266c07138fa6a0"
+  },
+  {
+   "decision_id": "gonka:scout:devshard/Dockerfile.host",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1082,
+   "prompt_tokens_without": 988,
+   "message_id": "91ab1e8baa8c26a5b51bab7ae5512cd7"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:53",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1637,
+   "prompt_tokens_without": 1434,
+   "message_id": "f2b0df0d7d85c9480ab7817e64c12d63"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:91",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 2000,
+   "prompt_tokens_without": 1823,
+   "message_id": "4bdda2186de017a67005dc6701688df8"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:261",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2313,
+   "prompt_tokens_without": 2137,
+   "message_id": "5ccd84b0c09160235cb9921fb7adb87b"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:278",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2311,
+   "prompt_tokens_without": 2135,
+   "message_id": "52c5ea07c951e2ffc172885f92a75570"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:297",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2022,
+   "prompt_tokens_without": 1819,
+   "message_id": "51c8a4cfcc872c33f751b6994c74d516"
+  },
+  {
+   "decision_id": "gonka:verify:decentralized-api/Makefile:153",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 2005,
+   "prompt_tokens_without": 1828,
+   "message_id": "d4619114be127d4e81e329e2a3d84765"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:23",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1668,
+   "prompt_tokens_without": 1491,
+   "message_id": "8f58073d0b8925ff6c30679494c86bcb"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:27",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1705,
+   "prompt_tokens_without": 1528,
+   "message_id": "7704abdf3deca645e7f35485be81ee9d"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1428,
+   "prompt_tokens_without": 1220,
+   "message_id": "1d33d5a403cf1460721542b5d742b97b"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1166,
+   "prompt_tokens_without": 988,
+   "message_id": "dd4b25336e249f6c7a52b16c242e3377"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1540,
+   "prompt_tokens_without": 1341,
+   "message_id": "59e155a6e771002898dc2459aeb0411e"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1453,
+   "prompt_tokens_without": 1246,
+   "message_id": "1c8c147dc8374ad6e4a78be5decb4327"
+  },
+  {
+   "decision_id": "redis:scout:7.2/debian/Dockerfile",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    45,
+    79
+   ],
+   "without": [
+    44,
+    45,
+    79
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 4103,
+   "prompt_tokens_without": 3897,
+   "message_id": "070915a150c54ffcff6ee11caac40973"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:45",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 2686,
+   "prompt_tokens_without": 2483,
+   "message_id": "8ccac329a326019c8782333d30a1bce4"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:79",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 2600,
+   "prompt_tokens_without": 2405,
+   "message_id": "aa7fef3b533ccc2b86f0ace6c851707d"
+  },
+  {
+   "decision_id": "python:scout:3.12/slim-bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    63
+   ],
+   "without": [
+    63,
+    65
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 2253,
+   "prompt_tokens_without": 2047,
+   "message_id": "d52593ce37106042f153c2aa4651a974"
+  },
+  {
+   "decision_id": "python:verify:3.12/slim-bookworm/Dockerfile:63",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 2279,
+   "prompt_tokens_without": 2073,
+   "message_id": "bec1a00fbaaf8b994543a9d87fc6ac27"
+  },
+  {
+   "decision_id": "gaia:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    18
+   ],
+   "without": [
+    18
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1411,
+   "prompt_tokens_without": 1250,
+   "message_id": "f986239cc27b9dbca432e4b4989d9a8d"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/devtools/Makefile",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    80,
+    92,
+    99,
+    106
+   ],
+   "without": [
+    80,
+    92,
+    99,
+    106
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1976,
+   "prompt_tokens_without": 1777,
+   "message_id": "793e67eead9c33938b3bfa6f0b4cb8af"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/get_node.sh",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    8
+   ],
+   "without": [
+    8
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1188,
+   "prompt_tokens_without": 983,
+   "message_id": "1261979bce34ff313941a9993137749f"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    37
+   ],
+   "without": [
+    37,
+    59
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1219,
+   "prompt_tokens_without": 1014,
+   "message_id": "5b5183d81e5006dd4aad78438616077e"
+  },
+  {
+   "decision_id": "gaia:verify:Dockerfile:18",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1280,
+   "prompt_tokens_without": 1192,
+   "message_id": "7c403e7a92a4dab5dbe1ccd847254a93"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:80",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1382,
+   "prompt_tokens_without": 1175,
+   "message_id": "9c72e5d63bbcdcf6db2d29f29ac4e913"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:92",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1403,
+   "prompt_tokens_without": 1204,
+   "message_id": "54649a6d3c5f35223b12087e42571890"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:99",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1423,
+   "prompt_tokens_without": 1224,
+   "message_id": "2158d717105e081a6ad8dc9468807ad5"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:106",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1485,
+   "prompt_tokens_without": 1286,
+   "message_id": "72e70b3443cd200662ecb2abd20a70bd"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/get_node.sh:8",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1388,
+   "prompt_tokens_without": 1183,
+   "message_id": "cb60ffb3d0c7d43b06eb27c96ea5db4a"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/statesync.bash:37",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1233,
+   "prompt_tokens_without": 1048,
+   "message_id": "0f1dbfb3cc26629ad563677d76c0798f"
+  },
+  {
+   "decision_id": "kube-green:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [
+    332,
+    348
+   ],
+   "without": [
+    332,
+    348
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1541,
+   "prompt_tokens_without": 1346,
+   "message_id": "76451a3803498c29883d9e19dbb6ec15"
+  },
+  {
+   "decision_id": "kube-green:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1338,
+   "prompt_tokens_without": 1144,
+   "message_id": "10e54ef87fa575194b1398009eb98061"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:332",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1523,
+   "prompt_tokens_without": 1297,
+   "message_id": "264fd2a319063daedb9c0a3a2708eef9"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:348",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1381,
+   "prompt_tokens_without": 1186,
+   "message_id": "40037a39e065d8bd91a886ee36a98f71"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1239,
+   "prompt_tokens_without": 1036,
+   "message_id": "165b6d2680de86fd68870d80c77cf272"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1270,
+   "prompt_tokens_without": 1067,
+   "message_id": "5c7b5b3af258335344fb7de5de7c66d7"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1284,
+   "prompt_tokens_without": 1078,
+   "message_id": "851ab4752aacf30ec5c4b8506fba8c5f"
+  },
+  {
+   "decision_id": "blackbox_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`"
+   ],
+   "prompt_tokens_with": 1432,
+   "prompt_tokens_without": 1218,
+   "message_id": "6ebee6fcb00f7d282665fc10458973c6"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1539,
+   "prompt_tokens_without": 1339,
+   "message_id": "6ad40e1c2ca72bda6dec5d03748a6407"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1443,
+   "prompt_tokens_without": 1244,
+   "message_id": "9bc77f66763970f5b49397dd2bd286bf"
+  },
+  {
+   "decision_id": "argocd-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    125,
+    164,
+    344
+   ],
+   "without": [
+    125,
+    164,
+    344
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1928,
+   "prompt_tokens_without": 1731,
+   "message_id": "52969c854be8aa59075dbc85ef519396"
+  },
+  {
+   "decision_id": "argocd-operator:scout:build/util/Dockerfile",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    31,
+    37,
+    41
+   ],
+   "without": [
+    31,
+    37,
+    41
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`"
+   ],
+   "prompt_tokens_with": 1586,
+   "prompt_tokens_without": 1387,
+   "message_id": "1d42f60ec3e681771975d9e24dbd1fcb"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:125",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1281,
+   "prompt_tokens_without": 1076,
+   "message_id": "2822d317f2f0f36dfe6d80462bc84e5f"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:164",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1442,
+   "prompt_tokens_without": 1234,
+   "message_id": "55dc8a0c71b3c331add0a7a685e5e49d"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:344",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1677,
+   "prompt_tokens_without": 1500,
+   "message_id": "b463f7ea223bad447088da6d242bf743"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:31",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1320,
+   "prompt_tokens_without": 1100,
+   "message_id": "bc1c6b85636f36cccb9b4378427129a5"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:37",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1250,
+   "prompt_tokens_without": 1047,
+   "message_id": "838dd20f6f8148e9ce07659c86746d94"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:41",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1311,
+   "prompt_tokens_without": 1108,
+   "message_id": "7455457dded3b18b313317bc50a77218"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    315,
+    347
+   ],
+   "without": [
+    315,
+    347
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1719,
+   "prompt_tokens_without": 1526,
+   "message_id": "24ba67a6b4286767cf2a8bf4121c6c6e"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`",
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1356,
+   "prompt_tokens_without": 1146,
+   "message_id": "93680884061478d585f14610e7883db9"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:315",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1531,
+   "prompt_tokens_without": 1307,
+   "message_id": "ec5ff9847b4ce199a8d024a6f7f41338"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:347",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1574,
+   "prompt_tokens_without": 1381,
+   "message_id": "9e9697e97748dfc4359d5e75b91ad9d3"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1239,
+   "prompt_tokens_without": 1038,
+   "message_id": "8cd43d9e7de61fffecbd575ac9d46d89"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1270,
+   "prompt_tokens_without": 1069,
+   "message_id": "68b59ded304e2b73df51002d486da8ee"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1286,
+   "prompt_tokens_without": 1080,
+   "message_id": "ea92ad1fdfeb97b8e0b964c4b6de8f9d"
+  },
+  {
+   "decision_id": "alertmanager:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1432,
+   "prompt_tokens_without": 1216,
+   "message_id": "9828c63d09a3cccd3e7e16ad71547af1"
+  },
+  {
+   "decision_id": "alertmanager:scout:examples/ha/send_alerts.sh",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1806,
+   "prompt_tokens_without": 1628,
+   "message_id": "ff56fe96f528c70692859ea7f36a9073"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1553,
+   "prompt_tokens_without": 1337,
+   "message_id": "19f86ff2b8653abd276666888f7d9313"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrity. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1438,
+   "prompt_tokens_without": 1242,
+   "message_id": "397e22a9a6b025592a4091c8f7845580"
+  },
+  {
+   "decision_id": "golang:scout:1.26/bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 18,
+   "with": [
+    49,
+    50
+   ],
+   "without": [
+    49,
+    50
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2680,
+   "prompt_tokens_without": 2479,
+   "message_id": "bc16a96ca3aa67d3aac9e34ec9c82228"
+  },
+  {
+   "decision_id": "golang:verify:1.26/bookworm/Dockerfile:49",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2832,
+   "prompt_tokens_without": 2631,
+   "message_id": "1a39854a434d0c0a7d8001109f7da05f"
+  },
+  {
+   "decision_id": "golang:verify:1.26/bookworm/Dockerfile:50",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2788,
+   "prompt_tokens_without": 2587,
+   "message_id": "ee618a922cb560b9cab0fb785b198be2"
+  },
+  {
+   "decision_id": "stargaze:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    19,
+    20
+   ],
+   "without": [
+    19,
+    20
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1313,
+   "prompt_tokens_without": 1164,
+   "message_id": "1df920e8c1ad7c787583ba8866ff18dc"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/get-buf.sh",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    7
+   ],
+   "without": [
+    7
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1085,
+   "prompt_tokens_without": 893,
+   "message_id": "9918145dffed60aed442f6241bc9ff4e"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/proto-installer.sh",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    69,
+    81,
+    102,
+    151,
+    152,
+    154
+   ],
+   "without": [
+    69,
+    81,
+    102
+   ],
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1801,
+   "prompt_tokens_without": 1626,
+   "message_id": "439238c45bbc662ecceb79e659b24289"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:19",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1528,
+   "prompt_tokens_without": 1316,
+   "message_id": "6fd650f65de52a97a68d7a33c3c97835"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:20",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1673,
+   "prompt_tokens_without": 1461,
+   "message_id": "09dc7c649781227cd3097c4db9085b7c"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/get-buf.sh:7",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1262,
+   "prompt_tokens_without": 1070,
+   "message_id": "c641cf435f6e4e2d003d868cffd85331"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:69",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1531,
+   "prompt_tokens_without": 1356,
+   "message_id": "305b00432bbb803482d06711fad88610"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:81",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1378,
+   "prompt_tokens_without": 1177,
+   "message_id": "67ed491d8dec8ed135c3d861cc0590bc"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:102",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1557,
+   "prompt_tokens_without": 1382,
+   "message_id": "364d9ee0dd70cc63339df056bccc6798"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:151",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "wget downloading a signature file from a URL: not a download site. the line fetches a signature, not a binary download, for verification purposes. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1452,
+   "prompt_tokens_without": 1277,
+   "message_id": "48a0b71af4732c9fa13969d4f30f5ae0"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:152",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. Example: `wget https://github.com/cosmos/mainnet/raw/master/genesis/genesis.cosmoshub-4.json.gz`"
+   ],
+   "prompt_tokens_with": 1349,
+   "prompt_tokens_without": 1160,
+   "message_id": "2078ad693c8e30a7448b1c563c2a1c8c"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:154",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1303,
+   "prompt_tokens_without": 1175,
+   "message_id": "4255ea58c73305c0c0eeb5d727595bb4"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    149
+   ],
+   "without": [
+    149
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1111,
+   "prompt_tokens_without": 916,
+   "message_id": "2a45c9e876f4bdfd55719d55d016552e"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1700,
+   "prompt_tokens_without": 1495,
+   "message_id": "27312864f5a851ab4a96fc4ee87785c4"
+  },
+  {
+   "decision_id": "node_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "wget downloading a signature file from a URL: not a download site. the line fetches a signature, not a binary download, for verification purposes. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1166,
+   "prompt_tokens_without": 985,
+   "message_id": "ffbc842c3434937edb23a40c3c690de0"
+  },
+  {
+   "decision_id": "node_exporter:scout:end-to-end-test.sh",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [],
+   "without": [
+    318,
+    321
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1349,
+   "prompt_tokens_without": 1175,
+   "message_id": "9be58f0e160694b985d5538d84fc4a33"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile:149",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1567,
+   "prompt_tokens_without": 1343,
+   "message_id": "880c105cbb99b68f400fb3964a3849bc"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. the line downloads a binary from a GitHub release without expected hash. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1579,
+   "prompt_tokens_without": 1381,
+   "message_id": "529ccc0653b20b699bcad14b3d6ff4c5"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "wget downloading a signature file from a URL: not a download site. the line fetches a signature, not a binary download, for verification purposes. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for verification. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1424,
+   "prompt_tokens_without": 1243,
+   "message_id": "c35b03bd65342bf2d04be94271dc9e8e"
+  }
+ ]
+}

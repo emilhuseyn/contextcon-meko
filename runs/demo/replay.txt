@@ -1,0 +1,18 @@
+$ py -m pindesk replay meko-s1 alertmanager:verify:Makefile.common:415
+decision     alertmanager:verify:Makefile.common:415
+recorded as  turn 397e22a9a6b0 in the verifier's Meko conversation; prompt artifact 9b8590732b8a
+prompt       1,438 tokens, exactly as recorded
+recorded     class NONE
+replayed     class NONE
+result       same answer; logged as an auditor turn in Meko
+
+$ py -m pindesk replay meko-s1 alertmanager:verify:Makefile.common:415 --without-memory
+decision     alertmanager:verify:Makefile.common:415
+recorded as  turn 397e22a9a6b0 in the verifier's Meko conversation; prompt artifact 9b8590732b8a
+prompt       1,242 tokens, the recorded prompt minus 3 team lessons:
+               - a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line download
+               - curl downloading operator-sdk binary from GitHub release URL with no checksum: a download site, class NONE. th
+               - a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata,
+recorded     class NONE
+replayed     class SAME_ORIGIN
+result       DIFFERENT answer; logged as an auditor turn in Meko

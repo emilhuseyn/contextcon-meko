@@ -37,6 +37,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("run_id")
     p.add_argument("decision_id")
     p.add_argument("--without-memory", action="store_true", help="drop the shared-memory lessons first")
+    p.add_argument("--json", action="store_true", help="print the recorded and replayed outputs in full")
+
+    ab = sub.add_parser("ablate", help="replay every decision that used team lessons without them, and compare")
+    ab.add_argument("run_id")
 
     args = ap.parse_args(argv)
     if args.cmd == "run":
@@ -59,7 +63,10 @@ def main(argv: list[str] | None = None) -> int:
         audit.explain(args.run_id, args.decision_id, args.out)
     elif args.cmd == "replay":
         from . import audit
-        audit.replay(args.run_id, args.decision_id, args.without_memory)
+        audit.replay(args.run_id, args.decision_id, args.without_memory, args.json)
+    elif args.cmd == "ablate":
+        from . import audit
+        audit.ablate(args.run_id)
     return 0
 
 
