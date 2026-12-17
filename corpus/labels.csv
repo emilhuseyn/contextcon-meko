@@ -1,0 +1,132 @@
+id,path,line,download,verify,evidence,note
+prometheus,Makefile,145,y,NONE,,protoc zip fetched and unzipped with no checksum
+prometheus,Makefile.common,402,y,NONE,,promu tarball piped into tar with no checksum
+prometheus,Makefile.common,415,y,NONE,,golangci-lint install.sh fetched from a tag and piped to sh; the script itself is not checked
+prometheus,scripts/check-go-mod-version.sh,11,n,,,version list JSON (metadata)
+prometheus,scripts/check-go-mod-version.sh,24,n,,,call of a function that reads version metadata
+prometheus,scripts/ui_release.sh,61,n,,,download.json metadata lookup
+prometheus,scripts/ui_release.sh,111,n,,,call of a function that reads metadata
+gonka,inference-chain/Makefile,53,y,NONE,,darwin libwasmvm static library; no hash exists for it in the repo
+gonka,inference-chain/Makefile,84,n,,,checksum helper call on a cached file
+gonka,inference-chain/Makefile,91,y,PINNED,inference-chain/Makefile:93,expected hash comes from scripts/fetch-libwasmvm.sh LIBWASMVM_X64_SHA256 via WASMVM_STATIC_LINUX_X64_SHA256
+gonka,inference-chain/Makefile,92,n,,,checksum helper call
+gonka,inference-chain/Makefile,256,n,,,apk installs the curl package
+gonka,inference-chain/Makefile,261,y,NONE,,x86_64 libwasmvm fetched inside docker run; pinned hash exists but is not checked here
+gonka,inference-chain/Makefile,273,n,,,apk installs the curl package
+gonka,inference-chain/Makefile,278,y,NONE,,aarch64 libwasmvm fetched inside docker run with no check
+gonka,inference-chain/Makefile,297,y,NONE,,darwin libwasmvm fetched in build target with no check
+gonka,decentralized-api/Makefile,146,n,,,checksum helper call on a cached file
+gonka,decentralized-api/Makefile,153,y,PINNED,decentralized-api/Makefile:155,expected hash from scripts/fetch-libwasmvm.sh via WASMVM_STATIC_LINUX_X64_SHA256
+gonka,decentralized-api/Makefile,154,n,,,checksum helper call
+gonka,scripts/fetch-libwasmvm.sh,23,y,PINNED,scripts/fetch-libwasmvm.sh:24,sha256sum -c against LIBWASMVM_AARCH64_SHA256 literal on line 5
+gonka,scripts/fetch-libwasmvm.sh,27,y,PINNED,scripts/fetch-libwasmvm.sh:28,sha256sum -c against LIBWASMVM_X64_SHA256 literal on line 7
+golang,1.26/bookworm/Dockerfile,49,n,,,detached signature (verification material)
+golang,1.26/bookworm/Dockerfile,50,y,PINNED,1.26/bookworm/Dockerfile:51,per-arch sha256 literal checked with sha256sum -c plus gpg signature
+onepassword-operator,Makefile,315,y,NONE,,operator-sdk binary with no checksum (kubebuilder scaffold)
+onepassword-operator,Makefile,347,y,NONE,,opm binary with no checksum (kubebuilder scaffold)
+onepassword-operator,.devcontainer/post-install.sh,4,y,NONE,,kind latest binary with no checksum
+onepassword-operator,.devcontainer/post-install.sh,8,y,NONE,,kubebuilder latest binary with no checksum
+onepassword-operator,.devcontainer/post-install.sh,12,n,,,stable.txt version string (metadata)
+onepassword-operator,.devcontainer/post-install.sh,13,y,NONE,,kubectl binary with no checksum
+node_exporter,Makefile,149,y,NONE,,promtool tarball piped into tar with no checksum
+node_exporter,Makefile.common,170,n,,,go get (module checksums handled by go.sum)
+node_exporter,Makefile.common,402,y,NONE,,promu tarball piped into tar with no checksum
+node_exporter,Makefile.common,415,y,NONE,,golangci-lint install.sh piped to sh
+node_exporter,test_image.sh,11,n,,,local health check
+node_exporter,test_image.sh,36,n,,,call of a local health check function
+node_exporter,end-to-end-test.sh,316,n,,,command -v check
+node_exporter,end-to-end-test.sh,318,n,,,body of a local HTTP GET helper
+node_exporter,end-to-end-test.sh,319,n,,,command -v check
+node_exporter,end-to-end-test.sh,321,n,,,body of a local HTTP GET helper
+node_exporter,end-to-end-test.sh,323,n,,,error message
+node_exporter,end-to-end-test.sh,330,n,,,reads local metrics
+juno,Dockerfile,36,y,SAME_ORIGIN,Dockerfile:40,checked against checksums.txt fetched from the same release at build time
+juno,Dockerfile,39,n,,,checksum file (verification material)
+juno,proto/Dockerfile,21,n,,,apk installs the curl package
+juno,scripts/statesync.bash,14,y,NONE,,genesis tarball with no checksum
+juno,scripts/statesync.bash,20,n,,,RPC query
+juno,scripts/statesync.bash,22,n,,,RPC query
+juno,scripts/statesync.bash,36,n,,,chain registry JSON for peer list
+redis,7.2/debian/Dockerfile,29,n,,,apt installs the wget package
+redis,7.2/debian/Dockerfile,44,n,,,detached signature (verification material)
+redis,7.2/debian/Dockerfile,45,y,PINNED,7.2/debian/Dockerfile:46,per-arch sha256 literal with sha256sum -c plus gpg with pinned key fingerprint
+redis,7.2/debian/Dockerfile,69,n,,,apt installs the wget package
+redis,7.2/debian/Dockerfile,79,y,PINNED,7.2/debian/Dockerfile:80,REDIS_DOWNLOAD_SHA literal in ENV checked with sha256sum -c
+kube-green,Makefile,332,y,NONE,,operator-sdk binary with no checksum (kubebuilder scaffold)
+kube-green,Makefile,348,y,NONE,,opm binary with no checksum (kubebuilder scaffold)
+kube-green,.devcontainer/post-install.sh,4,y,NONE,,kind latest binary with no checksum
+kube-green,.devcontainer/post-install.sh,8,y,NONE,,kubebuilder latest binary with no checksum
+kube-green,.devcontainer/post-install.sh,12,n,,,stable.txt version string (metadata)
+kube-green,.devcontainer/post-install.sh,13,y,NONE,,kubectl binary with no checksum
+alertmanager,Makefile.common,402,y,NONE,,promu tarball piped into tar with no checksum
+alertmanager,Makefile.common,415,y,NONE,,golangci-lint install.sh piped to sh
+alertmanager,examples/ha/send_alerts.sh,65,n,,,POST to a local API
+alertmanager,examples/ha/send_alerts.sh,66,n,,,POST to a local API
+alertmanager,examples/ha/send_alerts.sh,67,n,,,POST to a local API
+neutron,Dockerfile,11,n,,,HEALTHCHECK
+neutron,Dockerfile.builder,33,y,SAME_ORIGIN,Dockerfile.builder:37,checked against checksums.txt fetched from the same release at build time
+neutron,Dockerfile.builder,36,n,,,checksum file (verification material)
+neutron,contrib/statesync.bash,40,y,NONE,,genesis JSON from a branch with no checksum
+neutron,contrib/statesync.bash,45,n,,,RPC query
+neutron,contrib/statesync.bash,47,n,,,RPC query
+neutron,contrib/statesync.bash,69,n,,,chain registry JSON for peer list
+python,3.12/slim-bookworm/Dockerfile,58,n,,,apt installs the wget package
+python,3.12/slim-bookworm/Dockerfile,63,y,PINNED,3.12/slim-bookworm/Dockerfile:64,PYTHON_SHA256 literal in ENV checked with sha256sum -c plus gpg with pinned GPG_KEY
+python,3.12/slim-bookworm/Dockerfile,65,n,,,detached signature (verification material)
+awx-operator,Makefile,142,y,NONE,,kustomize tarball piped into tar with no checksum
+awx-operator,Makefile,158,y,NONE,,ansible-operator binary with no checksum
+awx-operator,Makefile,174,y,NONE,,operator-sdk binary with no checksum (kubebuilder scaffold)
+awx-operator,Makefile,206,y,NONE,,opm binary with no checksum (kubebuilder scaffold)
+blackbox_exporter,Makefile.common,402,y,NONE,,promu tarball piped into tar with no checksum
+blackbox_exporter,Makefile.common,415,y,NONE,,golangci-lint install.sh piped to sh
+gaia,Dockerfile,7,n,,,package list that names curl
+gaia,Dockerfile,18,y,PINNED,Dockerfile:19,ADD then sha256sum piped to grep of a literal hash (grep fails the build on mismatch)
+gaia,contrib/devtools/Makefile,80,y,NONE,,protoc zip with no checksum
+gaia,contrib/devtools/Makefile,92,y,NONE,,buf binary with no checksum
+gaia,contrib/devtools/Makefile,99,y,NONE,,buf plugin binary with no checksum
+gaia,contrib/devtools/Makefile,106,y,NONE,,buf plugin binary with no checksum
+gaia,contrib/get_node.sh,8,y,NONE,,node tarball over plain http with no checksum
+gaia,contrib/statesync.bash,37,y,NONE,,genesis from a branch with no checksum
+gaia,contrib/statesync.bash,43,n,,,RPC query
+gaia,contrib/statesync.bash,45,n,,,RPC query
+gaia,contrib/statesync.bash,59,n,,,chain registry JSON for peer list
+postgres,16/bookworm/Dockerfile,45,n,,,apt installs the wget package
+postgres,16/bookworm/Dockerfile,48,y,PINNED,16/bookworm/Dockerfile:52,gpg --verify against a pinned key fingerprint (B42F...)
+postgres,16/bookworm/Dockerfile,49,n,,,detached signature (verification material)
+argocd-operator,Makefile,125,y,NONE,,CRD YAML from the master branch with no checksum
+argocd-operator,Makefile,164,y,NONE,,operator-sdk binary with no checksum (kubebuilder scaffold)
+argocd-operator,Makefile,344,y,NONE,,opm binary with no checksum (kubebuilder scaffold)
+argocd-operator,build/util/Dockerfile,20,n,,,apt installs the curl package
+argocd-operator,build/util/Dockerfile,31,y,NONE,,AWS CLI zip with no checksum or signature check
+argocd-operator,build/util/Dockerfile,37,y,NONE,,install script piped to bash
+argocd-operator,build/util/Dockerfile,41,y,NONE,,install script saved and run with no check
+mysqld_exporter,Makefile.common,402,y,NONE,,promu tarball piped into tar with no checksum
+mysqld_exporter,Makefile.common,415,y,NONE,,golangci-lint install.sh piped to sh
+mysqld_exporter,test_image.sh,11,n,,,local health check
+mysqld_exporter,test_image.sh,36,n,,,call of a local health check function
+osmosis,Dockerfile,34,y,SAME_ORIGIN,Dockerfile:38,checked against checksums.txt fetched from the same release at build time
+osmosis,Dockerfile,37,n,,,checksum file (verification material)
+osmosis,Dockerfile.cosmovisor,35,y,SAME_ORIGIN,Dockerfile.cosmovisor:39,checked against checksums.txt fetched from the same release at build time
+osmosis,Dockerfile.cosmovisor,38,n,,,checksum file (verification material)
+osmosis,scripts/archivenode.bash,24,n,,,chain registry JSON for peer list
+osmosis,scripts/archivenode.bash,34,y,NONE,,genesis from a branch with no checksum
+stargaze,Dockerfile,19,y,PINNED,Dockerfile:21,literal hash checked with sha256sum -c
+stargaze,Dockerfile,20,y,PINNED,Dockerfile:22,literal hash checked with sha256sum -c
+stargaze,scripts/get-buf.sh,7,y,NONE,,buf binary with no checksum
+stargaze,scripts/proto-installer.sh,47,n,,,which curl check
+stargaze,scripts/proto-installer.sh,69,y,NONE,,protoc zip with no checksum
+stargaze,scripts/proto-installer.sh,81,y,NONE,,buf binary with no checksum
+stargaze,scripts/proto-installer.sh,102,y,NONE,,grpc-gateway plugin binary with no checksum
+stargaze,scripts/proto-installer.sh,149,n,,,call of a function (the fetch inside it is labelled at its own line)
+stargaze,scripts/proto-installer.sh,151,n,,,call of a function (the fetch inside it is labelled at its own line)
+stargaze,scripts/proto-installer.sh,152,n,,,call of a function (the fetch inside it is labelled at its own line)
+stargaze,scripts/proto-installer.sh,154,n,,,call of a function (the fetch inside it is labelled at its own line)
+vault-config-operator,Makefile,519,y,NONE,,operator-sdk binary with no checksum
+vault-config-operator,Makefile,553,y,NONE,,opm binary with no checksum
+vault-config-operator,Makefile,719,y,NONE,,kubectl binary with no checksum
+vault-config-operator,Makefile,732,y,NONE,,vault zip with no checksum or signature check
+vault-config-operator,Makefile,747,y,NONE,,helm tarball with no checksum
+hcp-terraform-operator,Makefile,343,y,NONE,,operator-sdk binary with no checksum (kubebuilder scaffold)
+hcp-terraform-operator,Makefile,382,y,NONE,,opm binary with no checksum (kubebuilder scaffold)
+gonka,devshard/Dockerfile.host,26,n,,,apk installs the curl package
+gonka,devshard/Dockerfile.host,34,n,,,HEALTHCHECK-style CMD to a local endpoint

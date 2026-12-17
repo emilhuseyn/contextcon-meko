@@ -1,0 +1,9 @@
+.cache/
+__pycache__/
+*.pyc
+.venv/
+video/*.mp4
+video/frames/
+runs/tmp/
+runs/logs/
+reports/*/explain/*.png
