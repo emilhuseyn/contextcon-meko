@@ -3,6 +3,6 @@
 cd "$(dirname "$0")/.."
 for seed in "$@"; do
   for mode in baseline meko; do
-    py -m pindesk run --mode "$mode" --seed "$seed" --run-id "$mode-s$seed" > "runs/logs/$mode-s$seed.log" 2>&1
+    py -u -m pindesk run --mode "$mode" --seed "$seed" --run-id "$mode-s$seed" > "runs/logs/$mode-s$seed.log" 2>&1
   done
 done

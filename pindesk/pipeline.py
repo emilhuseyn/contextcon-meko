@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
 DECISION_WORDS = re.compile(r"\s*[(,:;-]*\s*(?:(?:is\s+)?(?:not\s+)?a\s+download\s+site|class\s+(?:PINNED|SAME_ORIGIN|NONE)"
                             r"|\(?verification material\)?).*$", re.I)
+SCOUT_Q = ("Which lines are download sites, and which are not (package installs, checksum or signature fetches, "
+           "metadata lookups, health checks, function calls)? ")
+VERIFY_Q = ("Is the downloaded file checked against a pinned hash, a signature with a pinned key, a checksum from the "
+            "same release, or not at all? ")
 CHECK_WORDS = re.compile(r"sha256|sha512|shasum|sha1sum|checksum|gpg|cosign|verify|--checksum|signature", re.I)
 
 
@@ -120,8 +124,9 @@ class Run:
                     items.append((f"C{n}", c.line, c.text[:200]))
                 groups.append((sites.numbered(text.splitlines(), first, last), items))
             task = agents.scout_task(repo.repo, path, groups)
-            query = f"Is this a download site or not? {path}: " + " | ".join(c.text[:100] for c in fc[:8])
-            ctx = self.prov.context("scout", query, repo)
+            lines = " | ".join(c.text[:100] for c in fc[:8])
+            query = f"{path}: {lines}"
+            ctx = self.prov.context("scout", query, repo, kb_query=SCOUT_Q + query)
             call = self._ask("scout", ctx, task)
             calls.append(call)
             got = {s.get("id"): s for s in call.output.get("sites", []) if isinstance(s, dict)}
@@ -174,8 +179,8 @@ class Run:
             line_text = text.splitlines()[line - 1].strip()[:200]
             task = agents.verifier_task(repo.repo, path, line, line_text, blk, defs, helper)
             checks = [x.strip()[:120] for x in blk.splitlines() if CHECK_WORDS.search(x)][:3]
-            query = f"How is this download checked? {path}: {line_text} " + " ".join(checks)
-            ctx = self.prov.context("verifier", query, repo)
+            query = f"{path}: {line_text} " + " ".join(checks)
+            ctx = self.prov.context("verifier", query, repo, kb_query=VERIFY_Q + query)
             call = self._ask("verifier", ctx, task)
             calls.append(call)
             cls = call.output.get("class", "NONE")
@@ -218,9 +223,13 @@ class Run:
             f = by_id.get(o.get("id"))
             if f and o.get("class") in corpus.VERIFY:
                 final[f"{f['path']}|{f['line']}"] = o["class"]
-        verdict = rv.get("verdict", "FAIL")
+        # The verdict follows from the final classes by the policy's rule; the Reviewer's own verdict is kept beside it.
+        reviewer_verdict = rv.get("verdict", "FAIL")
+        verdict = ("NO_DOWNLOADS" if not final else
+                   "PASS" if all(v == "PINNED" for v in final.values()) else "FAIL")
         did = f"{repo.id}:review"
-        out = {"verdict": verdict, "overrides": rv.get("overrides", []), "fixes": rv.get("fixes", []),
+        out = {"verdict": verdict, "reviewer_verdict": reviewer_verdict, "overrides": rv.get("overrides", []),
+               "fixes": rv.get("fixes", []),
                "summary": rv.get("summary", "")}
         rec = self.prov.record(
             "reviewer", repo, did, f"Verdict for {repo.repo}@{repo.sha[:7]} over {len(findings)} download sites",
@@ -288,7 +297,7 @@ class Run:
             "scout": {f"{d['path']}|{d['line']}": d["download"] for d in scout_all},
             "scout_missing": sum(1 for d in scout_all if d["missing"]),
             "verifier": {f"{f['path']}|{f['line']}": f["class"] for f in findings}, "final": final,
-            "verdict": verdict, "mistakes": len(feedback), "lessons": learned,
+            "verdict": verdict, "reviewer_verdict": reviewer_verdict, "mistakes": len(feedback), "lessons": learned,
         }
         self._log("tasks.jsonl", row)
         return row
@@ -327,7 +336,7 @@ class Run:
         if resume:
             st = None
             if isinstance(self.prov, MekoMode):
-                info = self.prov.setup()
+                info = self.prov.setup(resume=True)
                 st = self.prov.last_checkpoint()
                 log(f"resume: read checkpoint from Meko conversation {info['orchestrator_conversation']}")
             if st is None and (self.dir / "checkpoint.json").exists():

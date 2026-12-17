@@ -54,13 +54,13 @@ class Baseline:
         self.transcript: list[str] = []
         self.meko_ms = 0
 
-    def setup(self) -> dict:
+    def setup(self, resume: bool = False) -> dict:
         return {"handbook_chars": len(self.handbook)}
 
     def start_repo(self, repo) -> None:
         self.transcript = []
 
-    def context(self, agent: str, query: str, repo) -> Ctx:
+    def context(self, agent: str, query: str, repo, kb_query: str | None = None) -> Ctx:
         parts = ["## Handbook", self.handbook, "## Team lessons so far" + LESSONS_NOTE,
                  _bullets([x["text"] for x in self.lessons]) or "(none yet)"]
         if self.transcript and agent != "curator":
@@ -121,12 +121,17 @@ class MekoMode:
         self.meko_ms += ms
         return ms
 
-    def setup(self) -> dict:
+    def setup(self, resume: bool = False) -> dict:
         t0 = self._t()
         self.orch = ""
         boot = hashlib.sha256(self.run_id.encode()).hexdigest()[:32]
-        self.dp = self.m.datapack(f"pindesk-{self.run_id}",
-                                  "PinDesk run: release-integrity audits by four agents sharing one memory", boot)
+        name = f"pindesk-{self.run_id}"
+        exists = any(d["datapack_name"] == name for d in self.m.call("datapack_list", conversation_id=boot,
+                                                                      query=name) or [])
+        if exists and not resume:
+            raise SystemExit(f"datapack {name} already exists: pick a new --run-id or pass --resume")
+        self.dp = self.m.datapack(name, "PinDesk run: release-integrity audits by four agents sharing one memory",
+                                  boot)
         self.orch = self.m.conversation(self.dp, "orchestrator", f"{self.run_id}:orchestrator",
                                         f"PinDesk run {self.run_id}", {"run": self.run_id, "stage": "orchestrator"},
                                         self.run_id)
@@ -149,22 +154,30 @@ class MekoMode:
         self._ms(t0)
 
     # ---- retrieval -----------------------------------------------------------------------------------------
-    def context(self, agent: str, query: str, repo) -> Ctx:
+    def context(self, agent: str, query: str, repo, kb_query: str | None = None) -> Ctx:
+        """Two context_search calls: the knowledge base (handbook passages and promoted lessons) for a question
+        about the policy, and shared memory (lessons) for the code at hand."""
         t0 = self._t()
-        r = self.m.search(self.dp, self.conv[agent], agent, query[:1500], limit=max(self.k_kb, self.k_mem))
-        res = r.get("results") or {}
-        kb = (res.get("knowledge_base") or [])[: self.k_kb]
-        mem = (res.get("memory") or [])[: self.k_mem]
+        r = self.m.search(self.dp, self.conv[agent], agent, (kb_query or query)[:1500], limit=self.k_kb,
+                          source="knowledge_base")
+        seen, kb = set(), []
+        for c in (r.get("results") or {}).get("knowledge_base") or []:
+            if c["id"] not in seen and len(kb) < self.k_kb:
+                seen.add(c["id"])
+                kb.append(c)
+        r2 = self.m.search(self.dp, self.conv[agent], agent, query[:1500], limit=self.k_mem, source="memory")
+        mem = ((r2.get("results") or {}).get("memory") or [])[: self.k_mem]
         parts = ["## Handbook excerpts (Meko knowledge base)"]
         parts += [c["chunk_text"] for c in kb] or ["(no excerpt matched)"]
         parts += ["## Team lessons (Meko shared memory)" + LESSONS_NOTE,
                   _bullets([x["memory"] for x in mem]) or "(none matched)"]
-        refs = {"query": query[:300], "kb": [c["id"] for c in kb], "kb_docs": [c.get("document_id") for c in kb],
+        refs = {"query": query[:300], "kb_query": (kb_query or query)[:300], "kb": [c["id"] for c in kb],
+                "kb_docs": [c.get("document_id") for c in kb],
                 "kb_sections": [_section(c.get("chunk_text", "")) for c in kb],
                 "memories": [x["id"] for x in mem], "memory_scores": [round(x.get("score", 0), 3) for x in mem],
                 "memory_raw": [round(x.get("raw_similarity_score", x.get("score", 0)), 3) for x in mem],
                 "memory_repos": [(x.get("metadata") or {}).get("repo_id") for x in mem],
-                "meko_token_savings": r.get("token_savings")}
+                "meko_token_savings": [r.get("token_savings"), r2.get("token_savings")]}
         return Ctx("\n\n".join(parts), refs, self._ms(t0))
 
     # ---- decision traces -----------------------------------------------------------------------------------
