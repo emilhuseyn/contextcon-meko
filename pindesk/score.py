@@ -90,6 +90,8 @@ def summarize(run: dict, labs: dict) -> dict:
         "lessons_added": sum(1 for x in t for y in x["lessons"] if y["action"] == "added"),
         "lessons_promoted": sum(1 for x in t for y in x["lessons"] if y["action"] == "promoted"),
         "by_agent": dict(by_agent), **{k: v for k, v in q.items() if k != "counts"}, "counts": q["counts"],
+        "verifier_calls": [{"task_idx": c["task_idx"], "prompt_tokens": c["prompt_tokens"]}
+                           for c in run["calls"] if c["agent"] == "verifier"],
         "per_position": [{"task_idx": x["task_idx"], "total_tokens": x["total_tokens"], "mistakes": x["mistakes"],
                           "wall_ms": x["wall_ms"]} for x in sorted(t, key=lambda x: x["task_idx"])],
     }
@@ -121,15 +123,21 @@ def chart(rows: list[dict], path: Path) -> None:
             cum.append(s / 1000)
         label = "Baseline (no Meko)" if mode == "baseline" else "Meko"
         axes[0].plot(range(1, n + 1), cum, color=colors[mode], lw=2.2, label=label)
-        axes[1].plot(range(1, n + 1), [v / 1000 for v in per], color=colors[mode], lw=1.8, marker="o", ms=3,
-                     label=label)
+        ver = []
+        for i in range(n):
+            xs = [c["prompt_tokens"] for r in rs for c in r.get("verifier_calls", []) if c["task_idx"] == i]
+            ver.append(st.mean(xs) if xs else float("nan"))
+        axes[1].plot(range(1, n + 1), ver, color=colors[mode], lw=1.8, marker="o", ms=3, label=label)
     axes[0].set_title("Cumulative tokens as the team audits more repositories", fontsize=10, loc="left")
     axes[0].set_xlabel("repositories audited")
     axes[0].set_ylabel("thousand tokens (mean over seeds)")
-    axes[1].set_title("Tokens per repository, by position in the run", fontsize=10, loc="left")
-    axes[1].set_xlabel("position in the run")
-    axes[1].set_ylabel("thousand tokens")
+    axes[1].set_title("Prompt tokens per Verifier decision, by position in the run", fontsize=10, loc="left")
+    axes[1].set_xlabel("position in the run (repositories audited so far + 1)")
+    axes[1].set_ylabel("prompt tokens (mean over seeds)")
+    axes[1].set_ylim(bottom=0)
+    from matplotlib.ticker import MaxNLocator
     for ax in axes:
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
         ax.grid(alpha=0.25)
         ax.spines[["top", "right"]].set_visible(False)
         ax.legend(frameon=False, fontsize=9)

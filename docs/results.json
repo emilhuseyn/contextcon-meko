@@ -1,0 +1,3098 @@
+[
+ {
+  "run": "baseline-s1",
+  "mode": "baseline",
+  "seed": 1,
+  "tasks": 21,
+  "model": "qwen/qwen3-4b",
+  "total_tokens": 736866,
+  "prompt_tokens": 722026,
+  "completion_tokens": 14840,
+  "tokens_per_task": 35088.857142857145,
+  "calls": 156,
+  "latency_s_per_task": 12.432142857142857,
+  "llm_s_per_task": 12.410285714285713,
+  "meko_s_per_task": 0.0,
+  "cost_usd": 2.388678,
+  "cost_usd_per_task": 0.11374657142857143,
+  "mistakes": 12,
+  "lessons_added": 12,
+  "lessons_promoted": 0,
+  "by_agent": {
+   "scout": {
+    "calls": 46,
+    "prompt_tokens": 219924,
+    "completion_tokens": 4137
+   },
+   "verifier": {
+    "calls": 80,
+    "prompt_tokens": 393239,
+    "completion_tokens": 3386
+   },
+   "reviewer": {
+    "calls": 21,
+    "prompt_tokens": 102395,
+    "completion_tokens": 6578
+   },
+   "curator": {
+    "calls": 9,
+    "prompt_tokens": 6468,
+    "completion_tokens": 739
+   }
+  },
+  "problem_f1": 0.9365079365079364,
+  "problem_precision": 0.8939393939393939,
+  "problem_recall": 0.9833333333333333,
+  "scout_precision": 0.8875,
+  "scout_recall": 0.9861111111111112,
+  "scout_f1": 0.9342105263157895,
+  "verifier_accuracy": 0.971830985915493,
+  "decision_accuracy": 0.9083969465648855,
+  "verdict_accuracy": 0.9523809523809523,
+  "counts": {
+   "candidates": 131,
+   "scout_tp": 71,
+   "scout_fp": 9,
+   "scout_fn": 1,
+   "verify_n": 71,
+   "verify_ok": 69,
+   "final_ok": 69,
+   "prob_tp": 59,
+   "prob_fp": 7,
+   "prob_fn": 1,
+   "decisions_ok": 119,
+   "repos": 21,
+   "verdict_ok": 20
+  },
+  "verifier_calls": [
+   {
+    "task_idx": 0,
+    "prompt_tokens": 4045
+   },
+   {
+    "task_idx": 0,
+    "prompt_tokens": 4167
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 4101
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 4204
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 4308
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 4476
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4236
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4433
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4394
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4590
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4695
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 4127
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 4237
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 4301
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 4462
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 4277
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 4379
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 4225
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 4524
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 4328
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 4238
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4416
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4572
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4577
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4512
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4634
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 4598
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 4709
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4991
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 5482
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 5892
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 5993
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 5666
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 5899
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 5676
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 5797
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4603
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4602
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 5745
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 5843
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 5864
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5612
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5743
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 4789
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 4958
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5036
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5157
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5321
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5287
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5241
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4802
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4778
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4726
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4844
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4946
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 4736
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 4734
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 4656
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 4861
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 5118
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 5010
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 4971
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 5129
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4817
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4979
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4737
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4858
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4963
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 4832
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 4842
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 5999
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 6108
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5059
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5181
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 4989
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5359
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5360
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5541
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5095
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5247
+   }
+  ],
+  "per_position": [
+   {
+    "task_idx": 0,
+    "total_tokens": 17167,
+    "mistakes": 0,
+    "wall_ms": 11092
+   },
+   {
+    "task_idx": 1,
+    "total_tokens": 34872,
+    "mistakes": 1,
+    "wall_ms": 10886
+   },
+   {
+    "task_idx": 2,
+    "total_tokens": 33715,
+    "mistakes": 0,
+    "wall_ms": 13479
+   },
+   {
+    "task_idx": 3,
+    "total_tokens": 27236,
+    "mistakes": 0,
+    "wall_ms": 11895
+   },
+   {
+    "task_idx": 4,
+    "total_tokens": 35518,
+    "mistakes": 2,
+    "wall_ms": 12233
+   },
+   {
+    "task_idx": 5,
+    "total_tokens": 26229,
+    "mistakes": 0,
+    "wall_ms": 9252
+   },
+   {
+    "task_idx": 6,
+    "total_tokens": 46374,
+    "mistakes": 2,
+    "wall_ms": 17722
+   },
+   {
+    "task_idx": 7,
+    "total_tokens": 19388,
+    "mistakes": 2,
+    "wall_ms": 7740
+   },
+   {
+    "task_idx": 8,
+    "total_tokens": 73553,
+    "mistakes": 0,
+    "wall_ms": 21766
+   },
+   {
+    "task_idx": 9,
+    "total_tokens": 23051,
+    "mistakes": 0,
+    "wall_ms": 9480
+   },
+   {
+    "task_idx": 10,
+    "total_tokens": 30518,
+    "mistakes": 1,
+    "wall_ms": 9684
+   },
+   {
+    "task_idx": 11,
+    "total_tokens": 22537,
+    "mistakes": 1,
+    "wall_ms": 7396
+   },
+   {
+    "task_idx": 12,
+    "total_tokens": 62841,
+    "mistakes": 1,
+    "wall_ms": 18594
+   },
+   {
+    "task_idx": 13,
+    "total_tokens": 39661,
+    "mistakes": 0,
+    "wall_ms": 14663
+   },
+   {
+    "task_idx": 14,
+    "total_tokens": 19263,
+    "mistakes": 0,
+    "wall_ms": 8631
+   },
+   {
+    "task_idx": 15,
+    "total_tokens": 46558,
+    "mistakes": 0,
+    "wall_ms": 16474
+   },
+   {
+    "task_idx": 16,
+    "total_tokens": 40070,
+    "mistakes": 0,
+    "wall_ms": 14017
+   },
+   {
+    "task_idx": 17,
+    "total_tokens": 24789,
+    "mistakes": 0,
+    "wall_ms": 8061
+   },
+   {
+    "task_idx": 18,
+    "total_tokens": 23969,
+    "mistakes": 1,
+    "wall_ms": 7227
+   },
+   {
+    "task_idx": 19,
+    "total_tokens": 53176,
+    "mistakes": 0,
+    "wall_ms": 16269
+   },
+   {
+    "task_idx": 20,
+    "total_tokens": 36381,
+    "mistakes": 1,
+    "wall_ms": 14514
+   }
+  ]
+ },
+ {
+  "run": "baseline-s2",
+  "mode": "baseline",
+  "seed": 2,
+  "tasks": 21,
+  "model": "qwen/qwen3-4b",
+  "total_tokens": 734769,
+  "prompt_tokens": 720301,
+  "completion_tokens": 14468,
+  "tokens_per_task": 34989.0,
+  "calls": 157,
+  "latency_s_per_task": 12.35852380952381,
+  "llm_s_per_task": 12.335619047619048,
+  "meko_s_per_task": 0.0,
+  "cost_usd": 2.377923,
+  "cost_usd_per_task": 0.11323442857142857,
+  "mistakes": 14,
+  "lessons_added": 13,
+  "lessons_promoted": 0,
+  "by_agent": {
+   "scout": {
+    "calls": 46,
+    "prompt_tokens": 217782,
+    "completion_tokens": 4084
+   },
+   "verifier": {
+    "calls": 81,
+    "prompt_tokens": 395377,
+    "completion_tokens": 3449
+   },
+   "reviewer": {
+    "calls": 21,
+    "prompt_tokens": 100917,
+    "completion_tokens": 6055
+   },
+   "curator": {
+    "calls": 9,
+    "prompt_tokens": 6225,
+    "completion_tokens": 880
+   }
+  },
+  "problem_f1": 0.9193548387096774,
+  "problem_precision": 0.890625,
+  "problem_recall": 0.95,
+  "scout_precision": 0.8888888888888888,
+  "scout_recall": 1.0,
+  "scout_f1": 0.9411764705882353,
+  "verifier_accuracy": 0.9305555555555556,
+  "decision_accuracy": 0.8931297709923665,
+  "verdict_accuracy": 0.9523809523809523,
+  "counts": {
+   "candidates": 131,
+   "scout_tp": 72,
+   "scout_fp": 9,
+   "scout_fn": 0,
+   "prob_tp": 57,
+   "prob_fp": 7,
+   "prob_fn": 3,
+   "decisions_ok": 117,
+   "verify_n": 72,
+   "verify_ok": 67,
+   "final_ok": 67,
+   "repos": 21,
+   "verdict_ok": 20
+  },
+  "verifier_calls": [
+   {
+    "task_idx": 0,
+    "prompt_tokens": 5099
+   },
+   {
+    "task_idx": 0,
+    "prompt_tokens": 5236
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 4106
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 4218
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4215
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4201
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4159
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4281
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 4394
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 4253
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 4258
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 4364
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 4483
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 4302
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 4302
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4376
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4382
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 5506
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 5608
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 5633
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4634
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4756
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4561
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4930
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4929
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 5108
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4354
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4457
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4561
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4674
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4845
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4542
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4688
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4684
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4621
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4739
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 4687
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 4863
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 4941
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5063
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5229
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5197
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5151
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 4662
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 4826
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 4584
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 4706
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 4809
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4515
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4720
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4977
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4862
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4819
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4965
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 4911
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 5063
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 5019
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 4634
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 4539
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4728
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4830
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4676
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 4642
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 4745
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 4802
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 4956
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 4754
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 4940
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 4892
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 5079
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 5181
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5922
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 6035
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5152
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5656
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 6065
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 6185
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5877
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 6129
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5905
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 6025
+   }
+  ],
+  "per_position": [
+   {
+    "task_idx": 0,
+    "total_tokens": 19996,
+    "mistakes": 1,
+    "wall_ms": 8557
+   },
+   {
+    "task_idx": 1,
+    "total_tokens": 17280,
+    "mistakes": 0,
+    "wall_ms": 8275
+   },
+   {
+    "task_idx": 2,
+    "total_tokens": 35268,
+    "mistakes": 0,
+    "wall_ms": 14080
+   },
+   {
+    "task_idx": 3,
+    "total_tokens": 21938,
+    "mistakes": 0,
+    "wall_ms": 8883
+   },
+   {
+    "task_idx": 4,
+    "total_tokens": 18331,
+    "mistakes": 2,
+    "wall_ms": 8454
+   },
+   {
+    "task_idx": 5,
+    "total_tokens": 17470,
+    "mistakes": 0,
+    "wall_ms": 6801
+   },
+   {
+    "task_idx": 6,
+    "total_tokens": 21871,
+    "mistakes": 0,
+    "wall_ms": 7261
+   },
+   {
+    "task_idx": 7,
+    "total_tokens": 29084,
+    "mistakes": 1,
+    "wall_ms": 9904
+   },
+   {
+    "task_idx": 8,
+    "total_tokens": 48665,
+    "mistakes": 0,
+    "wall_ms": 15569
+   },
+   {
+    "task_idx": 9,
+    "total_tokens": 42436,
+    "mistakes": 2,
+    "wall_ms": 15177
+   },
+   {
+    "task_idx": 10,
+    "total_tokens": 47627,
+    "mistakes": 2,
+    "wall_ms": 18151
+   },
+   {
+    "task_idx": 11,
+    "total_tokens": 61452,
+    "mistakes": 1,
+    "wall_ms": 18269
+   },
+   {
+    "task_idx": 12,
+    "total_tokens": 38830,
+    "mistakes": 0,
+    "wall_ms": 13354
+   },
+   {
+    "task_idx": 13,
+    "total_tokens": 44974,
+    "mistakes": 0,
+    "wall_ms": 14739
+   },
+   {
+    "task_idx": 14,
+    "total_tokens": 39111,
+    "mistakes": 0,
+    "wall_ms": 13016
+   },
+   {
+    "task_idx": 15,
+    "total_tokens": 28051,
+    "mistakes": 0,
+    "wall_ms": 9609
+   },
+   {
+    "task_idx": 16,
+    "total_tokens": 34255,
+    "mistakes": 1,
+    "wall_ms": 11633
+   },
+   {
+    "task_idx": 17,
+    "total_tokens": 30241,
+    "mistakes": 0,
+    "wall_ms": 11221
+   },
+   {
+    "task_idx": 18,
+    "total_tokens": 37015,
+    "mistakes": 0,
+    "wall_ms": 14362
+   },
+   {
+    "task_idx": 19,
+    "total_tokens": 23613,
+    "mistakes": 1,
+    "wall_ms": 8711
+   },
+   {
+    "task_idx": 20,
+    "total_tokens": 77261,
+    "mistakes": 3,
+    "wall_ms": 23503
+   }
+  ]
+ },
+ {
+  "run": "baseline-s3",
+  "mode": "baseline",
+  "seed": 3,
+  "tasks": 21,
+  "model": "qwen/qwen3-4b",
+  "total_tokens": 734175,
+  "prompt_tokens": 718749,
+  "completion_tokens": 15426,
+  "tokens_per_task": 34960.71428571428,
+  "calls": 154,
+  "latency_s_per_task": 12.712714285714286,
+  "llm_s_per_task": 12.69247619047619,
+  "meko_s_per_task": 0.0,
+  "cost_usd": 2.387637,
+  "cost_usd_per_task": 0.11369699999999999,
+  "mistakes": 13,
+  "lessons_added": 13,
+  "lessons_promoted": 0,
+  "by_agent": {
+   "scout": {
+    "calls": 46,
+    "prompt_tokens": 222315,
+    "completion_tokens": 4180
+   },
+   "verifier": {
+    "calls": 78,
+    "prompt_tokens": 387278,
+    "completion_tokens": 3305
+   },
+   "reviewer": {
+    "calls": 21,
+    "prompt_tokens": 102473,
+    "completion_tokens": 7201
+   },
+   "curator": {
+    "calls": 9,
+    "prompt_tokens": 6683,
+    "completion_tokens": 740
+   }
+  },
+  "problem_f1": 0.9105691056910569,
+  "problem_precision": 0.8888888888888888,
+  "problem_recall": 0.9333333333333333,
+  "scout_precision": 0.9102564102564102,
+  "scout_recall": 0.9861111111111112,
+  "scout_f1": 0.9466666666666667,
+  "verifier_accuracy": 0.9295774647887324,
+  "decision_accuracy": 0.9007633587786259,
+  "verdict_accuracy": 0.9523809523809523,
+  "counts": {
+   "candidates": 131,
+   "scout_tp": 71,
+   "scout_fp": 7,
+   "scout_fn": 1,
+   "prob_tp": 56,
+   "prob_fp": 7,
+   "prob_fn": 4,
+   "decisions_ok": 118,
+   "verify_n": 71,
+   "verify_ok": 66,
+   "final_ok": 66,
+   "repos": 21,
+   "verdict_ok": 20
+  },
+  "verifier_calls": [
+   {
+    "task_idx": 0,
+    "prompt_tokens": 5340
+   },
+   {
+    "task_idx": 0,
+    "prompt_tokens": 5449
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 4339
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 4449
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 5478
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 5509
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 4372
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 4382
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 4348
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 4351
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 4391
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 4493
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 4339
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 4641
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4399
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 4403
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 4474
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 4636
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 4392
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 4511
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 4614
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4480
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4674
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4632
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4832
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 4941
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4352
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 4464
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4533
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4683
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4683
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 4644
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 4562
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 4729
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 4809
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 4933
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5101
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5071
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 5027
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 4971
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5462
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5872
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5997
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5693
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5949
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5726
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 5847
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4793
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 4699
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 5776
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 5907
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 4735
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 4940
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 5197
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 5089
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 5056
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 5212
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4789
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4891
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 4947
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 5100
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 5130
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 5286
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 4893
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 4995
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 5098
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 5268
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5204
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5328
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5138
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5503
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5498
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 5673
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5018
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 4992
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 4938
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5055
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 5153
+   }
+  ],
+  "per_position": [
+   {
+    "task_idx": 0,
+    "total_tokens": 20656,
+    "mistakes": 1,
+    "wall_ms": 8199
+   },
+   {
+    "task_idx": 1,
+    "total_tokens": 18111,
+    "mistakes": 2,
+    "wall_ms": 8477
+   },
+   {
+    "task_idx": 2,
+    "total_tokens": 22532,
+    "mistakes": 0,
+    "wall_ms": 7809
+   },
+   {
+    "task_idx": 3,
+    "total_tokens": 22637,
+    "mistakes": 0,
+    "wall_ms": 10231
+   },
+   {
+    "task_idx": 4,
+    "total_tokens": 21718,
+    "mistakes": 0,
+    "wall_ms": 7544
+   },
+   {
+    "task_idx": 5,
+    "total_tokens": 36638,
+    "mistakes": 2,
+    "wall_ms": 12771
+   },
+   {
+    "task_idx": 6,
+    "total_tokens": 17934,
+    "mistakes": 0,
+    "wall_ms": 8303
+   },
+   {
+    "task_idx": 7,
+    "total_tokens": 37279,
+    "mistakes": 0,
+    "wall_ms": 13437
+   },
+   {
+    "task_idx": 8,
+    "total_tokens": 35345,
+    "mistakes": 0,
+    "wall_ms": 13707
+   },
+   {
+    "task_idx": 9,
+    "total_tokens": 18280,
+    "mistakes": 0,
+    "wall_ms": 9168
+   },
+   {
+    "task_idx": 10,
+    "total_tokens": 42346,
+    "mistakes": 1,
+    "wall_ms": 14813
+   },
+   {
+    "task_idx": 11,
+    "total_tokens": 60058,
+    "mistakes": 1,
+    "wall_ms": 19608
+   },
+   {
+    "task_idx": 12,
+    "total_tokens": 74701,
+    "mistakes": 3,
+    "wall_ms": 21497
+   },
+   {
+    "task_idx": 13,
+    "total_tokens": 29020,
+    "mistakes": 0,
+    "wall_ms": 9984
+   },
+   {
+    "task_idx": 14,
+    "total_tokens": 23340,
+    "mistakes": 1,
+    "wall_ms": 7385
+   },
+   {
+    "task_idx": 15,
+    "total_tokens": 47122,
+    "mistakes": 0,
+    "wall_ms": 14051
+   },
+   {
+    "task_idx": 16,
+    "total_tokens": 31375,
+    "mistakes": 0,
+    "wall_ms": 15039
+   },
+   {
+    "task_idx": 17,
+    "total_tokens": 36673,
+    "mistakes": 1,
+    "wall_ms": 14229
+   },
+   {
+    "task_idx": 18,
+    "total_tokens": 42012,
+    "mistakes": 1,
+    "wall_ms": 11855
+   },
+   {
+    "task_idx": 19,
+    "total_tokens": 54840,
+    "mistakes": 0,
+    "wall_ms": 20826
+   },
+   {
+    "task_idx": 20,
+    "total_tokens": 41558,
+    "mistakes": 0,
+    "wall_ms": 18034
+   }
+  ]
+ },
+ {
+  "run": "meko-s1",
+  "mode": "meko",
+  "seed": 1,
+  "tasks": 21,
+  "model": "qwen/qwen3-4b",
+  "total_tokens": 240254,
+  "prompt_tokens": 225500,
+  "completion_tokens": 14754,
+  "tokens_per_task": 11440.666666666666,
+  "calls": 155,
+  "latency_s_per_task": 16.101238095238095,
+  "llm_s_per_task": 10.474,
+  "meko_s_per_task": 5.577476190476191,
+  "cost_usd": 0.89781,
+  "cost_usd_per_task": 0.04275285714285714,
+  "mistakes": 12,
+  "lessons_added": 12,
+  "lessons_promoted": 2,
+  "by_agent": {
+   "scout": {
+    "calls": 46,
+    "prompt_tokens": 72974,
+    "completion_tokens": 4030
+   },
+   "verifier": {
+    "calls": 79,
+    "prompt_tokens": 122047,
+    "completion_tokens": 3412
+   },
+   "reviewer": {
+    "calls": 21,
+    "prompt_tokens": 26356,
+    "completion_tokens": 6599
+   },
+   "curator": {
+    "calls": 9,
+    "prompt_tokens": 4123,
+    "completion_tokens": 713
+   }
+  },
+  "problem_f1": 0.9448818897637796,
+  "problem_precision": 0.8955223880597015,
+  "problem_recall": 1.0,
+  "scout_precision": 0.9113924050632911,
+  "scout_recall": 1.0,
+  "scout_f1": 0.9536423841059603,
+  "verifier_accuracy": 0.9305555555555556,
+  "decision_accuracy": 0.9083969465648855,
+  "verdict_accuracy": 1.0,
+  "counts": {
+   "candidates": 131,
+   "scout_tp": 72,
+   "scout_fp": 7,
+   "scout_fn": 0,
+   "verify_n": 72,
+   "verify_ok": 67,
+   "final_ok": 67,
+   "prob_tp": 60,
+   "prob_fp": 7,
+   "prob_fn": 0,
+   "decisions_ok": 119,
+   "repos": 21,
+   "verdict_ok": 21
+  },
+  "verifier_calls": [
+   {
+    "task_idx": 0,
+    "prompt_tokens": 1324
+   },
+   {
+    "task_idx": 0,
+    "prompt_tokens": 1341
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 1177
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 1332
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 1395
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 1357
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1566
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1629
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1525
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1679
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1561
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 1403
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 1352
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 1406
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 1470
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 1492
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 1234
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1262
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1289
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1429
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1496
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1401
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1268
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1262
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 1510
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1637
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 2000
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 2313
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 2311
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 2022
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 2005
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1668
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1705
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 1540
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 1453
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 2686
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 2600
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 2279
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1280
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1382
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1403
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1423
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1485
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1388
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1233
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1523
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1381
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1239
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1270
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1284
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 1539
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 1443
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1281
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1442
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1677
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1320
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1250
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1311
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1531
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1574
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1239
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1270
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1286
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1553
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1438
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 2832
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 2788
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1528
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1673
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1262
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1531
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1378
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1557
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1452
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1349
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1303
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1567
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1579
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1424
+   }
+  ],
+  "per_position": [
+   {
+    "task_idx": 0,
+    "total_tokens": 6012,
+    "mistakes": 1,
+    "wall_ms": 11479
+   },
+   {
+    "task_idx": 1,
+    "total_tokens": 11294,
+    "mistakes": 1,
+    "wall_ms": 18925
+   },
+   {
+    "task_idx": 2,
+    "total_tokens": 12873,
+    "mistakes": 0,
+    "wall_ms": 17283
+   },
+   {
+    "task_idx": 3,
+    "total_tokens": 9561,
+    "mistakes": 0,
+    "wall_ms": 14459
+   },
+   {
+    "task_idx": 4,
+    "total_tokens": 7874,
+    "mistakes": 0,
+    "wall_ms": 13071
+   },
+   {
+    "task_idx": 5,
+    "total_tokens": 7959,
+    "mistakes": 0,
+    "wall_ms": 13285
+   },
+   {
+    "task_idx": 6,
+    "total_tokens": 15054,
+    "mistakes": 2,
+    "wall_ms": 22252
+   },
+   {
+    "task_idx": 7,
+    "total_tokens": 4386,
+    "mistakes": 0,
+    "wall_ms": 5922
+   },
+   {
+    "task_idx": 8,
+    "total_tokens": 26717,
+    "mistakes": 1,
+    "wall_ms": 32923
+   },
+   {
+    "task_idx": 9,
+    "total_tokens": 7649,
+    "mistakes": 1,
+    "wall_ms": 10946
+   },
+   {
+    "task_idx": 10,
+    "total_tokens": 10751,
+    "mistakes": 0,
+    "wall_ms": 10339
+   },
+   {
+    "task_idx": 11,
+    "total_tokens": 5851,
+    "mistakes": 0,
+    "wall_ms": 6301
+   },
+   {
+    "task_idx": 12,
+    "total_tokens": 18525,
+    "mistakes": 1,
+    "wall_ms": 26264
+   },
+   {
+    "task_idx": 13,
+    "total_tokens": 11662,
+    "mistakes": 0,
+    "wall_ms": 16764
+   },
+   {
+    "task_idx": 14,
+    "total_tokens": 6152,
+    "mistakes": 0,
+    "wall_ms": 8689
+   },
+   {
+    "task_idx": 15,
+    "total_tokens": 14761,
+    "mistakes": 1,
+    "wall_ms": 22340
+   },
+   {
+    "task_idx": 16,
+    "total_tokens": 12053,
+    "mistakes": 0,
+    "wall_ms": 16078
+   },
+   {
+    "task_idx": 17,
+    "total_tokens": 8046,
+    "mistakes": 0,
+    "wall_ms": 10826
+   },
+   {
+    "task_idx": 18,
+    "total_tokens": 10130,
+    "mistakes": 1,
+    "wall_ms": 9741
+   },
+   {
+    "task_idx": 19,
+    "total_tokens": 20991,
+    "mistakes": 3,
+    "wall_ms": 32143
+   },
+   {
+    "task_idx": 20,
+    "total_tokens": 11953,
+    "mistakes": 0,
+    "wall_ms": 18096
+   }
+  ]
+ },
+ {
+  "run": "meko-s2",
+  "mode": "meko",
+  "seed": 2,
+  "tasks": 21,
+  "model": "qwen/qwen3-4b",
+  "total_tokens": 253366,
+  "prompt_tokens": 238582,
+  "completion_tokens": 14784,
+  "tokens_per_task": 12065.047619047618,
+  "calls": 160,
+  "latency_s_per_task": 17.95204761904762,
+  "llm_s_per_task": 10.936619047619049,
+  "meko_s_per_task": 6.975,
+  "cost_usd": 0.9375060000000001,
+  "cost_usd_per_task": 0.04464314285714286,
+  "mistakes": 19,
+  "lessons_added": 13,
+  "lessons_promoted": 3,
+  "by_agent": {
+   "scout": {
+    "calls": 46,
+    "prompt_tokens": 74401,
+    "completion_tokens": 4297
+   },
+   "verifier": {
+    "calls": 83,
+    "prompt_tokens": 132092,
+    "completion_tokens": 3538
+   },
+   "reviewer": {
+    "calls": 21,
+    "prompt_tokens": 26930,
+    "completion_tokens": 6081
+   },
+   "curator": {
+    "calls": 10,
+    "prompt_tokens": 5159,
+    "completion_tokens": 868
+   }
+  },
+  "problem_f1": 0.9076923076923077,
+  "problem_precision": 0.8428571428571429,
+  "problem_recall": 0.9833333333333333,
+  "scout_precision": 0.8554216867469879,
+  "scout_recall": 0.9861111111111112,
+  "scout_f1": 0.9161290322580645,
+  "verifier_accuracy": 0.9154929577464789,
+  "decision_accuracy": 0.8549618320610687,
+  "verdict_accuracy": 1.0,
+  "counts": {
+   "candidates": 131,
+   "scout_tp": 71,
+   "scout_fp": 12,
+   "scout_fn": 1,
+   "prob_tp": 59,
+   "prob_fp": 11,
+   "prob_fn": 1,
+   "decisions_ok": 112,
+   "verify_n": 71,
+   "verify_ok": 65,
+   "final_ok": 65,
+   "repos": 21,
+   "verdict_ok": 21
+  },
+  "verifier_calls": [
+   {
+    "task_idx": 0,
+    "prompt_tokens": 2098
+   },
+   {
+    "task_idx": 0,
+    "prompt_tokens": 2391
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 1324
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 1406
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1454
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1412
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1262
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1224
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 1235
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 1563
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 1468
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 1573
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1565
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1470
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1567
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1472
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 2629
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 2640
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 2631
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1673
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1557
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1278
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1546
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1385
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1459
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1485
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1368
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1247
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 1376
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 1531
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 1402
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 1479
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1562
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1554
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1454
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1317
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1320
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1408
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1354
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1383
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1579
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1492
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1395
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1234
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1515
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1581
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1242
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1273
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1274
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1311
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1261
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1442
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1700
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1354
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1257
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1300
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 1550
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 1602
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 1337
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 1291
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1378
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1349
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1608
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1295
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1439
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1401
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1455
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1511
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 1615
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 1678
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 1585
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 1740
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 1595
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 2911
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 2916
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1634
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 2053
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 2417
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 2394
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 2011
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 2058
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1750
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1787
+   }
+  ],
+  "per_position": [
+   {
+    "task_idx": 0,
+    "total_tokens": 8338,
+    "mistakes": 1,
+    "wall_ms": 12740
+   },
+   {
+    "task_idx": 1,
+    "total_tokens": 6233,
+    "mistakes": 2,
+    "wall_ms": 14079
+   },
+   {
+    "task_idx": 2,
+    "total_tokens": 11538,
+    "mistakes": 0,
+    "wall_ms": 18934
+   },
+   {
+    "task_idx": 3,
+    "total_tokens": 8108,
+    "mistakes": 0,
+    "wall_ms": 13398
+   },
+   {
+    "task_idx": 4,
+    "total_tokens": 4480,
+    "mistakes": 0,
+    "wall_ms": 6656
+   },
+   {
+    "task_idx": 5,
+    "total_tokens": 6149,
+    "mistakes": 0,
+    "wall_ms": 9260
+   },
+   {
+    "task_idx": 6,
+    "total_tokens": 7471,
+    "mistakes": 0,
+    "wall_ms": 12339
+   },
+   {
+    "task_idx": 7,
+    "total_tokens": 14152,
+    "mistakes": 1,
+    "wall_ms": 16064
+   },
+   {
+    "task_idx": 8,
+    "total_tokens": 21142,
+    "mistakes": 5,
+    "wall_ms": 33833
+   },
+   {
+    "task_idx": 9,
+    "total_tokens": 12474,
+    "mistakes": 1,
+    "wall_ms": 19613
+   },
+   {
+    "task_idx": 10,
+    "total_tokens": 15842,
+    "mistakes": 3,
+    "wall_ms": 25029
+   },
+   {
+    "task_idx": 11,
+    "total_tokens": 19081,
+    "mistakes": 1,
+    "wall_ms": 31319
+   },
+   {
+    "task_idx": 12,
+    "total_tokens": 13904,
+    "mistakes": 1,
+    "wall_ms": 20973
+   },
+   {
+    "task_idx": 13,
+    "total_tokens": 13936,
+    "mistakes": 0,
+    "wall_ms": 20286
+   },
+   {
+    "task_idx": 14,
+    "total_tokens": 13709,
+    "mistakes": 3,
+    "wall_ms": 20611
+   },
+   {
+    "task_idx": 15,
+    "total_tokens": 8519,
+    "mistakes": 0,
+    "wall_ms": 14408
+   },
+   {
+    "task_idx": 16,
+    "total_tokens": 8475,
+    "mistakes": 0,
+    "wall_ms": 13868
+   },
+   {
+    "task_idx": 17,
+    "total_tokens": 9765,
+    "mistakes": 0,
+    "wall_ms": 14331
+   },
+   {
+    "task_idx": 18,
+    "total_tokens": 13141,
+    "mistakes": 0,
+    "wall_ms": 17546
+   },
+   {
+    "task_idx": 19,
+    "total_tokens": 10428,
+    "mistakes": 1,
+    "wall_ms": 10292
+   },
+   {
+    "task_idx": 20,
+    "total_tokens": 26481,
+    "mistakes": 0,
+    "wall_ms": 31414
+   }
+  ]
+ },
+ {
+  "run": "meko-s3",
+  "mode": "meko",
+  "seed": 3,
+  "tasks": 21,
+  "model": "qwen/qwen3-4b",
+  "total_tokens": 239682,
+  "prompt_tokens": 225414,
+  "completion_tokens": 14268,
+  "tokens_per_task": 11413.42857142857,
+  "calls": 156,
+  "latency_s_per_task": 16.664952380952382,
+  "llm_s_per_task": 10.083904761904762,
+  "meko_s_per_task": 6.535142857142857,
+  "cost_usd": 0.890262,
+  "cost_usd_per_task": 0.04239342857142857,
+  "mistakes": 20,
+  "lessons_added": 15,
+  "lessons_promoted": 4,
+  "by_agent": {
+   "scout": {
+    "calls": 46,
+    "prompt_tokens": 73051,
+    "completion_tokens": 4120
+   },
+   "verifier": {
+    "calls": 79,
+    "prompt_tokens": 122150,
+    "completion_tokens": 3333
+   },
+   "reviewer": {
+    "calls": 21,
+    "prompt_tokens": 24950,
+    "completion_tokens": 5855
+   },
+   "curator": {
+    "calls": 10,
+    "prompt_tokens": 5263,
+    "completion_tokens": 960
+   }
+  },
+  "problem_f1": 0.888888888888889,
+  "problem_precision": 0.8484848484848485,
+  "problem_recall": 0.9333333333333333,
+  "scout_precision": 0.8860759493670886,
+  "scout_recall": 0.9722222222222222,
+  "scout_f1": 0.9271523178807947,
+  "verifier_accuracy": 0.8714285714285714,
+  "decision_accuracy": 0.8473282442748091,
+  "verdict_accuracy": 1.0,
+  "counts": {
+   "candidates": 131,
+   "scout_tp": 70,
+   "scout_fp": 9,
+   "scout_fn": 2,
+   "prob_tp": 56,
+   "prob_fp": 10,
+   "prob_fn": 4,
+   "decisions_ok": 111,
+   "verify_n": 70,
+   "verify_ok": 61,
+   "final_ok": 61,
+   "repos": 21,
+   "verdict_ok": 21
+  },
+  "verifier_calls": [
+   {
+    "task_idx": 0,
+    "prompt_tokens": 2656
+   },
+   {
+    "task_idx": 0,
+    "prompt_tokens": 2661
+   },
+   {
+    "task_idx": 1,
+    "prompt_tokens": 1441
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 2548
+   },
+   {
+    "task_idx": 2,
+    "prompt_tokens": 2470
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 1402
+   },
+   {
+    "task_idx": 3,
+    "prompt_tokens": 1307
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 1406
+   },
+   {
+    "task_idx": 4,
+    "prompt_tokens": 1311
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1398
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1140
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1146
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1193
+   },
+   {
+    "task_idx": 5,
+    "prompt_tokens": 1370
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1535
+   },
+   {
+    "task_idx": 6,
+    "prompt_tokens": 1440
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 1501
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 1577
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 1239
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 1288
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 1295
+   },
+   {
+    "task_idx": 7,
+    "prompt_tokens": 1299
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1630
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1670
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1578
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1739
+   },
+   {
+    "task_idx": 8,
+    "prompt_tokens": 1621
+   },
+   {
+    "task_idx": 9,
+    "prompt_tokens": 1522
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1495
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1526
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1430
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1298
+   },
+   {
+    "task_idx": 10,
+    "prompt_tokens": 1299
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1217
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1369
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1462
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1419
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1481
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1388
+   },
+   {
+    "task_idx": 11,
+    "prompt_tokens": 1260
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1655
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 2044
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 2384
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 2356
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 2040
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 2010
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1738
+   },
+   {
+    "task_idx": 12,
+    "prompt_tokens": 1775
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1355
+   },
+   {
+    "task_idx": 13,
+    "prompt_tokens": 1249
+   },
+   {
+    "task_idx": 14,
+    "prompt_tokens": 2313
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1288
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1471
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1712
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1302
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1252
+   },
+   {
+    "task_idx": 15,
+    "prompt_tokens": 1301
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1431
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1430
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1484
+   },
+   {
+    "task_idx": 16,
+    "prompt_tokens": 1494
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1561
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1625
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1348
+   },
+   {
+    "task_idx": 17,
+    "prompt_tokens": 1306
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 1349
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 1504
+   },
+   {
+    "task_idx": 18,
+    "prompt_tokens": 1523
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1576
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1609
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1265
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1660
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1405
+   },
+   {
+    "task_idx": 19,
+    "prompt_tokens": 1634
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1534
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1398
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1221
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1224
+   },
+   {
+    "task_idx": 20,
+    "prompt_tokens": 1297
+   }
+  ],
+  "per_position": [
+   {
+    "task_idx": 0,
+    "total_tokens": 9340,
+    "mistakes": 1,
+    "wall_ms": 9926
+   },
+   {
+    "task_idx": 1,
+    "total_tokens": 4098,
+    "mistakes": 0,
+    "wall_ms": 5623
+   },
+   {
+    "task_idx": 2,
+    "total_tokens": 10282,
+    "mistakes": 0,
+    "wall_ms": 11673
+   },
+   {
+    "task_idx": 3,
+    "total_tokens": 7284,
+    "mistakes": 0,
+    "wall_ms": 11011
+   },
+   {
+    "task_idx": 4,
+    "total_tokens": 6645,
+    "mistakes": 0,
+    "wall_ms": 10610
+   },
+   {
+    "task_idx": 5,
+    "total_tokens": 12027,
+    "mistakes": 3,
+    "wall_ms": 22277
+   },
+   {
+    "task_idx": 6,
+    "total_tokens": 6084,
+    "mistakes": 0,
+    "wall_ms": 8224
+   },
+   {
+    "task_idx": 7,
+    "total_tokens": 14055,
+    "mistakes": 2,
+    "wall_ms": 19567
+   },
+   {
+    "task_idx": 8,
+    "total_tokens": 13004,
+    "mistakes": 0,
+    "wall_ms": 15764
+   },
+   {
+    "task_idx": 9,
+    "total_tokens": 5148,
+    "mistakes": 1,
+    "wall_ms": 8147
+   },
+   {
+    "task_idx": 10,
+    "total_tokens": 15480,
+    "mistakes": 3,
+    "wall_ms": 24272
+   },
+   {
+    "task_idx": 11,
+    "total_tokens": 18374,
+    "mistakes": 1,
+    "wall_ms": 29231
+   },
+   {
+    "task_idx": 12,
+    "total_tokens": 27468,
+    "mistakes": 3,
+    "wall_ms": 34056
+   },
+   {
+    "task_idx": 13,
+    "total_tokens": 8880,
+    "mistakes": 1,
+    "wall_ms": 16959
+   },
+   {
+    "task_idx": 14,
+    "total_tokens": 5690,
+    "mistakes": 0,
+    "wall_ms": 7081
+   },
+   {
+    "task_idx": 15,
+    "total_tokens": 13940,
+    "mistakes": 0,
+    "wall_ms": 21256
+   },
+   {
+    "task_idx": 16,
+    "total_tokens": 9715,
+    "mistakes": 0,
+    "wall_ms": 13394
+   },
+   {
+    "task_idx": 17,
+    "total_tokens": 14009,
+    "mistakes": 3,
+    "wall_ms": 21641
+   },
+   {
+    "task_idx": 18,
+    "total_tokens": 10342,
+    "mistakes": 0,
+    "wall_ms": 17513
+   },
+   {
+    "task_idx": 19,
+    "total_tokens": 16598,
+    "mistakes": 2,
+    "wall_ms": 25299
+   },
+   {
+    "task_idx": 20,
+    "total_tokens": 11219,
+    "mistakes": 0,
+    "wall_ms": 16440
+   }
+  ]
+ }
+]

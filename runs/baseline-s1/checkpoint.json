@@ -1,0 +1,185 @@
+{
+ "run_id": "baseline-s1",
+ "mode": "baseline",
+ "seed": 1,
+ "order": [
+  "hcp-terraform-operator",
+  "osmosis",
+  "vault-config-operator",
+  "awx-operator",
+  "juno",
+  "neutron",
+  "prometheus",
+  "postgres",
+  "gonka",
+  "mysqld_exporter",
+  "redis",
+  "python",
+  "gaia",
+  "kube-green",
+  "blackbox_exporter",
+  "argocd-operator",
+  "onepassword-operator",
+  "alertmanager",
+  "golang",
+  "stargaze",
+  "node_exporter"
+ ],
+ "done": [
+  {
+   "repo_id": "hcp-terraform-operator",
+   "verdict": "FAIL",
+   "task_idx": 0
+  },
+  {
+   "repo_id": "osmosis",
+   "verdict": "FAIL",
+   "task_idx": 1
+  },
+  {
+   "repo_id": "vault-config-operator",
+   "verdict": "FAIL",
+   "task_idx": 2
+  },
+  {
+   "repo_id": "awx-operator",
+   "verdict": "FAIL",
+   "task_idx": 3
+  },
+  {
+   "repo_id": "juno",
+   "verdict": "FAIL",
+   "task_idx": 4
+  },
+  {
+   "repo_id": "neutron",
+   "verdict": "FAIL",
+   "task_idx": 5
+  },
+  {
+   "repo_id": "prometheus",
+   "verdict": "FAIL",
+   "task_idx": 6
+  },
+  {
+   "repo_id": "postgres",
+   "verdict": "FAIL",
+   "task_idx": 7
+  },
+  {
+   "repo_id": "gonka",
+   "verdict": "FAIL",
+   "task_idx": 8
+  },
+  {
+   "repo_id": "mysqld_exporter",
+   "verdict": "FAIL",
+   "task_idx": 9
+  },
+  {
+   "repo_id": "redis",
+   "verdict": "PASS",
+   "task_idx": 10
+  },
+  {
+   "repo_id": "python",
+   "verdict": "PASS",
+   "task_idx": 11
+  },
+  {
+   "repo_id": "gaia",
+   "verdict": "FAIL",
+   "task_idx": 12
+  },
+  {
+   "repo_id": "kube-green",
+   "verdict": "FAIL",
+   "task_idx": 13
+  },
+  {
+   "repo_id": "blackbox_exporter",
+   "verdict": "FAIL",
+   "task_idx": 14
+  },
+  {
+   "repo_id": "argocd-operator",
+   "verdict": "FAIL",
+   "task_idx": 15
+  },
+  {
+   "repo_id": "onepassword-operator",
+   "verdict": "FAIL",
+   "task_idx": 16
+  },
+  {
+   "repo_id": "alertmanager",
+   "verdict": "FAIL",
+   "task_idx": 17
+  },
+  {
+   "repo_id": "golang",
+   "verdict": "PASS",
+   "task_idx": 18
+  },
+  {
+   "repo_id": "stargaze",
+   "verdict": "FAIL",
+   "task_idx": 19
+  },
+  {
+   "repo_id": "node_exporter",
+   "verdict": "FAIL",
+   "task_idx": 20
+  }
+ ],
+ "lessons": [
+  {
+   "text": "A Dockerfile line downloading a checksum file from a GitHub release: not a download site. The line downloads verification material, not a binary or source code. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/checksums.txt -O /tmp/checksums.txt `",
+   "repo": "osmosis"
+  },
+  {
+   "text": "A Dockerfile line downloading a checksum file from a GitHub release: not a download site. The line downloads verification material, not a binary or source code. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/checksums.txt -O /tmp/checksums.txt `",
+   "repo": "juno"
+  },
+  {
+   "text": "A bash script line fetching a JSON file from a GitHub repository: not a download site. The line fetches chain registry data, not a binary or source code. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+   "repo": "juno"
+  },
+  {
+   "text": "A script line fetching a JSON file from a GitHub repository: not a download site. The line fetches version metadata, not a binary or source code. Example: `curl -s -f \"${version_url}\" \\`",
+   "repo": "prometheus"
+  },
+  {
+   "text": "A script line fetching a JSON file from a GitHub repository: not a download site. The line retrieves metadata for downloads, not a binary or source code. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+   "repo": "prometheus"
+  },
+  {
+   "text": "A Dockerfile line downloading a binary from a GitHub release with version variable: a download site, class PINNED. Requires GPG verification against a pinned key fingerprint. Example: `wget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \\`",
+   "repo": "postgres"
+  },
+  {
+   "text": "A Dockerfile line downloading a signature file from a GitHub release with version variable, class NOT_DOWNLOAD_SITE: not a download site. Is detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+   "repo": "postgres"
+  },
+  {
+   "text": "A Dockerfile line downloading a detached signature from a GitHub release: not a download site. The line downloads a verification file, not a binary or source code. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+   "repo": "redis"
+  },
+  {
+   "text": "A Dockerfile line downloading a detached signature from Python's official site: not a download site. The line downloads a verification file, not a binary or source code. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`",
+   "repo": "python"
+  },
+  {
+   "text": "Dockerfile ADD line downloading a binary from a GitHub release with version variable: a download site, class PINNED. The line downloads a pinned binary from a GitHub release, requiring GPG verification. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+   "repo": "gaia"
+  },
+  {
+   "text": "A Dockerfile line downloading a detached signature from a GitHub release: not a download site. The line downloads a verification file, not a binary or source code. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+   "repo": "golang"
+  },
+  {
+   "text": "A curl command downloading an install script from a GitHub repository: a download site, class NONE. The line downloads an installation script, not verification material or binary. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+   "repo": "node_exporter"
+  }
+ ]
+}

@@ -329,6 +329,9 @@ class Run:
         st = {"run_id": self.run_id, "mode": self.mode, "seed": self.seed, "order": self.order, "done": self.done}
         if isinstance(self.prov, Baseline):
             st["lessons"] = self.prov.lessons
+        else:
+            st["memory_support"] = {k: sorted(v) for k, v in self.prov.support.items()}
+            st["promoted"] = sorted(self.prov.promoted)
         return st
 
     def go(self, stop_after: int | None = None, resume: bool = False, log=print) -> list[dict]:
@@ -345,6 +348,9 @@ class Run:
                 self.order, self.done = st["order"], st["done"]
                 if isinstance(self.prov, Baseline):
                     self.prov.lessons = st.get("lessons", [])
+                else:
+                    self.prov.support = {k: set(v) for k, v in st.get("memory_support", {}).items()}
+                    self.prov.promoted = set(st.get("promoted", []))
             log(f"resume: {len(self.done)} of {len(self.order)} repositories already done")
         else:
             info = self.prov.setup()

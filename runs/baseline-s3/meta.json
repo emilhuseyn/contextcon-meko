@@ -1,0 +1,35 @@
+{
+  "run_id": "baseline-s3",
+  "mode": "baseline",
+  "seed": 3,
+  "order": [
+    "golang",
+    "postgres",
+    "redis",
+    "alertmanager",
+    "mysqld_exporter",
+    "juno",
+    "blackbox_exporter",
+    "onepassword-operator",
+    "vault-config-operator",
+    "hcp-terraform-operator",
+    "prometheus",
+    "gaia",
+    "gonka",
+    "neutron",
+    "python",
+    "argocd-operator",
+    "awx-operator",
+    "node_exporter",
+    "osmosis",
+    "stargaze",
+    "kube-green"
+  ],
+  "model": "qwen/qwen3-4b",
+  "price_in_per_m": 3.0,
+  "price_out_per_m": 15.0,
+  "started": "2026-12-17T17:48:59",
+  "setup": {
+    "handbook_chars": 12491
+  }
+}
