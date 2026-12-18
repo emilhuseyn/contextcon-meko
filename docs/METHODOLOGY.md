@@ -97,9 +97,27 @@ show this.
 ## Reproduce
 
 ```
-py -m pindesk run --mode baseline --seed 1      # and seeds 2 to 10
-py -m pindesk run --mode meko --seed 1          # and seeds 2 to 10   (tools/run_all.sh 1 2 3 4 5 6 7 8 9 10 does all 20)
-py -m pindesk score                             # docs/RESULTS.md, docs/results.json, docs/tokens-by-scale.png
+py -m pip install -r requirements.txt
+bash tools/run_all.sh 1 2 3 4 5 6 7 8 9 10      # all 20 runs, as runs/baseline-s<N> and runs/meko-s<N>
+py tools/meko_counter.py                        # Meko's own savings counters -> docs/meko-counter.json
+py -m pindesk score                             # scores every runs/baseline-s<N> and runs/meko-s<N>:
+                                                # docs/RESULTS.md, docs/results.json, docs/tokens-by-scale.png
 ```
 
-The code versions of the measured runs are in `runs/CODE_VERSION`.
+`tools/run_all.sh` stops if any `runs/<mode>-s<N>` it would write already exists, and `pindesk run` refuses to
+append to a run that has results (use `--resume`, or a new `--run-id`); the run files are append-only, so a reused
+ID would mix two runs. `py -m pindesk score runs/<a> runs/<b> ...` scores a chosen set instead.
+
+Versions used for the measured runs:
+
+| Part | Version |
+|---|---|
+| Pipeline code | `runs/CODE_VERSION` (git commit per seed set) |
+| Meko | 1.20261215.0 (commit 073f3bb), local, in WSL Ubuntu 24.04; the only Meko version installed |
+| Model | `qwen/qwen3-4b`, GGUF Q4_K_M (lmstudio-community/Qwen3-4B-GGUF), context 32,768, parallel 1, temperature 0 |
+| Model server | LM Studio, llama.cpp CUDA 12 runtime 2.87.0 (installed 17 Dec 2026 before the first run; selected now) |
+| YugabyteDB | `yugabytedb/yugabyte` 2026.1.3.3 |
+| Python | 3.13.7; matplotlib 3.11.1, Pillow 13.0.0 |
+| GPU | NVIDIA RTX 5070 Laptop; the 14 runs of seeds 4-10 were checked to run on mains power (seeds 1-3 were not logged) |
+
+New runs also write the Python, Meko and model-server versions into `runs/<id>/meta.json` (`versions`).

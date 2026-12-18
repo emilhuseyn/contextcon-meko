@@ -61,6 +61,30 @@ def _evidence(repo: corpus.Repo, site_path: str, ev: str) -> tuple[str, str]:
     return f"{path}:{line}", lines[line - 1].strip()[:200]
 
 
+def versions() -> dict:
+    """What the run used, best effort: Python, the Meko CLI and the model as the model server describes it."""
+    import platform
+    import shlex
+    import subprocess
+    import urllib.request
+    out = {"python": platform.python_version()}
+    for cmd in ("meko --version", "wsl -e bash -lc '$HOME/.local/bin/meko --version'"):
+        try:
+            r = subprocess.run(shlex.split(cmd), capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if r.returncode == 0 and r.stdout.strip():
+            out["meko"] = r.stdout.strip().splitlines()[0]
+            break
+    try:
+        url = llm.BASE_URL.rsplit("/v1", 1)[0] + "/api/v0/models/" + llm.MODEL
+        with urllib.request.urlopen(url, timeout=5) as r:
+            out["model"] = json.loads(r.read())
+    except (OSError, ValueError):
+        pass
+    return out
+
+
 class Run:
     def __init__(self, mode: str, seed: int, run_id: str | None = None, repo_ids: list[str] | None = None,
                  out_dir: Path = RUNS):
@@ -353,10 +377,12 @@ class Run:
                     self.prov.promoted = set(st.get("promoted", []))
             log(f"resume: {len(self.done)} of {len(self.order)} repositories already done")
         else:
+            if (self.dir / "tasks.jsonl").exists() or (self.dir / "calls.jsonl").exists():
+                raise SystemExit(f"runs/{self.run_id} already has results: use --resume, or a new --run-id")
             info = self.prov.setup()
             meta = {"run_id": self.run_id, "mode": self.mode, "seed": self.seed, "order": self.order,
                     "model": llm.MODEL, "price_in_per_m": llm.PRICE_IN, "price_out_per_m": llm.PRICE_OUT,
-                    "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "setup": info}
+                    "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "setup": info, "versions": versions()}
             meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
         rows = []
         done_ids = {d["repo_id"] for d in self.done}

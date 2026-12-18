@@ -104,7 +104,8 @@ Examples from run `meko-s1`: [reports/meko-s1/AUDIT.md](reports/meko-s1/AUDIT.md
 
 ## Setup
 
-Needs Python 3.11+ (standard library only), Pillow and ffmpeg for the video, Node 22+ for screenshots, and:
+Needs Python 3.11+ with `py -m pip install -r requirements.txt` (matplotlib for the chart, Pillow for the video;
+the pipeline itself uses only the standard library), ffmpeg for the video, Node 22+ for screenshots, and:
 
 1. **Meko** (local): `curl -fsSL https://mekodata.ai/install.sh | sh`, then `meko start`. The client reads the token with
    `meko token`, or set `MEKO_TOKEN`. On Windows, Meko runs in WSL and the client finds it through
@@ -123,7 +124,8 @@ Needs Python 3.11+ (standard library only), Pillow and ffmpeg for the video, Nod
 py -m pindesk run --mode baseline --seed 1       # without Meko
 py -m pindesk run --mode meko --seed 1           # with Meko
 bash tools/run_all.sh 1 2 3 4 5 6 7 8 9 10       # the measured set: 10 seeds x 2 modes
-py -m pindesk score                              # docs/RESULTS.md, docs/results.json, docs/tokens-by-scale.png
+py tools/meko_counter.py                         # Meko's own savings counters -> docs/meko-counter.json
+py -m pindesk score                              # every runs/baseline-s<N> and runs/meko-s<N> -> docs/RESULTS.md
 py -m pindesk ledger                             # load every run into YugabyteDB
 py -m pindesk audit meko-s1
 py -m pindesk explain meko-s1 prometheus:verify:Makefile.common:402

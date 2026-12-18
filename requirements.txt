@@ -1,0 +1,2 @@
+matplotlib>=3.8   # pindesk score: docs/tokens-by-scale.png (tested with 3.11.1)
+Pillow>=10        # video/render_demo.py (tested with 13.0.0)
