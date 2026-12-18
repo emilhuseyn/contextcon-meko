@@ -17,6 +17,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from pindesk import corpus  # noqa: E402
+from pindesk.score import _ci  # noqa: E402
 SHOTS = ROOT / "video" / "shots"
 DEMO = ROOT / "runs" / "demo"
 FONTS = Path("C:/Windows/Fonts")
@@ -134,8 +137,9 @@ def s_title(mv: Movie, D: dict) -> None:
     center(d, 0, W, 300, "PinDesk", UI_XL)
     center(d, 0, W, 400, "Four agents audit how open-source builds download binaries,", UI_L)
     center(d, 0, W, 460, "and remember what the maintainer taught them.", UI_L)
-    center(d, 0, W, 590, f"Meko as the context layer: {red:.0f}% fewer tokens on the same 21 audits, "
-                         "every decision traced.", UI_M, BLUE)
+    center(d, 0, W, 590, f"Meko as the context layer: {a['baseline']['sum_tokens'] / a['meko']['sum_tokens']:.2f}x "
+                         f"fewer tokens ({red:.0f}%), measured over {a['meko']['tasks']} audits. Meko says up to 15x.",
+           UI_M, BLUE)
     center(d, 0, W, 650, "Theme 08 Token efficiency  ·  shared memory across agents  ·  every decision traced", UI_M, DIM)
     center(d, 0, W, 710, "Meko 1.20261215 (local)  ·  YugabyteDB ledger  ·  qwen3-4b on a laptop GPU", UI_M, DIM)
     mv.add(img, 7)
@@ -167,7 +171,7 @@ def s_problem(mv: Movie, D: dict) -> None:
               real_lines("golang", "1.26/bookworm/Dockerfile", [19, 20, 50, 51]), GREEN)
     d.text((60, 730), "Corpus: Prometheus family, CosmWasm chains (incl. gonka), docker-library images, kubebuilder "
                       "operators.  72 download sites: 56 NONE, 4 SAME_ORIGIN, 12 PINNED.", font=UI_S, fill=DIM)
-    mv.add(img, 14)
+    mv.add(img, 12)
 
 
 def s_team(mv: Movie, D: dict) -> None:
@@ -196,7 +200,7 @@ def s_team(mv: Movie, D: dict) -> None:
         d.text((x + 20, y + 66), b, font=UI_S, fill=DIM)
     d.text((60, 790), "Ledger: every decision, site and lesson also lands in YugabyteDB (YSQL), joined to the Meko "
                       "trace by decision id.", font=UI_S, fill=DIM)
-    mv.add(img, 14)
+    mv.add(img, 12)
 
 
 def s_modes(mv: Movie, D: dict) -> None:
@@ -284,12 +288,99 @@ def s_results(mv: Movie, D: dict) -> None:
     mv.add(img, 18)
 
 
+def s_factor(mv: Movie, D: dict) -> None:
+    rows = D["rows"]
+    B = [r for r in rows if r["mode"] == "baseline"]
+    M = [r for r in rows if r["mode"] == "meko"]
+    f = sum(r["total_tokens"] for r in B) / sum(r["total_tokens"] for r in M)
+    img, d = base("The challenge quotes Meko: up to 15x fewer tokens. Measured here: about 3x, all of it input. The "
+                  "handbook is small; the instructions and the lines under review are a floor both modes pay.",
+                  "Meko's \"up to 15x\", tested")
+    d.text((100, 110), f"{f:.2f}x fewer tokens", font=UI_XL, fill=MEKO_C)
+    d.text((100, 200), f"{sum(r['total_tokens'] for r in B):,} → {sum(r['total_tokens'] for r in M):,} tokens, "
+                       f"{len(M)} runs × 21 repositories per mode", font=UI_M, fill=DIM)
+    pos = lambda rs, i: st.mean(r["per_position"][i]["total_tokens"] for r in rs)  # noqa: E731
+    items = [(f"Repository #{i + 1} of a run", pos(B, i), pos(M, i)) for i in (0, 9, 20)]
+    for a in ("reviewer", "verifier", "scout", "curator"):
+        items.append((f"{a.capitalize()}, all runs",
+                      sum(r["by_agent"][a]["prompt_tokens"] + r["by_agent"][a]["completion_tokens"] for r in B),
+                      sum(r["by_agent"][a]["prompt_tokens"] + r["by_agent"][a]["completion_tokens"] for r in M)))
+    xs = [100, 760, 1100, 1440]
+    for x, h, c in zip(xs, ["", "Baseline", "Meko", "Factor"], [DIM, BASE_C, MEKO_C, DIM]):
+        d.text((x, 280), h, font=UI_B, fill=c)
+    for i, (k, b, m) in enumerate(items):
+        y = 335 + i * 54
+        for x, v in zip(xs, [k, f"{b:,.0f}", f"{m:,.0f}", f"{b / m:.2f}x"]):
+            d.text((x, y), v, font=UI_M, fill=TEXT)
+    cp = ROOT / "docs" / "meko-counter.json"
+    if cp.exists():
+        c = json.loads(cp.read_text(encoding="utf-8"))
+        saved = sum(r["total_tokens"] for r in B) - sum(r["total_tokens"] for r in M)
+        d.text((100, 335 + len(items) * 54 + 20),
+               f"Meko's own counter: {c['tokens_saved']:,} tokens saved, {c['tokens_saved'] / saved:.1f}x the measured "
+               f"{saved:,} (it sizes the whole knowledge base at {c['kb_tokens_per_chunk']:,.0f} tokens per chunk).",
+               font=UI_S, fill=DIM)
+    mv.add(img, 14)
+
+
+def s_quality(mv: Movie, D: dict) -> None:
+    rows = D["rows"]
+    by = {(r["mode"], r["seed"]): r for r in rows}
+    seeds = sorted({r["seed"] for r in rows if ("baseline", r["seed"]) in by and ("meko", r["seed"]) in by})
+    conf = {m: {} for m in ("baseline", "meko")}
+    for r in rows:
+        for k, v in r["confusion"].items():
+            conf[r["mode"]][k] = conf[r["mode"]].get(k, 0) + v
+    img, d = base("Quality is not equal, and we do not claim it is. Most of the gap is one confusion: Meko's Verifier "
+                  "calls unchecked downloads SAME_ORIGIN. The line is still flagged, with the wrong class.",
+                  "What the saving cost in quality")
+    d.text((100, 110), f"Meko minus baseline, paired by seed, 95% interval ({len(seeds)} pairs)", font=UI_B, fill=TEXT)
+    for i, (label, key, scale, fmt) in enumerate((("Problem-site F1", "problem_f1", 1, "+.3f"),
+                                                  ("Decisions matching the maintainer, points", "decision_accuracy",
+                                                   100, "+.1f"),
+                                                  ("Verifier class accuracy, points", "verifier_accuracy", 100, "+.1f"),
+                                                  ("Maintainer corrections per run", "mistakes", 1, "+.1f"),
+                                                  ("Repository verdicts right, points", "verdict_accuracy", 100,
+                                                   "+.1f"))):
+        m, lo, hi = _ci([(by["meko", x][key] - by["baseline", x][key]) * scale for x in seeds])
+        y = 175 + i * 56
+        d.text((100, y), label, font=UI_M, fill=TEXT)
+        d.text((900, y), f"{m:{fmt}}", font=UI_M, fill=RED if (m < 0) != (key == "mistakes") else GREEN)
+        d.text((1150, y), f"{lo:{fmt}} to {hi:{fmt}}", font=UI_M, fill=DIM)
+    labs = corpus.labels()
+    repos = sorted({k.split("|")[0] for k in labs})
+    fail = sum(corpus.repo_verdict(x, labs) == "FAIL" for x in repos) / len(repos)
+    errs = sorted({e.split(":")[0] for r in rows for e in r["verdict_errors"]})
+    notes = [f"NONE called SAME_ORIGIN: Meko {conf['meko'].get('NONE>SAME_ORIGIN', 0)}, baseline "
+             f"{conf['baseline'].get('NONE>SAME_ORIGIN', 0)} (both are problem sites)",
+             f"Unsafe downloads called PINNED: Meko {conf['meko'].get('NONE>PINNED', 0) + conf['meko'].get('SAME_ORIGIN>PINNED', 0)}"
+             f", baseline {conf['baseline'].get('NONE>PINNED', 0) + conf['baseline'].get('SAME_ORIGIN>PINNED', 0)}",
+             f"Verdicts: always answering FAIL would score {fail * 100:.0f}%; every wrong verdict is on "
+             f"{', '.join(errs) or 'none'}"]
+    for i, n in enumerate(notes):
+        d.text((100, 490 + i * 56), "•  " + n, font=UI_M, fill=TEXT)
+    mv.add(img, 15)
+
+
+def s_v2(mv: Movie, D: dict) -> None:
+    p = ROOT / "docs" / "results-v2.json"
+    if not p.exists() or not (ROOT / "docs" / "frontier.png").exists():
+        print("no v2 results yet")
+        return
+    v2 = json.loads(p.read_text(encoding="utf-8"))
+    img, d = base(f"Post-hoc Meko v2 ({len(v2)} runs), declared before its runs: the Verifier always sees the handbook's "
+                  "NONE shapes, weak lessons are not shown. Designed after seeing v1's errors, so not a clean test.",
+                  "Tokens against quality")
+    fit_shot(img, ROOT / "docs" / "frontier.png", (80, 100, 1840, 880))
+    mv.add(img, 12)
+
+
 def s_chart(mv: Movie, D: dict) -> None:
     img, d = base("As the team audits more repositories, the baseline's prompts carry the whole handbook and a "
                   "growing blackboard every time; Meko sends only what matches, so the gap widens with scale.",
                   "Reduction at different scales")
     fit_shot(img, ROOT / "docs" / "tokens-by-scale.png", (80, 100, 1840, 900))
-    mv.add(img, 12)
+    mv.add(img, 10)
 
 
 def s_shot(mv: Movie, name: str, caption: str, scene: str, seconds: float, crop=None) -> None:
@@ -370,7 +461,8 @@ def s_close(mv: Movie, D: dict) -> None:
     abl = (sum(x["helped"] for x in sums), sum(x["hurt"] for x in sums))
     img, d = base()
     center(d, 0, W, 260, "PinDesk", UI_XL)
-    lines = [f"{red:.1f}% fewer tokens over {a['meko']['tasks']} repository audits; problem-site F1 "
+    lines = [f"{a['baseline']['sum_tokens'] / a['meko']['sum_tokens']:.2f}x ({red:.1f}%) fewer tokens over "
+             f"{a['meko']['tasks']} repository audits; quality not equal: problem-site F1 "
              f"{a['baseline']['problem_f1']:.3f} vs {a['meko']['problem_f1']:.3f}",
              "every decision a Meko turn: reasoning, plan, retrieved context, call trace, prompt artifact",
              f"lessons shared by all four agents: replayed without them, {abl[0]} answers get worse and {abl[1]} "
@@ -389,36 +481,35 @@ def main(frames: str, out: str) -> None:
     s_title(mv, D)
     s_problem(mv, D)
     s_team(mv, D)
+    s_shot(mv, "meko-trace.png", "Meko's web UI, unchanged: one Verifier decision as a Meko turn, with the "
+           "context_search calls it made, the lessons it saw on the memory map, its reasoning and plan.",
+           "Every decision is a Meko turn", 12, crop=(260, 180, 1900, 1000))
+    s_shot(mv, "meko-metrics.png", "One run's datapack in Meko: the handbook as a 34-chunk knowledge base, the team's "
+           "memories (shared and promoted), 85 conversations, 313 context searches.", "Meko datapack", 8,
+           crop=(260, 200, 1900, 720))
     s_modes(mv, D)
     s_race(mv, D)
     s_results(mv, D)
+    s_factor(mv, D)
+    s_quality(mv, D)
+    s_v2(mv, D)
     s_chart(mv, D)
-    s_shot(mv, "meko-trace.png", "Meko's web UI, unchanged: a Verifier decision with its trace: the context_search "
-           "it made, the lessons it saw on the memory map, its reasoning and plan.", "Decision trace in Meko", 16)
     s_shot(mv, "meko-memories.png", "The lessons the Curator wrote from the maintainer's corrections, in Meko's shared "
-           "memory: every agent's context_search can return them.", "Shared memory", 10)
+           "memory: every agent's context_search can return them.", "Shared memory", 8)
     s_shot(mv, "meko-collective.png", "A lesson that a second repository teaches again, or confirms, is promoted with "
            "memory_promote to the datapack's collective memory and becomes part of its knowledge.",
-           "Collective memory", 9)
+           "Collective memory", 8)
     s_ablation(mv, D)
     s_shot(mv, "explain-top.png", "pindesk explain: one decision in plain language for a non-engineer, built from "
-           "the Meko turn and the prompt artifact.", "Explain this decision", 14)
-    s_shot(mv, "explain-bottom.png", "What the agent looked at, what it took from the team's memory, and each step "
-           "Meko recorded, with timings.", "Explain this decision", 12)
+           "the Meko turn and the prompt artifact.", "Explain this decision", 9)
     s_shot(mv, "audit.png", "pindesk audit: the audit report, generated from Meko's trace data and SQL over the "
-           "YugabyteDB ledger. 155 decisions, every one with a Meko trace, 0 missing.", "Audit report", 12)
-    s_shot(mv, "audit-finding.png", "Each unsafe download with the Verifier's reason, the Reviewer's fix, what Meko "
-           "supplied, and the trace to open, so an auditor can check every finding.", "Audit report", 12)
+           "YugabyteDB ledger. 155 decisions, every one with a Meko trace, 0 missing.", "Audit report", 8)
     s_terminal(mv, "resume.txt", "terminal: stop a run, then resume it from its Meko checkpoint",
-               "A run stopped after 4 repositories picks up from the checkpoint artifact in its Meko orchestrator "
-               "conversation, with its shared memory and promotion state intact.", "Resume", 12)
-    s_terminal(mv, "replay.txt", "terminal: replay a recorded decision from its prompt artifact",
-               "Replay re-asks the model with the exact recorded prompt. Without the team's lessons (the first was "
-               "learned from the maintainer's correction on mysqld_exporter) the Verifier gets this line wrong.",
-               "Replay", 14)
+               "FAIL is each repository's verdict (it has unsafe downloads), not an error. The run stops after 4 "
+               "repositories and resumes from the checkpoint artifact in its Meko conversation.", "Resume", 9)
     s_terminal(mv, "ledger.txt", "terminal: SQL over the YugabyteDB ledger",
                "Every run in YSQL: decisions joined to their Meko turns, sites with the maintainer's labels, lessons.",
-               "YugabyteDB ledger", 10)
+               "YugabyteDB ledger", 9)
     s_close(mv, D)
     print(f"video length {mv.total():.1f} s")
     mv.write(Path(out))
