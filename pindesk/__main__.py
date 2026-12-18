@@ -10,7 +10,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("run", help="audit the corpus once in one mode")
-    r.add_argument("--mode", choices=["baseline", "meko"], required=True)
+    r.add_argument("--mode", choices=["baseline", "meko", "meko-v2"], required=True,
+                   help="meko-v2: the post-hoc variant described in docs/METHODOLOGY.md")
     r.add_argument("--seed", type=int, default=1, help="repository order")
     r.add_argument("--run-id")
     r.add_argument("--repos", help="comma-separated repository ids (default: all)")

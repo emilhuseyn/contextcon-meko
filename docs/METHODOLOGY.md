@@ -94,6 +94,33 @@ show this.
 - Temperature 0 makes each run close to deterministic for a given context; variance across seeds comes from the
   order of repositories, which changes what has been learned when.
 
+## Post-hoc variant: Meko v2 (declared before its runs)
+
+The measured configuration above (v1) does not keep quality equal: its Verifier calls NONE downloads SAME_ORIGIN
+(49 times over 10 runs) and some lessons are injected at low match scores. After an outside review of v1's results
+we defined v2, a separate mode (`--mode meko-v2`, runs `meko-v2-s<N>`). v1's runs, numbers and code path are kept
+unchanged; v2 is reported next to them, never in their place, and it is post-hoc: it was designed after seeing
+v1's errors on this same corpus, so its numbers are not a clean test.
+
+What v2 changes, all in the Meko context layer (`pindesk/context.py`, `pindesk/pipeline.py`):
+
+1. **Verifier search question**: v1 asks whether the file is checked "against a pinned hash, a signature with a
+   pinned key, a checksum from the same release, or not at all"; v2 names the shapes of all three classes.
+2. **Pinned passage**: v1's Verifier never retrieved the handbook's "NONE: common shapes" passage (0 of 796
+   Verifier decisions), and the v2 question alone did not change that. v2 finds that passage once per run in
+   Meko's knowledge base and adds it to every Verifier decision.
+3. **Lessons below a match score of 0.5 are not shown** (v1 showed the top 3 whatever their score; the median
+   score of a shown lesson was 0.32).
+4. **Promoted lessons get their own slots** (up to 3, same 0.5 floor) instead of competing with handbook passages
+   for the 4 handbook slots.
+5. **No duplicate lessons from one repository**: a lesson the same repository already taught (similarity 0.85 or
+   more) is not stored again.
+
+How it was fixed: the settings above were set from the review's suggestions and the v1 error analysis. Two smoke
+runs on two repositories (alertmanager, juno) checked the code path; the first showed that change 1 alone did not
+retrieve the passage, so change 2 was added. Nothing was changed after that. v2 then runs once on seeds 1-10
+against the same baseline runs (the baseline code path is unchanged), followed by the same lesson ablation.
+
 ## Reproduce
 
 ```

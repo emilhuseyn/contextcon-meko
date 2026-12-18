@@ -99,8 +99,13 @@ class MekoMode:
     mode = "meko"
 
     def __init__(self, run_id: str, meko: Meko | None = None, k_kb: int = 4, k_mem: int = 3,
-                 promote_at: float = 0.85):
+                 promote_at: float = 0.85, v2: bool = False):
         self.run_id = run_id
+        # v2 (post-hoc, declared in docs/METHODOLOGY.md): lessons below min_lesson are not shown, promoted lessons
+        # get their own slots instead of competing with handbook passages, and a lesson the same repository
+        # already taught is not stored twice. v1 (v2=False) is the measured configuration and is unchanged.
+        self.v2, self.min_lesson = v2, 0.5
+        self.pinned: list[dict] | None = None
         self.m = meko or Meko()
         self.k_kb, self.k_mem, self.promote_at = k_kb, k_mem, promote_at
         self.dp = ""
@@ -158,19 +163,29 @@ class MekoMode:
         """Two context_search calls: the knowledge base (handbook passages and promoted lessons) for a question
         about the policy, and shared memory (lessons) for the code at hand."""
         t0 = self._t()
-        r = self.m.search(self.dp, self.conv[agent], agent, (kb_query or query)[:1500], limit=self.k_kb,
-                          source="knowledge_base")
-        seen, kb = set(), []
+        r = self.m.search(self.dp, self.conv[agent], agent, (kb_query or query)[:1500],
+                          limit=self.k_kb + (self.k_mem if self.v2 else 0), source="knowledge_base")
+        seen, kb, kb_lessons = set(), [], []
         for c in (r.get("results") or {}).get("knowledge_base") or []:
-            if c["id"] not in seen and len(kb) < self.k_kb:
-                seen.add(c["id"])
+            if c["id"] in seen:
+                continue
+            seen.add(c["id"])
+            if self.v2 and _section(c.get("chunk_text", "")).startswith("team lesson"):
+                if c.get("rerank_score", 0) >= self.min_lesson and len(kb_lessons) < self.k_mem:
+                    kb_lessons.append(c)
+            elif len(kb) < self.k_kb:
                 kb.append(c)
         r2 = self.m.search(self.dp, self.conv[agent], agent, query[:1500], limit=self.k_mem, source="memory")
         mem = ((r2.get("results") or {}).get("memory") or [])[: self.k_mem]
+        if self.v2:
+            mem = [x for x in mem if x.get("score", 0) >= self.min_lesson]
+            if agent == "verifier":
+                kb += [c for c in self._pinned(agent) if c["id"] not in {k["id"] for k in kb}]
         parts = ["## Handbook excerpts (Meko knowledge base)"]
         parts += [c["chunk_text"] for c in kb] or ["(no excerpt matched)"]
-        parts += ["## Team lessons (Meko shared memory)" + LESSONS_NOTE,
-                  _bullets([x["memory"] for x in mem]) or "(none matched)"]
+        lessons = [c["chunk_text"].split("\n\n", 1)[-1] for c in kb_lessons] + [x["memory"] for x in mem]
+        parts += ["## Team lessons (Meko shared memory)" + LESSONS_NOTE, _bullets(lessons) or "(none matched)"]
+        kb = kb + kb_lessons
         refs = {"query": query[:300], "kb_query": (kb_query or query)[:300], "kb": [c["id"] for c in kb],
                 "kb_docs": [c.get("document_id") for c in kb],
                 "kb_sections": [_section(c.get("chunk_text", "")) for c in kb],
@@ -179,6 +194,16 @@ class MekoMode:
                 "memory_repos": [(x.get("metadata") or {}).get("repo_id") for x in mem],
                 "meko_token_savings": [r.get("token_savings"), r2.get("token_savings")]}
         return Ctx("\n\n".join(parts), refs, self._ms(t0))
+
+    def _pinned(self, agent: str) -> list[dict]:
+        """v2: the handbook's "NONE: common shapes" passage, found once in Meko's knowledge base and then given to
+        every Verifier decision, because the Verifier's own search does not rank it (v1 never retrieved it)."""
+        if self.pinned is None:
+            r = self.m.search(self.dp, self.conv[agent], agent, "NONE: common shapes of an unchecked download",
+                              limit=4, source="knowledge_base")
+            self.pinned = [c for c in (r.get("results") or {}).get("knowledge_base") or []
+                           if _section(c.get("chunk_text", "")).endswith("NONE: common shapes")]
+        return self.pinned
 
     # ---- decision traces -----------------------------------------------------------------------------------
     def record(self, agent: str, repo, decision_id: str, summary: str, output: dict, why: str, plan: list[str],
@@ -226,6 +251,10 @@ class MekoMode:
                                agent_id="curator", query=x["text"], limit=1).get("results") or []
             top = hits[0] if hits else None
             raw = top.get("raw_similarity_score", top.get("score", 0)) if top else 0
+            if self.v2 and top and raw >= self.promote_at and (top.get("metadata") or {}).get("repo_id") == repo.id:
+                out.append({"text": x["text"], "action": "duplicate", "memory_id": top["id"],
+                            "reason": "this repository already taught it", "similarity": round(raw, 3)})
+                continue
             if top and raw >= self.promote_at and top["id"] not in self.promoted and \
                     (top.get("metadata") or {}).get("repo_id") != repo.id:
                 self.m.call("memory_promote", datapack_id=self.dp, conversation_id=self.conv["curator"],

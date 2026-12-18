@@ -22,6 +22,11 @@ SCOUT_Q = ("Which lines are download sites, and which are not (package installs,
            "metadata lookups, health checks, function calls)? ")
 VERIFY_Q = ("Is the downloaded file checked against a pinned hash, a signature with a pinned key, a checksum from the "
             "same release, or not at all? ")
+# v2 (post-hoc): v1's question names the checked classes and only "not at all" for NONE; v2 names the shapes of all
+# three classes. (It still does not rank the "NONE: common shapes" passage, so v2 also pins that passage.)
+VERIFY_Q2 = ("Which class fits: PINNED (compared with a hash or a key written in the repository), SAME_ORIGIN (the "
+             "expected checksum is downloaded from the same release), or NONE (no check at all: a script piped into "
+             "sh, an archive piped into tar, ADD without --checksum, a tool downloaded and made executable)? ")
 CHECK_WORDS = re.compile(r"sha256|sha512|shasum|sha1sum|checksum|gpg|cosign|verify|--checksum|signature", re.I)
 
 
@@ -92,7 +97,7 @@ class Run:
         self.run_id = run_id or f"{mode}-s{seed}-{time.strftime('%Y%m%d-%H%M%S')}"
         self.dir = out_dir / self.run_id
         self.dir.mkdir(parents=True, exist_ok=True)
-        self.prov = MekoMode(self.run_id) if mode == "meko" else Baseline(self.run_id)
+        self.prov = MekoMode(self.run_id, v2=mode == "meko-v2") if mode.startswith("meko") else Baseline(self.run_id)
         self.repos = {r.id: r for r in corpus.repos()}
         ids = repo_ids or list(self.repos)
         self.order = order(seed, ids)
@@ -115,7 +120,7 @@ class Run:
 
     def _plan(self, agent: str, extra: list[str]) -> list[str]:
         first = ("search Meko (knowledge base + shared memory) for the rules and lessons that fit"
-                 if self.mode == "meko" else "read the whole handbook, the lessons blackboard and the transcript")
+                 if self.mode.startswith("meko") else "read the whole handbook, the lessons blackboard and the transcript")
         return [first] + extra
 
     def _ask(self, agent: str, ctx, task: str) -> llm.Call:
@@ -204,7 +209,8 @@ class Run:
             task = agents.verifier_task(repo.repo, path, line, line_text, blk, defs, helper)
             checks = [x.strip()[:120] for x in blk.splitlines() if CHECK_WORDS.search(x)][:3]
             query = f"{path}: {line_text} " + " ".join(checks)
-            ctx = self.prov.context("verifier", query, repo, kb_query=VERIFY_Q + query)
+            ctx = self.prov.context("verifier", query, repo,
+                                    kb_query=(VERIFY_Q2 if self.mode == "meko-v2" else VERIFY_Q) + query)
             call = self._ask("verifier", ctx, task)
             calls.append(call)
             cls = call.output.get("class", "NONE")
