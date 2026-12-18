@@ -82,6 +82,8 @@ side by side.
 Did the shared memory matter? Every Scout and Verifier decision that used a team lesson from Meko was asked again
 without it (1,192 decisions over the 10 Meko runs, same prompt artifact otherwise). 203 answers changed: the lessons
 fixed 142 and broke 53, so 980 answers were right with the lessons and 891 without (`reports/meko-s*/ABLATION.md`).
+How lessons are written, shared, promoted to collective memory and reused, run by run:
+[docs/MEMORY.md](docs/MEMORY.md).
 
 ![Tokens by scale](docs/tokens-by-scale.png)
 

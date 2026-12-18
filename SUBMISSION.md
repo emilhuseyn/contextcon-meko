@@ -38,6 +38,7 @@ https://github.com/emilhuseyn/contextcon-meko (private until Emil approves makin
 - Methodology: `docs/METHODOLOGY.md`
 - Results (token, latency, cost and quality metrics; 10 runs per mode, each run covers all 21 repositories): `docs/RESULTS.md`
 - Audit report example: `reports/meko-s1/AUDIT.md`; what the lessons changed: `reports/meko-s*/ABLATION.md`
+- Shared memory, lesson lifecycle and the 10-run replay totals: `docs/MEMORY.md`
 
 ## Short description (if the form asks for one)
 

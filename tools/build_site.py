@@ -107,6 +107,10 @@ def main(run_id: str) -> None:
     if abl.exists():
         (SITE / "ablation.html").write_text(page(f"PinDesk lessons replay {run_id}",
                                                  md_to_html(abl.read_text(encoding="utf-8"))), encoding="utf-8")
+    mem = ROOT / "docs" / "MEMORY.md"
+    if mem.exists():
+        (SITE / "memory.html").write_text(page("PinDesk shared memory", md_to_html(mem.read_text(encoding="utf-8"))),
+                                          encoding="utf-8")
     explains = sorted((ROOT / "reports" / run_id / "explain").glob("*.html"))
     for p in explains:
         shutil.copy(p, SITE / "explain" / p.name)
@@ -123,8 +127,10 @@ def main(run_id: str) -> None:
     <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, {len(agg['meko'])} runs each, every run covers all 21 repositories): the factor by scale, Meko's own counter, paired 95% intervals and where quality dropped</li>
     <li><a href="audit.html">Audit report for run {e(run_id)}</a>, built from Meko trace data and the YugabyteDB
     ledger</li>
-    <li><a href="ablation.html">What the team's lessons changed</a>: every decision that used a lesson from Meko's
-    shared memory, replayed without it</li>
+    <li><a href="memory.html">Shared memory across all runs</a>: how lessons are written, shared, promoted to
+    collective memory, and what they changed in every Meko run (each decision that used a lesson replayed
+    without it)</li>
+    <li><a href="ablation.html">The same replay, decision by decision, for run {e(run_id)}</a></li>
     <li>Explain this decision (plain language, one page each):<ul>
     {''.join(f'<li><a href="explain/{e(p.name)}">{e(p.stem.replace("_", " "))}</a></li>' for p in explains)}
     </ul></li>
