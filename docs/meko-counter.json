@@ -1,0 +1,105 @@
+{
+ "runs": 10,
+ "tokens_if_raw": 96095000,
+ "tokens_saved": 84212800,
+ "tokens_sent": 11882200,
+ "requests": 2858,
+ "saved_pct": 87.63494458608669,
+ "example_run": "meko-s1",
+ "kb_chunks": 34,
+ "kb_bytes": 12483,
+ "kb_tokens": 34000,
+ "kb_tokens_per_chunk": 1000.0,
+ "per_run": {
+  "meko-s1": {
+   "tokens_if_raw_total": 9368000,
+   "tokens_saved_total": 8198000,
+   "tokens_sent_total": 1170000,
+   "savings_requests": 288,
+   "kb_chunk_count": 34,
+   "kb_bytes": 12483,
+   "kb_tokens": 34000
+  },
+  "meko-s2": {
+   "tokens_if_raw_total": 9434000,
+   "tokens_saved_total": 8219200,
+   "tokens_sent_total": 1214800,
+   "savings_requests": 294,
+   "kb_chunk_count": 35,
+   "kb_bytes": 12483,
+   "kb_tokens": 35000
+  },
+  "meko-s3": {
+   "tokens_if_raw_total": 9375000,
+   "tokens_saved_total": 8194000,
+   "tokens_sent_total": 1181000,
+   "savings_requests": 283,
+   "kb_chunk_count": 36,
+   "kb_bytes": 12483,
+   "kb_tokens": 36000
+  },
+  "meko-s4": {
+   "tokens_if_raw_total": 9098000,
+   "tokens_saved_total": 7934400,
+   "tokens_sent_total": 1163600,
+   "savings_requests": 278,
+   "kb_chunk_count": 35,
+   "kb_bytes": 12483,
+   "kb_tokens": 35000
+  },
+  "meko-s5": {
+   "tokens_if_raw_total": 9548000,
+   "tokens_saved_total": 8345800,
+   "tokens_sent_total": 1202200,
+   "savings_requests": 285,
+   "kb_chunk_count": 37,
+   "kb_bytes": 12483,
+   "kb_tokens": 37000
+  },
+  "meko-s6": {
+   "tokens_if_raw_total": 10120000,
+   "tokens_saved_total": 8862200,
+   "tokens_sent_total": 1257800,
+   "savings_requests": 294,
+   "kb_chunk_count": 38,
+   "kb_bytes": 12483,
+   "kb_tokens": 38000
+  },
+  "meko-s7": {
+   "tokens_if_raw_total": 9519000,
+   "tokens_saved_total": 8304000,
+   "tokens_sent_total": 1215000,
+   "savings_requests": 287,
+   "kb_chunk_count": 37,
+   "kb_bytes": 12483,
+   "kb_tokens": 37000
+  },
+  "meko-s8": {
+   "tokens_if_raw_total": 9954000,
+   "tokens_saved_total": 8834800,
+   "tokens_sent_total": 1119200,
+   "savings_requests": 283,
+   "kb_chunk_count": 38,
+   "kb_bytes": 12483,
+   "kb_tokens": 38000
+  },
+  "meko-s9": {
+   "tokens_if_raw_total": 9957000,
+   "tokens_saved_total": 8766400,
+   "tokens_sent_total": 1190600,
+   "savings_requests": 285,
+   "kb_chunk_count": 39,
+   "kb_bytes": 12483,
+   "kb_tokens": 39000
+  },
+  "meko-s10": {
+   "tokens_if_raw_total": 9722000,
+   "tokens_saved_total": 8554000,
+   "tokens_sent_total": 1168000,
+   "savings_requests": 281,
+   "kb_chunk_count": 36,
+   "kb_bytes": 12483,
+   "kb_tokens": 36000
+  }
+ }
+}

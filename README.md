@@ -20,6 +20,25 @@ Meko artifacts. A YugabyteDB (YSQL) ledger holds every decision, joined to its M
 Built for ContextCon 2026, Theme 08 (Token efficiency). Every decision is traced in Meko, so the token
 saving can be checked decision by decision.
 
+## Meko's "up to 15x", tested
+
+The challenge quotes Meko: multi-agent systems "burn up to 15x fewer tokens" with it. Measured here, over 10 runs
+of the same 21 repository audits per mode: **2.97x fewer tokens** (7,265,364 → 2,444,700, 66.4% fewer).
+
+- **By scale**: 2.82x on the first repository of a run, rising to 3.17x on the 21st, because the baseline's shared
+  lesson board and transcript grow while Meko's retrieved context stays bounded. By agent: Reviewer 3.32x, Verifier
+  3.05x, Scout 2.85x, Curator 1.01x (it reads only the maintainer's corrections in both modes).
+- **Where it comes from**: all of it is input; output tokens are the same (149,045 vs 148,347). The whole handbook
+  is 81% of the context the baseline sends; Meko sends its best few passages and the relevant lessons instead.
+- **Why not 15x**: the instructions, the build-file lines under review and the passages that are kept are a floor
+  both modes pay, and the handbook is small (five files). A bigger knowledge base or a longer shared history would
+  widen the gap; we did not inflate the handbook to show that.
+- **Meko's own counter** says 84,212,800 tokens saved over the same 10 runs (8.1x), 17.5 times the measured
+  4,820,664. It compares each search with sending the whole knowledge base, sized at 1,000 tokens per indexed chunk;
+  the numbers above are the model server's counts of what it actually received.
+
+Details: [docs/RESULTS.md](docs/RESULTS.md#mekos-up-to-15x-tested).
+
 ## Results
 
 Same four agents, same model (qwen3-4b, local), same instructions and code, same repository orders; only the
@@ -34,12 +53,25 @@ context layer differs. **10 runs per mode (seeds 1-10). Each run audits all 21 r
 | Cost per task (USD, at the Claude Sonnet 4.6 list price) | 0.1123 ± 0.0031 | 0.0434 ± 0.0009 |
 | Quality: problem-site F1 | 0.936 ± 0.018 | 0.921 ± 0.016 |
 | Decisions matching the maintainer | 91.3% ± 1.8 | 86.6% ± 2.5 |
+| Verifier class accuracy | 95.9% ± 2.6 | 88.9% ± 3.8 |
+| Maintainer corrections per run | 11.4 ± 2.4 | 17.5 ± 3.2 |
 | Repository verdicts correct | 96.7% ± 2.3 | 100.0% ± 0.0 |
 
-**66.4% fewer tokens with Meko** (paired by seed: 66.3 ± 0.9%, range 65.1-67.4%). The saving costs some per-line
-quality: problem-site F1 is 0.015 lower with Meko (lower in 8 of 10 seed pairs), and Meko matched the maintainer on
-86.6% of lines against 91.3%. Meko got every repository verdict right in all 10 runs. On this machine Meko mode is
-slower (17.8 s vs 12.8 s per repository): local Meko's search adds about 7.0 s per repository, while the long
+**66.4% fewer tokens with Meko** (paired by seed: 66.3%, 95% CI 65.7-67.0%).
+
+**Quality is not equal, and we do not claim it is.** The challenge asks to keep quality equal; this build does not
+fully do that. Paired by seed, Meko's problem-site F1 is 0.014 lower (95% CI 0.005-0.024 lower; lower in 8 of 10
+seeds), it matches the maintainer on 4.7 points fewer lines, its Verifier picks the right class 7.1 points less
+often (lower in all 10 seeds), and the maintainer has to correct 17.5 answers per run instead of 11.4. Most of that
+is one confusion: Meko's Verifier calls 49 NONE downloads SAME_ORIGIN over the 10 runs (the baseline never does).
+Both are problem sites, so the line is still flagged, but with the wrong class, which the maintainer corrects. In the other
+direction, Meko called an unsafe download PINNED 5 times against the baseline's 12, which is the miss that matters
+most. Repository verdicts: Meko was right on all 21 in every run and the baseline on 96.7%, but the labels make 17
+of 21 repositories FAIL, so always answering FAIL scores 81%, and all 7 wrong baseline verdicts are on one
+repository (postgres). The confusion table and the intervals are in
+[docs/RESULTS.md](docs/RESULTS.md#quality-in-detail).
+
+On this machine Meko mode is slower (17.8 s vs 12.8 s per repository): local Meko's search adds about 7.0 s per repository, while the long
 baseline prompts are cheap on a local GPU. Cost is estimated at the Anthropic API list price of Claude Sonnet 4.6
 ($3 per million input tokens, $15 per million output) applied to the qwen3 token counts; the local runs cost nothing.
 

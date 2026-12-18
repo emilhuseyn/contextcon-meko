@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from pindesk import corpus  # noqa: E402
+from pindesk import corpus, score  # noqa: E402
 
 e = html.escape
 
@@ -42,6 +42,67 @@ def ablation_slide() -> str:
     </p>""")
 
 
+def factor_slide(rows: list[dict]) -> str:
+    B = [r for r in rows if r["mode"] == "baseline"]
+    M = [r for r in rows if r["mode"] == "meko"]
+    f = sum(r["total_tokens"] for r in B) / sum(r["total_tokens"] for r in M)
+    pos = lambda rs, i: st.mean(r["per_position"][i]["total_tokens"] for r in rs)  # noqa: E731
+    n = min(len(r["per_position"]) for r in B + M)
+    cells = "".join(f"<tr><td>Repository #{i + 1} of a run</td><td>{pos(B, i):,.0f}</td><td>{pos(M, i):,.0f}</td>"
+                    f"<td class=m>{pos(B, i) / pos(M, i):.2f}x</td></tr>" for i in sorted({0, 9, n - 1}))
+    for a in ("reviewer", "verifier", "scout", "curator"):
+        b = sum(r["by_agent"][a]["prompt_tokens"] + r["by_agent"][a]["completion_tokens"] for r in B)
+        k = sum(r["by_agent"][a]["prompt_tokens"] + r["by_agent"][a]["completion_tokens"] for r in M)
+        cells += f"<tr><td>{a.capitalize()}, all runs</td><td>{b:,}</td><td>{k:,}</td><td class=m>{b / k:.2f}x</td></tr>"
+    cp = ROOT / "docs" / "meko-counter.json"
+    counter = ""
+    if cp.exists():
+        c = json.loads(cp.read_text(encoding="utf-8"))
+        saved = sum(r["total_tokens"] for r in B) - sum(r["total_tokens"] for r in M)
+        counter = (f"<p class=dim>Meko's own counter says {c['tokens_saved']:,} tokens saved "
+                   f"({c['tokens_if_raw'] / c['tokens_sent']:.1f}x), {c['tokens_saved'] / saved:.1f} times the measured "
+                   f"{saved:,}: it sizes the whole knowledge base at {c['kb_tokens_per_chunk']:,.0f} tokens per chunk. "
+                   f"The table counts what the model received.</p>")
+    return (f"""<h1>Meko's "up to 15x", tested</h1><p class=big>Measured: <b class=m>{f:.2f}x fewer tokens</b>
+    on the same {sum(r['tasks'] for r in M)} audits. All of it is input: the whole handbook is
+    {sum(r['handbook_chars_sent'] for r in B) / sum(r['context_chars'] for r in B) * 100:.0f}% of the baseline's
+    context.</p><table class=abl><tr><th></th><th class=b>Baseline</th><th class=m>Meko</th><th>Factor</th></tr>
+    {cells}</table>{counter}""")
+
+
+def quality_slide(rows: list[dict]) -> str:
+    by = {(r["mode"], r["seed"]): r for r in rows}
+    seeds = sorted({r["seed"] for r in rows if ("baseline", r["seed"]) in by and ("meko", r["seed"]) in by})
+    def d(key: str, scale: float = 1.0) -> tuple[float, float, float]:
+        return score._ci([(by["meko", s][key] - by["baseline", s][key]) * scale for s in seeds])
+    conf = {m: {} for m in ("baseline", "meko")}
+    for r in rows:
+        for k, v in r["confusion"].items():
+            conf[r["mode"]][k] = conf[r["mode"]].get(k, 0) + v
+    out = ""
+    for label, key, scale, fmt in (("Problem-site F1", "problem_f1", 1, "+.3f"),
+                                   ("Decisions matching the maintainer, points", "decision_accuracy", 100, "+.1f"),
+                                   ("Verifier class accuracy, points", "verifier_accuracy", 100, "+.1f"),
+                                   ("Maintainer corrections per run", "mistakes", 1, "+.1f"),
+                                   ("Repository verdicts right, points", "verdict_accuracy", 100, "+.1f")):
+        mean, lo, hi = d(key, scale)
+        out += f"<tr><td>{e(label)}</td><td>{mean:{fmt}}</td><td>{lo:{fmt}} to {hi:{fmt}}</td></tr>"
+    miss = {m: conf[m].get("NONE>PINNED", 0) + conf[m].get("SAME_ORIGIN>PINNED", 0) for m in conf}
+    labs = corpus.labels()
+    repos = sorted({k.split("|")[0] for k in labs})
+    fail = sum(corpus.repo_verdict(x, labs) == "FAIL" for x in repos) / len(repos)
+    return (f"""<h1>What the saving cost in quality</h1><p>Meko minus baseline, paired by seed, 95% interval
+    ({len(seeds)} pairs):</p><table class=abl><tr><th></th><th>Difference</th><th>95% CI</th></tr>{out}</table>
+    <ul><li>Quality is <b>not</b> equal: most of the gap is one confusion, Meko's Verifier calling NONE downloads
+    SAME_ORIGIN ({conf['meko'].get('NONE>SAME_ORIGIN', 0)} times; baseline {conf['baseline'].get('NONE>SAME_ORIGIN', 0)}).
+    Both are problem sites, so the line is still flagged.</li>
+    <li>Unsafe downloads called PINNED: Meko {miss['meko']}, baseline {miss['baseline']}.</li>
+    <li>Verdicts: Meko {sum(len(r['verdict_errors']) for r in rows if r['mode'] == 'meko')} wrong, baseline
+    {sum(len(r['verdict_errors']) for r in rows if r['mode'] == 'baseline')} wrong (all on
+    {', '.join(sorted({x.split(':')[0] for r in rows for x in r['verdict_errors']})) or 'none'}); always answering FAIL
+    would score {fail * 100:.0f}%.</li></ul>""")
+
+
 def main() -> None:
     rows = json.loads((ROOT / "docs" / "results.json").read_text(encoding="utf-8"))
     A = {}
@@ -62,8 +123,9 @@ def main() -> None:
 
     slides = [
         f"""<h1>PinDesk</h1><h2>Four agents audit how open-source builds download binaries,<br>and remember what the
-        maintainer taught them</h2><p class=big><b class=m>{red:.0f}% fewer tokens</b> on the same {m['tasks']}
-        repository audits with Meko as the context layer, every decision traced.</p>
+        maintainer taught them</h2><p class=big><b class=m>{b['sum'] / m['sum']:.2f}x fewer tokens</b> ({red:.0f}%) on
+        the same {m['tasks']} repository audits with Meko as the context layer, measured. Meko says up to 15x; the
+        slides show what it is here, and what it cost in quality.</p>
         <p class=dim>ContextCon 2026 · Theme 08 Token efficiency · shared memory across agents<br>
         Meko 1.20261215 (local) · YugabyteDB ledger · qwen3-4b on a laptop GPU</p>""",
         f"""<h1>The problem</h1><p>Builds download tools and libraries with <code>curl</code>, <code>wget</code>
@@ -107,6 +169,8 @@ def main() -> None:
              f"{m['verdict_accuracy'] * 100:.1f}%")])}
         <p class=big><b class=m>{red:.1f}% fewer tokens</b> · same model, prompts, task text, temperature 0, same
         repository orders</p>""",
+        factor_slide(rows),
+        quality_slide(rows),
         """<h1>Reduction at different scales</h1><img src="tokens-by-scale.png">""",
         ablation_slide(),
         """<h1>Auditability</h1><ul><li>every decision is a Meko turn: input, output, reasoning, plan, metadata

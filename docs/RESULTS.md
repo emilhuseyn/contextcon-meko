@@ -27,11 +27,70 @@ Model: `qwen/qwen3-4b` (local, LM Studio, temperature 0). Cost is estimated at t
 | Lessons added per run | 10.7 ± 2.4 | 14.1 ± 2.7 |
 | Lessons promoted to collective memory per run | 0.0 ± 0.0 | 4.5 ± 1.6 |
 
+Mean ± standard deviation across runs. Each run audits every repository once, in an order set by its seed; both modes use the same seeds.
+
 Token reduction with Meko: **66.4%** (7,265,364 → 2,444,700 tokens over the same tasks).
 
 Paired by seed (10 pairs): reduction 66.3 ± 0.9% (range 65.1-67.4%); problem-site F1, Meko minus baseline, -0.014 ± 0.013, Meko equal or higher in 2 of 10 seeds.
 
-Mean ± standard deviation across runs. Each run audits every repository once, in an order set by its seed; both modes use the same seeds.
+## Paired differences, Meko minus baseline (95% confidence intervals)
+
+Each seed gives one baseline run and one Meko run on the same repository order, so the difference is taken per seed and the interval is a Student t interval over the 10 paired differences.
+
+| Measure | Meko minus baseline | 95% CI | Meko equal or better |
+|---|---|---|---|
+| Token reduction, % | 66.3 | 65.7 to 67.0 |  |
+| Problem-site F1 | -0.014 | -0.024 to -0.005 | 2 of 10 |
+| Decision accuracy, points | -4.7 | -6.4 to -3.0 | 1 of 10 |
+| Verifier class accuracy, points | -7.1 | -10.4 to -3.7 | 0 of 10 |
+| Repository verdict accuracy, points | +3.3 | +1.7 to +5.0 | 10 of 10 |
+| Maintainer corrections per run | +6.1 | +3.9 to +8.3 | 1 of 10 |
+| Latency per task, s | +5.0 | +4.3 to +5.7 | 0 of 10 |
+
+What the intervals cover: the model runs at temperature 0 and a seed only changes the order of the same 21 repositories (and with it which lessons exist when each repository is audited). The 10 runs are therefore not 10 independent samples of repositories: the intervals measure run-to-run variation on this corpus (21 repositories, 131 labelled candidate lines, labelled by one person), not how the result would carry to other repositories or another labeller.
+
+## Meko's "up to 15x", tested
+
+The challenge quotes Meko: multi-agent systems "burn up to 15x fewer tokens" with it. On this task the measured factor is **2.97x** (7,265,364 → 2,444,700 tokens, 66.4% fewer), counted by the model server for every call.
+
+| Scale | Baseline tokens | Meko tokens | Factor |
+|---|---|---|---|
+| Repository #1 of a run (mean over seeds) | 26,233 | 9,299 | 2.82x |
+| Repository #5 of a run (mean over seeds) | 29,379 | 9,701 | 3.03x |
+| Repository #10 of a run (mean over seeds) | 37,377 | 12,816 | 2.92x |
+| Repository #15 of a run (mean over seeds) | 38,564 | 12,449 | 3.10x |
+| Repository #21 of a run (mean over seeds) | 42,124 | 13,270 | 3.17x |
+| First 5 repositories of a run, cumulative | 145,599 | 49,111 | 2.96x |
+| First 10 repositories of a run, cumulative | 313,777 | 108,438 | 2.89x |
+| First 21 repositories of a run, cumulative | 726,536 | 244,470 | 2.97x |
+| Reviewer, all runs | 1,077,693 | 324,596 | 3.32x |
+| Verifier, all runs | 3,904,952 | 1,280,511 | 3.05x |
+| Scout, all runs | 2,220,038 | 777,749 | 2.85x |
+| Curator, all runs | 62,681 | 61,844 | 1.01x |
+
+Where the saving comes from: input. Output tokens are about the same (149,045 vs 148,347); prompt tokens fall 3.10x. The whole handbook (12,491 characters) is 81% of the context characters the baseline sends; Meko sends the best few passages instead, and the team's lessons and the repository's earlier outputs as search results rather than in full. The factor grows slowly with position in a run, because the baseline's lesson board and transcript grow while Meko's prompts stay bounded by the retrieval limits. The Curator reads only the maintainer's corrections in both modes, so it saves nothing.
+
+Why not 15x here: the factor is capped by how much of each prompt retrieval can remove. The handbook is small (five files), and the instructions, the task text (the build file lines) and the passages that are kept form a floor that both modes pay. A larger knowledge base or a longer shared history would widen the factor; we did not inflate the handbook to show that.
+
+Meko's own counter, for calibration: over the 10 Meko runs its token-savings metric reports **84,212,800 tokens saved** (87.6%, 8.1x) across 2,858 searches; the measured saving is 4,820,664 tokens, 17.5 times smaller. Meko compares each search with sending the whole knowledge base, which its metrics size at 1,000 tokens per indexed chunk (34 chunks of 12,483 bytes in `meko-s1` count as 34,000 tokens). The table above counts what the model actually received. Source: `docs/meko-counter.json`, written by `py tools/meko_counter.py` from Meko's `/datapacks/:id/metrics`.
+
+## Quality in detail
+
+Final class of every download site the Scout found, against the maintainer's label, summed over all runs (rows: label; columns: the team's answer).
+
+| Label | Mode | NONE | SAME_ORIGIN | PINNED |
+|---|---|---|---|---|
+| NONE | baseline | 543 | 0 | 12 |
+| NONE | meko | 498 | 49 | 3 |
+| SAME_ORIGIN | baseline | 0 | 40 | 0 |
+| SAME_ORIGIN | meko | 5 | 33 | 2 |
+| PINNED | baseline | 10 | 7 | 103 |
+| PINNED | meko | 3 | 17 | 100 |
+
+- Unsafe downloads called PINNED (the costly miss): baseline 12, Meko 5.
+- Pinned downloads flagged as a problem (a false alarm): baseline 17, Meko 20.
+- NONE called SAME_ORIGIN: baseline 0, Meko 49. Both classes are problem sites, so this lowers Verifier class accuracy and adds maintainer corrections but not problem-site F1. Meko makes 50 more wrong classes than the baseline in all; this confusion is 49 of them.
+- Repository verdicts: 17 of 21 repositories are FAIL by the labels, so always answering FAIL would score 81%. Wrong verdicts over all runs: baseline 7 (postgres: PASS said FAIL), Meko 0 (none). Every wrong verdict is on postgres.
 
 ## By seed set
 

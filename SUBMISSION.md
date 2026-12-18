@@ -49,9 +49,11 @@ reasoning, plan, metadata and Meko's call trace, and every prompt and checkpoint
 YugabyteDB ledger holds every decision, joined to its Meko turn.
 
 Measured on 21 real repositories, 10 runs per mode (each run audits all 21) with the same model, instructions
-and code: Meko cut tokens by 66.4% (7,265,364 to 2,444,700; 34,597 to 11,641 per task). Quality drops a
-little: problem-site F1 0.936 without Meko and 0.921 with it, decisions matching the maintainer 91.3% and
-86.6%; repository verdicts were all right with Meko. Replaying every decision that used a lesson without it
+and code: Meko cut tokens 2.97x, by 66.4% (7,265,364 to 2,444,700; 34,597 to 11,641 per task), against Meko's
+"up to 15x"; the factor rises from 2.82x on a run's first repository to 3.17x on its 21st. Quality is not
+equal and the write-up says so: paired by seed, problem-site F1 is 0.014 lower with Meko (95% CI 0.005-0.024)
+and Verifier class accuracy 7.1 points lower, mostly from one confusion (NONE called SAME_ORIGIN); Meko
+called fewer unsafe downloads PINNED (5 against 12) and got every repository verdict right. Replaying every decision that used a lesson without it
 (1,192 decisions over the 10 Meko runs): the lessons fixed 142 answers and broke 53. Every one of 155
 decisions in the audited run has a Meko trace; the audit report, plain-language explain pages, replay and
 resume are built from that trace data.

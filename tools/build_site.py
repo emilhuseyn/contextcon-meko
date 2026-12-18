@@ -111,7 +111,7 @@ def main(run_id: str) -> None:
     for p in explains:
         shutil.copy(p, SITE / "explain" / p.name)
     cards = "".join(f"<div class=card>{e(k)}<b>{v}</b></div>" for k, v in [
-        ("Fewer tokens with Meko", f"{red:.1f}%"),
+        ("Fewer tokens with Meko (Meko says up to 15x)", f"{100 / (100 - red):.2f}x · {red:.1f}%"),
         ("Tokens per task", f"{mean('baseline', 'tokens_per_task'):,.0f} → {mean('meko', 'tokens_per_task'):,.0f}"),
         ("Problem-site F1", f"{mean('baseline', 'problem_f1'):.3f} → {mean('meko', 'problem_f1'):.3f}"),
         ("Runs × tasks per mode", f"{len(agg['meko'])} × 21")])
@@ -120,7 +120,7 @@ def main(run_id: str) -> None:
     memory, conversations with decision traces, artifacts. A YugabyteDB ledger holds every decision.</p>
     <div class=cards>{cards}</div>
     <h2>Look at the output</h2><ul>
-    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, {len(agg['meko'])} runs each, every run covers all 21 repositories)</li>
+    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, {len(agg['meko'])} runs each, every run covers all 21 repositories): the factor by scale, Meko's own counter, paired 95% intervals and where quality dropped</li>
     <li><a href="audit.html">Audit report for run {e(run_id)}</a>, built from Meko trace data and the YugabyteDB
     ledger</li>
     <li><a href="ablation.html">What the team's lessons changed</a>: every decision that used a lesson from Meko's

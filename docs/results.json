@@ -18,6 +18,8 @@
   "mistakes": 12,
   "lessons_added": 12,
   "lessons_promoted": 0,
+  "context_chars": 2290464,
+  "handbook_chars_sent": 1836177,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -49,6 +51,16 @@
   "verifier_accuracy": 0.971830985915493,
   "decision_accuracy": 0.9083969465648855,
   "verdict_accuracy": 0.9523809523809523,
+  "confusion": {
+   "NONE>NONE": 55,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>NONE": 1,
+   "PINNED>PINNED": 10,
+   "PINNED>SAME_ORIGIN": 1
+  },
+  "verdict_errors": [
+   "postgres: PASS said FAIL"
+  ],
   "counts": {
    "candidates": 131,
    "scout_tp": 71,
@@ -534,6 +546,8 @@
   "mistakes": 14,
   "lessons_added": 13,
   "lessons_promoted": 0,
+  "context_chars": 2268581,
+  "handbook_chars_sent": 1848668,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -565,6 +579,17 @@
   "verifier_accuracy": 0.9305555555555556,
   "decision_accuracy": 0.8931297709923665,
   "verdict_accuracy": 0.9523809523809523,
+  "confusion": {
+   "PINNED>PINNED": 10,
+   "NONE>NONE": 53,
+   "PINNED>NONE": 1,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>SAME_ORIGIN": 1,
+   "NONE>PINNED": 3
+  },
+  "verdict_errors": [
+   "postgres: PASS said FAIL"
+  ],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,
@@ -1054,6 +1079,8 @@
   "mistakes": 13,
   "lessons_added": 13,
   "lessons_promoted": 0,
+  "context_chars": 2279222,
+  "handbook_chars_sent": 1811195,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -1085,6 +1112,17 @@
   "verifier_accuracy": 0.9295774647887324,
   "decision_accuracy": 0.9007633587786259,
   "verdict_accuracy": 0.9523809523809523,
+  "confusion": {
+   "PINNED>PINNED": 10,
+   "PINNED>NONE": 1,
+   "NONE>NONE": 52,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>SAME_ORIGIN": 1,
+   "NONE>PINNED": 3
+  },
+  "verdict_errors": [
+   "postgres: PASS said FAIL"
+  ],
   "counts": {
    "candidates": 131,
    "scout_tp": 71,
@@ -1562,6 +1600,8 @@
   "mistakes": 13,
   "lessons_added": 13,
   "lessons_promoted": 0,
+  "context_chars": 2349643,
+  "handbook_chars_sent": 1836177,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -1593,6 +1633,14 @@
   "verifier_accuracy": 0.9305555555555556,
   "decision_accuracy": 0.9007633587786259,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "PINNED>PINNED": 10,
+   "NONE>NONE": 53,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>SAME_ORIGIN": 2,
+   "NONE>PINNED": 3
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,
@@ -2078,6 +2126,8 @@
   "mistakes": 8,
   "lessons_added": 8,
   "lessons_promoted": 0,
+  "context_chars": 2177981,
+  "handbook_chars_sent": 1823686,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -2109,6 +2159,13 @@
   "verifier_accuracy": 0.9861111111111112,
   "decision_accuracy": 0.9389312977099237,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "NONE>NONE": 56,
+   "PINNED>PINNED": 11,
+   "PINNED>SAME_ORIGIN": 1,
+   "SAME_ORIGIN>SAME_ORIGIN": 4
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,
@@ -2590,6 +2647,8 @@
   "mistakes": 13,
   "lessons_added": 10,
   "lessons_promoted": 0,
+  "context_chars": 2350044,
+  "handbook_chars_sent": 1873650,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -2621,6 +2680,15 @@
   "verifier_accuracy": 0.9722222222222222,
   "decision_accuracy": 0.9007633587786259,
   "verdict_accuracy": 0.9523809523809523,
+  "confusion": {
+   "PINNED>NONE": 2,
+   "NONE>NONE": 56,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>PINNED": 10
+  },
+  "verdict_errors": [
+   "postgres: PASS said FAIL"
+  ],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,
@@ -3118,6 +3186,8 @@
   "mistakes": 10,
   "lessons_added": 9,
   "lessons_promoted": 0,
+  "context_chars": 2179338,
+  "handbook_chars_sent": 1811195,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -3149,6 +3219,15 @@
   "verifier_accuracy": 0.971830985915493,
   "decision_accuracy": 0.9236641221374046,
   "verdict_accuracy": 0.9523809523809523,
+  "confusion": {
+   "NONE>NONE": 55,
+   "PINNED>NONE": 2,
+   "PINNED>PINNED": 10,
+   "SAME_ORIGIN>SAME_ORIGIN": 4
+  },
+  "verdict_errors": [
+   "postgres: PASS said FAIL"
+  ],
   "counts": {
    "candidates": 131,
    "scout_tp": 71,
@@ -3626,6 +3705,8 @@
   "mistakes": 13,
   "lessons_added": 12,
   "lessons_promoted": 0,
+  "context_chars": 2297255,
+  "handbook_chars_sent": 1811195,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -3657,6 +3738,16 @@
   "verifier_accuracy": 0.9295774647887324,
   "decision_accuracy": 0.9007633587786259,
   "verdict_accuracy": 0.9523809523809523,
+  "confusion": {
+   "PINNED>NONE": 2,
+   "NONE>NONE": 52,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>PINNED": 10,
+   "NONE>PINNED": 3
+  },
+  "verdict_errors": [
+   "postgres: PASS said FAIL"
+  ],
   "counts": {
    "candidates": 131,
    "scout_tp": 71,
@@ -4134,6 +4225,8 @@
   "mistakes": 11,
   "lessons_added": 11,
   "lessons_promoted": 0,
+  "context_chars": 2192407,
+  "handbook_chars_sent": 1836177,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -4165,6 +4258,13 @@
   "verifier_accuracy": 0.9859154929577465,
   "decision_accuracy": 0.916030534351145,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "PINNED>PINNED": 11,
+   "NONE>NONE": 55,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>SAME_ORIGIN": 1
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 71,
@@ -4650,6 +4750,8 @@
   "mistakes": 7,
   "lessons_added": 6,
   "lessons_promoted": 0,
+  "context_chars": 2134102,
+  "handbook_chars_sent": 1811195,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -4681,6 +4783,15 @@
   "verifier_accuracy": 0.9861111111111112,
   "decision_accuracy": 0.9465648854961832,
   "verdict_accuracy": 0.9523809523809523,
+  "confusion": {
+   "NONE>NONE": 56,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>PINNED": 11,
+   "PINNED>NONE": 1
+  },
+  "verdict_errors": [
+   "postgres: PASS said FAIL"
+  ],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,
@@ -5158,6 +5269,8 @@
   "mistakes": 12,
   "lessons_added": 12,
   "lessons_promoted": 2,
+  "context_chars": 442984,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -5189,6 +5302,14 @@
   "verifier_accuracy": 0.9305555555555556,
   "decision_accuracy": 0.9083969465648855,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "NONE>SAME_ORIGIN": 4,
+   "NONE>NONE": 52,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>PINNED": 11,
+   "PINNED>SAME_ORIGIN": 1
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,
@@ -5670,6 +5791,8 @@
   "mistakes": 19,
   "lessons_added": 13,
   "lessons_promoted": 3,
+  "context_chars": 471892,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -5701,6 +5824,14 @@
   "verifier_accuracy": 0.9154929577464789,
   "decision_accuracy": 0.8549618320610687,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "PINNED>PINNED": 10,
+   "NONE>SAME_ORIGIN": 4,
+   "NONE>NONE": 51,
+   "PINNED>SAME_ORIGIN": 2,
+   "SAME_ORIGIN>SAME_ORIGIN": 4
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 71,
@@ -6198,6 +6329,8 @@
   "mistakes": 20,
   "lessons_added": 15,
   "lessons_promoted": 4,
+  "context_chars": 442714,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -6229,6 +6362,16 @@
   "verifier_accuracy": 0.8714285714285714,
   "decision_accuracy": 0.8473282442748091,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "PINNED>PINNED": 10,
+   "NONE>NONE": 48,
+   "SAME_ORIGIN>SAME_ORIGIN": 3,
+   "NONE>SAME_ORIGIN": 4,
+   "PINNED>SAME_ORIGIN": 2,
+   "NONE>PINNED": 2,
+   "SAME_ORIGIN>NONE": 1
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 70,
@@ -6710,6 +6853,8 @@
   "mistakes": 16,
   "lessons_added": 12,
   "lessons_promoted": 3,
+  "context_chars": 460556,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -6741,6 +6886,15 @@
   "verifier_accuracy": 0.9285714285714286,
   "decision_accuracy": 0.8778625954198473,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "PINNED>PINNED": 11,
+   "NONE>NONE": 50,
+   "NONE>SAME_ORIGIN": 3,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "PINNED>SAME_ORIGIN": 1,
+   "NONE>PINNED": 1
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 70,
@@ -7222,6 +7376,8 @@
   "mistakes": 15,
   "lessons_added": 12,
   "lessons_promoted": 5,
+  "context_chars": 442353,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -7253,6 +7409,15 @@
   "verifier_accuracy": 0.9014084507042254,
   "decision_accuracy": 0.8854961832061069,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "NONE>SAME_ORIGIN": 3,
+   "NONE>NONE": 52,
+   "PINNED>SAME_ORIGIN": 3,
+   "PINNED>PINNED": 9,
+   "SAME_ORIGIN>SAME_ORIGIN": 3,
+   "SAME_ORIGIN>NONE": 1
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 71,
@@ -7730,6 +7895,8 @@
   "mistakes": 23,
   "lessons_added": 21,
   "lessons_promoted": 6,
+  "context_chars": 464252,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -7761,6 +7928,15 @@
   "verifier_accuracy": 0.8194444444444444,
   "decision_accuracy": 0.8244274809160306,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "PINNED>PINNED": 9,
+   "NONE>NONE": 47,
+   "SAME_ORIGIN>SAME_ORIGIN": 3,
+   "SAME_ORIGIN>NONE": 1,
+   "NONE>SAME_ORIGIN": 9,
+   "PINNED>SAME_ORIGIN": 3
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,
@@ -8254,6 +8430,8 @@
   "mistakes": 19,
   "lessons_added": 13,
   "lessons_promoted": 5,
+  "context_chars": 453348,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -8285,6 +8463,15 @@
   "verifier_accuracy": 0.875,
   "decision_accuracy": 0.8549618320610687,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "NONE>SAME_ORIGIN": 7,
+   "NONE>NONE": 49,
+   "PINNED>PINNED": 11,
+   "PINNED>SAME_ORIGIN": 1,
+   "SAME_ORIGIN>PINNED": 1,
+   "SAME_ORIGIN>SAME_ORIGIN": 3
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,
@@ -8778,6 +8965,8 @@
   "mistakes": 20,
   "lessons_added": 15,
   "lessons_promoted": 6,
+  "context_chars": 434699,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -8809,6 +8998,17 @@
   "verifier_accuracy": 0.8571428571428571,
   "decision_accuracy": 0.8473282442748091,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "PINNED>PINNED": 10,
+   "NONE>NONE": 48,
+   "NONE>SAME_ORIGIN": 6,
+   "PINNED>NONE": 1,
+   "SAME_ORIGIN>PINNED": 1,
+   "SAME_ORIGIN>NONE": 1,
+   "SAME_ORIGIN>SAME_ORIGIN": 2,
+   "PINNED>SAME_ORIGIN": 1
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 70,
@@ -9286,6 +9486,8 @@
   "mistakes": 15,
   "lessons_added": 13,
   "lessons_promoted": 7,
+  "context_chars": 440000,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -9317,6 +9519,14 @@
   "verifier_accuracy": 0.9285714285714286,
   "decision_accuracy": 0.8854961832061069,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "PINNED>PINNED": 10,
+   "NONE>SAME_ORIGIN": 3,
+   "SAME_ORIGIN>SAME_ORIGIN": 4,
+   "NONE>NONE": 51,
+   "PINNED>NONE": 2
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 70,
@@ -9794,6 +10004,8 @@
   "mistakes": 16,
   "lessons_added": 15,
   "lessons_promoted": 4,
+  "context_chars": 448880,
+  "handbook_chars_sent": 0,
   "by_agent": {
    "scout": {
     "calls": 46,
@@ -9825,6 +10037,15 @@
   "verifier_accuracy": 0.8611111111111112,
   "decision_accuracy": 0.8778625954198473,
   "verdict_accuracy": 1.0,
+  "confusion": {
+   "NONE>SAME_ORIGIN": 6,
+   "NONE>NONE": 50,
+   "SAME_ORIGIN>NONE": 1,
+   "SAME_ORIGIN>SAME_ORIGIN": 3,
+   "PINNED>PINNED": 9,
+   "PINNED>SAME_ORIGIN": 3
+  },
+  "verdict_errors": [],
   "counts": {
    "candidates": 131,
    "scout_tp": 72,

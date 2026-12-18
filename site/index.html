@@ -7,9 +7,9 @@ flex-wrap:wrap}.card{border:1px solid #d1d9e0;border-radius:8px;padding:14px 18p
 .card b{display:block;font-size:26px}</style></head><body><h1>PinDesk</h1><p class=big>Four agents audit how open-source builds download binaries, and remember
     what the maintainer taught them. <b class=m>Meko</b> is the context layer: knowledge base, shared and collective
     memory, conversations with decision traces, artifacts. A YugabyteDB ledger holds every decision.</p>
-    <div class=cards><div class=card>Fewer tokens with Meko<b>66.4%</b></div><div class=card>Tokens per task<b>34,597 → 11,641</b></div><div class=card>Problem-site F1<b>0.936 → 0.921</b></div><div class=card>Runs × tasks per mode<b>10 × 21</b></div></div>
+    <div class=cards><div class=card>Fewer tokens with Meko (Meko says up to 15x)<b>2.97x · 66.4%</b></div><div class=card>Tokens per task<b>34,597 → 11,641</b></div><div class=card>Problem-site F1<b>0.936 → 0.921</b></div><div class=card>Runs × tasks per mode<b>10 × 21</b></div></div>
     <h2>Look at the output</h2><ul>
-    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, 10 runs each, every run covers all 21 repositories)</li>
+    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, 10 runs each, every run covers all 21 repositories): the factor by scale, Meko's own counter, paired 95% intervals and where quality dropped</li>
     <li><a href="audit.html">Audit report for run meko-s1</a>, built from Meko trace data and the YugabyteDB
     ledger</li>
     <li><a href="ablation.html">What the team's lessons changed</a>: every decision that used a lesson from Meko's

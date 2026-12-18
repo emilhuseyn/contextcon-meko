@@ -67,8 +67,13 @@ configuration that gives the model the most information, and its quality is the 
     the line a download and the final class is not PINNED.
   - *Decision accuracy*: share of candidate lines where (download?, class) matches the label.
   - *Repository verdict accuracy*, *Scout F1*, *Verifier class accuracy*.
-- Mean ± standard deviation across the 10 runs of each mode, and the token reduction and F1 difference paired by
-  seed.
+- Mean ± standard deviation across the 10 runs of each mode. Every quality and cost measure is also compared per
+  seed (Meko run minus baseline run on the same order) with a two-sided 95% Student t interval over the 10 paired
+  differences (`docs/RESULTS.md`, "Paired differences").
+- **Effective sample**: the model runs at temperature 0, and a seed only reorders the same 21 repositories (which
+  changes which lessons exist when each repository is audited). The 10 runs are not 10 independent samples: the
+  intervals cover run-to-run variation on this corpus, which has 131 labelled candidate lines labelled by one person.
+  They say nothing about other repositories or another labeller.
 
 ## Scale
 

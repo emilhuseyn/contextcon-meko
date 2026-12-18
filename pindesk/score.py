@@ -2,14 +2,21 @@
 from __future__ import annotations
 
 import json
+import re
 import statistics as st
 from collections import defaultdict
 from pathlib import Path
 
-from . import corpus, llm
+from . import context, corpus, llm
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
+RUN_NAME = re.compile(r"(baseline|meko)-s\d+")
+HANDBOOK_CHARS = len("\n\n".join(p.read_text(encoding="utf-8") for p in context.HANDBOOK))
+# Two-sided 95% Student t quantiles by degrees of freedom, for paired confidence intervals over seeds.
+T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
+       11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086,
+       25: 2.060, 30: 2.042}
 
 
 def load(run_dir: Path) -> dict:
@@ -27,6 +34,8 @@ def _f1(tp: int, fp: int, fn: int) -> tuple[float, float, float]:
 
 def quality(tasks: list[dict], labs: dict) -> dict:
     c = defaultdict(int)
+    conf: dict[str, int] = defaultdict(int)
+    verdict_errors = []
     for t in tasks:
         rid = t["repo_id"]
         for key, said in t["scout"].items():
@@ -40,6 +49,7 @@ def quality(tasks: list[dict], labs: dict) -> dict:
             c["scout_fn"] += (not said) and lab["download"]
             pred = t["final"].get(key) if said else None
             if said and lab["download"]:
+                conf[f"{lab['verify']}>{pred}"] += 1
                 c["verify_n"] += 1
                 c["verify_ok"] += t["verifier"].get(key) == lab["verify"]
                 c["final_ok"] += pred == lab["verify"]
@@ -52,6 +62,8 @@ def quality(tasks: list[dict], labs: dict) -> dict:
             c["decisions_ok"] += (said, pred) == right
         c["repos"] += 1
         c["verdict_ok"] += t["verdict"] == corpus.repo_verdict(rid, labs)
+        if t["verdict"] != corpus.repo_verdict(rid, labs):
+            verdict_errors.append(f"{rid}: {corpus.repo_verdict(rid, labs)} said {t['verdict']}")
     sp, sr, sf = _f1(c["scout_tp"], c["scout_fp"], c["scout_fn"])
     pp, pr, pf = _f1(c["prob_tp"], c["prob_fp"], c["prob_fn"])
     return {
@@ -60,7 +72,7 @@ def quality(tasks: list[dict], labs: dict) -> dict:
         "verifier_accuracy": c["verify_ok"] / c["verify_n"] if c["verify_n"] else 0.0,
         "decision_accuracy": c["decisions_ok"] / c["candidates"] if c["candidates"] else 0.0,
         "verdict_accuracy": c["verdict_ok"] / c["repos"] if c["repos"] else 0.0,
-        "counts": dict(c),
+        "counts": dict(c), "confusion": dict(conf), "verdict_errors": verdict_errors,
     }
 
 
@@ -69,6 +81,8 @@ def summarize(run: dict, labs: dict) -> dict:
     n = len(t)
     q = quality(t, labs)
     by_agent = defaultdict(lambda: {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0})
+    ctx_chars = sum(c["context_chars"] for c in run["calls"])
+    hb_chars = sum(HANDBOOK_CHARS for c in run["calls"] if c["context_chars"] >= HANDBOOK_CHARS)
     for c in run["calls"]:
         a = by_agent[c["agent"]]
         a["calls"] += 1
@@ -89,12 +103,24 @@ def summarize(run: dict, labs: dict) -> dict:
         "mistakes": sum(x["mistakes"] for x in t),
         "lessons_added": sum(1 for x in t for y in x["lessons"] if y["action"] == "added"),
         "lessons_promoted": sum(1 for x in t for y in x["lessons"] if y["action"] == "promoted"),
+        "context_chars": ctx_chars, "handbook_chars_sent": hb_chars,
         "by_agent": dict(by_agent), **{k: v for k, v in q.items() if k != "counts"}, "counts": q["counts"],
         "verifier_calls": [{"task_idx": c["task_idx"], "prompt_tokens": c["prompt_tokens"]}
                            for c in run["calls"] if c["agent"] == "verifier"],
         "per_position": [{"task_idx": x["task_idx"], "total_tokens": x["total_tokens"], "mistakes": x["mistakes"],
                           "wall_ms": x["wall_ms"]} for x in sorted(t, key=lambda x: x["task_idx"])],
     }
+
+
+def _ci(xs: list[float]) -> tuple[float, float, float]:
+    """Mean and two-sided 95% t interval of paired differences."""
+    m = st.mean(xs)
+    if len(xs) < 2:
+        return m, m, m
+    df = len(xs) - 1
+    t = T95.get(df) or T95[max(k for k in T95 if k <= df)] if df <= 30 else 1.96
+    h = t * st.stdev(xs) / len(xs) ** 0.5
+    return m, m - h, m + h
 
 
 def _ms(xs: list[float], fmt: str) -> str:
@@ -146,10 +172,141 @@ def chart(rows: list[dict], path: Path) -> None:
     plt.close(fig)
 
 
+def paired_section(by: dict, paired: list[int]) -> list[str]:
+    n = len(paired)
+    lines = ["", "## Paired differences, Meko minus baseline (95% confidence intervals)", "",
+             f"Each seed gives one baseline run and one Meko run on the same repository order, so the difference is "
+             f"taken per seed and the interval is a Student t interval over the {n} paired differences.", "",
+             "| Measure | Meko minus baseline | 95% CI | Meko equal or better |", "|---|---|---|---|"]
+    specs = [("Token reduction, %", lambda s: (1 - by["meko", s]["total_tokens"] / by["baseline", s]["total_tokens"])
+              * 100, ".1f", None),
+             ("Problem-site F1", lambda s: by["meko", s]["problem_f1"] - by["baseline", s]["problem_f1"], "+.3f", 1),
+             ("Decision accuracy, points", lambda s: (by["meko", s]["decision_accuracy"]
+                                                      - by["baseline", s]["decision_accuracy"]) * 100, "+.1f", 1),
+             ("Verifier class accuracy, points", lambda s: (by["meko", s]["verifier_accuracy"]
+                                                            - by["baseline", s]["verifier_accuracy"]) * 100, "+.1f", 1),
+             ("Repository verdict accuracy, points", lambda s: (by["meko", s]["verdict_accuracy"]
+                                                               - by["baseline", s]["verdict_accuracy"]) * 100, "+.1f", 1),
+             ("Maintainer corrections per run", lambda s: by["meko", s]["mistakes"] - by["baseline", s]["mistakes"],
+              "+.1f", -1),
+             ("Latency per task, s", lambda s: by["meko", s]["latency_s_per_task"]
+              - by["baseline", s]["latency_s_per_task"], "+.1f", -1)]
+    for label, f, fmt, better in specs:
+        xs = [f(s) for s in paired]
+        m, lo, hi = _ci(xs)
+        ok = "" if better is None else f"{sum(x * better >= 0 for x in xs)} of {n}"
+        lines.append(f"| {label} | {m:{fmt}} | {lo:{fmt}} to {hi:{fmt}} | {ok} |")
+    lines += ["", f"What the intervals cover: the model runs at temperature 0 and a seed only changes the order of the "
+                  f"same 21 repositories (and with it which lessons exist when each repository is audited). The "
+                  f"{n} runs are therefore not {n} independent samples of repositories: the intervals measure "
+                  f"run-to-run variation on this corpus (21 repositories, 131 labelled candidate lines, labelled by "
+                  f"one person), not how the result would carry to other repositories or another labeller."]
+    return lines
+
+
+def factor_section(agg: dict) -> list[str]:
+    if set(agg) != {"baseline", "meko"}:
+        return []
+    B, M = agg["baseline"], agg["meko"]
+    tot = lambda rs, k: sum(r[k] for r in rs)  # noqa: E731
+    f = tot(B, "total_tokens") / tot(M, "total_tokens")
+    n = min(len(r["per_position"]) for r in B + M)
+    pos = lambda rs, i: st.mean(r["per_position"][i]["total_tokens"] for r in rs)  # noqa: E731
+    marks = sorted({0, 4, 9, 14, n - 1} & set(range(n)))
+    lines = ["", "## Meko's \"up to 15x\", tested", "",
+             "The challenge quotes Meko: multi-agent systems \"burn up to 15x fewer tokens\" with it. On this task "
+             f"the measured factor is **{f:.2f}x** ({tot(B, 'total_tokens'):,} → {tot(M, 'total_tokens'):,} tokens, "
+             f"{(1 - 1 / f) * 100:.1f}% fewer), counted by the model server for every call.", "",
+             "| Scale | Baseline tokens | Meko tokens | Factor |", "|---|---|---|---|"]
+    for i in marks:
+        b, m = pos(B, i), pos(M, i)
+        lines.append(f"| Repository #{i + 1} of a run (mean over seeds) | {b:,.0f} | {m:,.0f} | {b / m:.2f}x |")
+    for k in sorted({5, 10, n} & set(range(2, n + 1))):
+        b, m = sum(pos(B, i) for i in range(k)), sum(pos(M, i) for i in range(k))
+        lines.append(f"| First {k} repositories of a run, cumulative | {b:,.0f} | {m:,.0f} | {b / m:.2f}x |")
+    for a in ("reviewer", "verifier", "scout", "curator"):
+        b = sum(r["by_agent"].get(a, {}).get("prompt_tokens", 0) + r["by_agent"].get(a, {}).get("completion_tokens", 0)
+                for r in B)
+        m = sum(r["by_agent"].get(a, {}).get("prompt_tokens", 0) + r["by_agent"].get(a, {}).get("completion_tokens", 0)
+                for r in M)
+        lines.append(f"| {a.capitalize()}, all runs | {b:,} | {m:,} | {b / m:.2f}x |")
+    hb = tot(B, "handbook_chars_sent") / max(1, tot(B, "context_chars")) * 100
+    lines += ["", f"Where the saving comes from: input. Output tokens are about the same "
+                  f"({tot(B, 'completion_tokens'):,} vs {tot(M, 'completion_tokens'):,}); prompt tokens fall "
+                  f"{tot(B, 'prompt_tokens') / tot(M, 'prompt_tokens'):.2f}x. The whole handbook "
+                  f"({HANDBOOK_CHARS:,} characters) is {hb:.0f}% of the context characters the baseline sends; Meko "
+                  f"sends the best few passages instead, and the team's lessons and the repository's earlier outputs "
+                  f"as search results rather than in full. The factor grows slowly with position in a run, because the "
+                  f"baseline's lesson board and transcript grow while Meko's prompts stay bounded by the retrieval "
+                  f"limits. The Curator reads only the maintainer's corrections in both modes, so it saves nothing.", "",
+              "Why not 15x here: the factor is capped by how much of each prompt retrieval can remove. The handbook "
+              "is small (five files), and the instructions, the task text (the build file lines) and the passages "
+              "that are kept form a floor that both modes pay. A larger knowledge base or a longer shared history "
+              "would widen the factor; we did not inflate the handbook to show that."]
+    cp = ROOT / "docs" / "meko-counter.json"
+    if cp.exists():
+        c = json.loads(cp.read_text(encoding="utf-8"))
+        measured = tot(B, "total_tokens") - tot(M, "total_tokens")
+        lines += ["", f"Meko's own counter, for calibration: over the {c['runs']} Meko runs its token-savings metric "
+                      f"reports **{c['tokens_saved']:,} tokens saved** ({c['saved_pct']:.1f}%, "
+                      f"{c['tokens_if_raw'] / c['tokens_sent']:.1f}x) across {c['requests']:,} searches; the measured "
+                      f"saving is {measured:,} tokens, {c['tokens_saved'] / measured:.1f} times smaller. Meko compares "
+                      f"each search with sending the whole knowledge base, which its metrics size at "
+                      f"{c['kb_tokens_per_chunk']:,.0f} tokens per indexed chunk ({c['kb_chunks']} chunks of "
+                      f"{c['kb_bytes']:,} bytes in `{c['example_run']}` count as {c['kb_tokens']:,} tokens). The "
+                      f"table above counts what the model actually received. Source: `docs/meko-counter.json`, "
+                      f"written by `py tools/meko_counter.py` from Meko's `/datapacks/:id/metrics`."]
+    return lines
+
+
+def quality_section(agg: dict) -> list[str]:
+    if set(agg) != {"baseline", "meko"}:
+        return []
+    labs = corpus.labels()
+    repos = sorted({k.split("|")[0] for k in labs})
+    fails = sum(corpus.repo_verdict(r, labs) == "FAIL" for r in repos)
+    classes = ("NONE", "SAME_ORIGIN", "PINNED")
+    conf = {m: defaultdict(int) for m in agg}
+    for m, rs in agg.items():
+        for r in rs:
+            for k, v in r["confusion"].items():
+                conf[m][k] += v
+    lines = ["", "## Quality in detail", "",
+             "Final class of every download site the Scout found, against the maintainer's label, summed over all "
+             "runs (rows: label; columns: the team's answer).", "",
+             "| Label | Mode | " + " | ".join(classes) + " |", "|---|---|" + "---|" * len(classes)]
+    for lab in classes:
+        for m in agg:
+            lines.append(f"| {lab} | {m} | " + " | ".join(str(conf[m].get(f"{lab}>{p}", 0)) for p in classes) + " |")
+    unsafe_as_pinned = {m: conf[m].get("NONE>PINNED", 0) + conf[m].get("SAME_ORIGIN>PINNED", 0) for m in agg}
+    pinned_flagged = {m: conf[m].get("PINNED>NONE", 0) + conf[m].get("PINNED>SAME_ORIGIN", 0) for m in agg}
+    errs = {m: sorted({e for r in rs for e in r["verdict_errors"]}) for m, rs in agg.items()}
+    n_err = {m: sum(len(r["verdict_errors"]) for r in rs) for m, rs in agg.items()}
+    gap = sorted({e.split(":")[0] for m in errs for e in errs[m]})
+    off = {m: sum(v for k, v in conf[m].items() if k.split(">")[0] != k.split(">")[1]) for m in agg}
+    lines += ["",
+              f"- Unsafe downloads called PINNED (the costly miss): baseline {unsafe_as_pinned['baseline']}, Meko "
+              f"{unsafe_as_pinned['meko']}.",
+              f"- Pinned downloads flagged as a problem (a false alarm): baseline {pinned_flagged['baseline']}, Meko "
+              f"{pinned_flagged['meko']}.",
+              f"- NONE called SAME_ORIGIN: baseline {conf['baseline'].get('NONE>SAME_ORIGIN', 0)}, Meko "
+              f"{conf['meko'].get('NONE>SAME_ORIGIN', 0)}. Both classes are problem sites, so this lowers Verifier "
+              f"class accuracy and adds maintainer corrections but not problem-site F1. Meko makes "
+              f"{off['meko'] - off['baseline']} more wrong classes than the baseline in all; this confusion is "
+              f"{conf['meko'].get('NONE>SAME_ORIGIN', 0) - conf['baseline'].get('NONE>SAME_ORIGIN', 0)} of them.",
+              f"- Repository verdicts: {fails} of {len(repos)} repositories are FAIL by the labels, so always "
+              f"answering FAIL would score {fails / len(repos) * 100:.0f}%. Wrong verdicts over all runs: baseline "
+              f"{n_err['baseline']} ({'; '.join(errs['baseline']) or 'none'}), Meko {n_err['meko']} "
+              f"({'; '.join(errs['meko']) or 'none'})."
+              + (f" Every wrong verdict is on {gap[0]}." if len(gap) == 1 else "")]
+    return lines
+
+
 def main(run_dirs: list[str], out: str) -> None:
     labs = corpus.labels()
-    dirs = [Path(d) for d in run_dirs] if run_dirs else sorted(p for p in RUNS.iterdir()
-                                                                if (p / "tasks.jsonl").exists())
+    dirs = [Path(d) for d in run_dirs] if run_dirs else sorted(
+        (p for p in RUNS.iterdir() if RUN_NAME.fullmatch(p.name) and (p / "tasks.jsonl").exists()),
+        key=lambda p: (p.name.split("-s")[0], int(p.name.split("-s")[1])))
     rows = [summarize(load(d), labs) for d in dirs]
     out_p = ROOT / out
     out_p.parent.mkdir(parents=True, exist_ok=True)
@@ -197,6 +354,8 @@ def main(run_dirs: list[str], out: str) -> None:
     row("Maintainer corrections per run", "mistakes", ".1f")
     row("Lessons added per run", "lessons_added", ".1f")
     row("Lessons promoted to collective memory per run", "lessons_promoted", ".1f")
+    lines += ["", "Mean ± standard deviation across runs. Each run audits every repository once, in an order "
+                  "set by its seed; both modes use the same seeds."]
     if len(modes) == 2:
         b = sum(r["total_tokens"] for r in agg["baseline"])
         k = sum(r["total_tokens"] for r in agg["meko"])
@@ -210,8 +369,10 @@ def main(run_dirs: list[str], out: str) -> None:
             lines += ["", f"Paired by seed ({len(paired)} pairs): reduction {_ms(red, '.1f')}% "
                           f"(range {min(red):.1f}-{max(red):.1f}%); problem-site F1, Meko minus baseline, "
                           f"{st.mean(df1):+.3f} ± {st.stdev(df1):.3f}, Meko equal or higher in {sum(d >= 0 for d in df1)} of {len(paired)} seeds."]
-    lines += ["", "Mean ± standard deviation across runs. Each run audits every repository once, in an order "
-                  "set by its seed; both modes use the same seeds.", ""]
+            lines += paired_section(by, paired)
+        lines += factor_section(agg)
+        lines += quality_section(agg)
+    lines.append("")
     sets = [("Seeds 1-3 (first measured set)", [s for s in seeds if s <= 3]),
             (f"Seeds 4-{seeds[-1]} (added later, same code path)", [s for s in seeds if s > 3]),
             (f"All seeds 1-{seeds[-1]}", seeds)]
