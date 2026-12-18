@@ -84,7 +84,7 @@ Same model, same instructions, same task text, temperature 0, JSON-schema output
 | Handoffs (`conversation_get`) | Verifier reads Scout, Reviewer reads Verifier | the record an auditor reads is the record the next agent acted on |
 | Artifacts (`artifact_put`, `artifact_get`) | every prompt, every checkpoint | replay a decision exactly (with or without the lessons: `pindesk replay`, `pindesk ablate`); resume a stopped run |
 | REST trace data (`/datapacks/:id/conversations/:cid`) | `pindesk audit`, `pindesk explain` | the audit report and explain pages are built from what Meko recorded |
-| Context Gaps (`/datapacks/:id/questions`) | Meko web UI | searches Meko answered poorly, visible per run |
+| Context Gaps (`/datapacks/:id/questions`) | `pindesk audit` (the report's Context Gaps section) and the Meko web UI | searches Meko answered poorly, counted per run and per agent, with the ones asked most often |
 
 ## YugabyteDB ledger
 

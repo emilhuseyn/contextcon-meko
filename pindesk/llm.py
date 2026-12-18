@@ -13,7 +13,8 @@ from dataclasses import dataclass
 
 BASE_URL = os.environ.get("PINDESK_LLM_URL", "http://127.0.0.1:1234/v1")
 MODEL = os.environ.get("PINDESK_MODEL", "qwen/qwen3-4b")
-# Reference price for the cost column: the ContextCon page's own $3 per million input tokens, output at 5x.
+# Reference price for the cost column: the Anthropic API list price of Claude Sonnet 4.6, $3 per million input
+# tokens and $15 per million output tokens. Token counts are the local model's (qwen3 tokenizer).
 PRICE_IN = float(os.environ.get("PINDESK_PRICE_IN", "3.0"))
 PRICE_OUT = float(os.environ.get("PINDESK_PRICE_OUT", "15.0"))
 

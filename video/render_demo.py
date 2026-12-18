@@ -136,7 +136,7 @@ def s_title(mv: Movie, D: dict) -> None:
     center(d, 0, W, 460, "and remember what the maintainer taught them.", UI_L)
     center(d, 0, W, 590, f"Meko as the context layer: {red:.0f}% fewer tokens on the same 21 audits, "
                          "every decision traced.", UI_M, BLUE)
-    center(d, 0, W, 650, "Themes: 08 Token efficiency  ·  07 Auditability  ·  shared memory across agents", UI_M, DIM)
+    center(d, 0, W, 650, "Theme 08 Token efficiency  ·  shared memory across agents  ·  every decision traced", UI_M, DIM)
     center(d, 0, W, 710, "Meko 1.20261215 (local)  ·  YugabyteDB ledger  ·  qwen3-4b on a laptop GPU", UI_M, DIM)
     mv.add(img, 7)
 

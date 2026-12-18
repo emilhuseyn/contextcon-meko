@@ -17,7 +17,8 @@ memory (promoted to collective memory when a second repository confirms them), e
 agent's Meko conversation with reasoning, plan, metadata and Meko's own call trace, and prompts and checkpoints are
 Meko artifacts. A YugabyteDB (YSQL) ledger holds every decision, joined to its Meko turn.
 
-Built for ContextCon 2026, Theme 08 (Token efficiency) and Theme 07 (Auditability).
+Built for ContextCon 2026, Theme 08 (Token efficiency). Every decision is traced in Meko, so the token
+saving can be checked decision by decision.
 
 ## Results
 
@@ -40,7 +41,7 @@ quality: problem-site F1 is 0.015 lower with Meko (lower in 8 of 10 seed pairs),
 86.6% of lines against 91.3%. Meko got every repository verdict right in all 10 runs. On this machine Meko mode is
 slower (17.8 s vs 12.8 s per repository): local Meko's search adds about 7.0 s per repository, while the long
 baseline prompts are cheap on a local GPU. Cost is estimated at the Anthropic API list price of Claude Sonnet 4.6
-($3 per million input tokens, $15 per million output); the local runs cost nothing.
+($3 per million input tokens, $15 per million output) applied to the qwen3 token counts; the local runs cost nothing.
 
 The first measured set was seeds 1-3 (66.8% fewer tokens, F1 0.922 vs 0.914); seeds 4-10 were added later with the
 same model, prompts and decision code, nothing tuned in between. [docs/RESULTS.md](docs/RESULTS.md) shows both sets
@@ -59,7 +60,7 @@ Architecture and every Meko feature used: [docs/ARCHITECTURE.md](docs/ARCHITECTU
 
 | Command | What it gives |
 |---|---|
-| `py -m pindesk audit <run>` | `reports/<run>/AUDIT.md`: verdicts, every finding with its reason, fix, the Meko context it used and its trace, lessons and where they were reused, trace completeness. Built from Meko's REST trace data and SQL over the YugabyteDB ledger. |
+| `py -m pindesk audit <run>` | `reports/<run>/AUDIT.md`: verdicts, every finding with its reason, fix, the Meko context it used and its trace, lessons and where they were reused, trace completeness, and Meko's Context Gaps (searches it answered poorly). Built from Meko's REST trace data and SQL over the YugabyteDB ledger. |
 | `py -m pindesk explain <run> <decision>` | one decision as a plain-language page a non-engineer can follow in two minutes |
 | `py -m pindesk replay <run> <decision> [--without-memory]` | re-asks the model with the exact recorded prompt (a Meko artifact), or without the team's lessons; the replay is recorded as a Meko turn |
 | `py -m pindesk ablate <run>` | replays every Scout and Verifier decision that used team lessons, without them, and scores both answers against the labels: `reports/<run>/ABLATION.md` |

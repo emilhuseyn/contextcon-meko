@@ -1,4 +1,4 @@
-"""Theme 07: the audit report, the plain-language "explain this decision" page and decision replay, all built from
+"""The audit report, the plain-language "explain this decision" page and decision replay, all built from
 what Meko recorded (conversation turns with reasoning, plan, metadata and the call trace; prompt artifacts) and
 from the YugabyteDB ledger.
 """
@@ -170,6 +170,8 @@ def report(run_id: str, out: str | None = None) -> Path:
                  f"AND ({' OR '.join(cond)});")[0][0]
         lines.append(f"| {rid} | {action} | {text[:160].replace('|', '/')} | {used} |")
 
+    lines += context_gaps(m, dp)
+
     acc = q("""SELECT count(*), count(*) FILTER (WHERE correct) FROM sites WHERE run_id = :run;""")[0]
     lines += ["", "## Agreement with the maintainer", "",
               f"{acc[1]} of {acc[0]} candidate lines decided as the maintainer's labels say "
@@ -179,6 +181,30 @@ def report(run_id: str, out: str | None = None) -> Path:
     path.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {path} ({len(decided)} decisions, {len(missing)} without a trace)")
     return path
+
+
+def context_gaps(m: Meko, dp: str, top: int = 5) -> list[str]:
+    g = m.rest("GET", f"/datapacks/{dp}/questions")
+    qs, opened = g.get("questions") or [], g.get("open") or {}
+    lines = ["", "## Context Gaps (from Meko)", "",
+             f"Meko grades every search and lists the ones it answered poorly (`/datapacks/:id/questions`, the "
+             f"Context Gaps page of its web UI). This run made {g.get('searches', '?')} searches; "
+             f"{g['counts']['open']} questions are open: {opened.get('weak', 0)} weak (low best score) and "
+             f"{opened.get('empty', 0)} empty (nothing found). None were taught or dismissed: the pipeline does "
+             f"not answer gaps itself, a maintainer would teach them in Meko's UI.", ""]
+    if not qs:
+        return lines
+    by: dict[str, list[int]] = {}
+    for x in qs:
+        for a in x.get("agents") or ["?"]:
+            by.setdefault(a, [0, 0])[0 if x["quality"] == "weak" else 1] += 1
+    lines += [f"By agent, over the {len(qs)} questions Meko lists first:", "", "| Agent | Weak | Empty |",
+              "|---|---|---|"] + [f"| {a} | {w} | {e} |" for a, (w, e) in sorted(by.items(), key=lambda kv: -sum(kv[1]))]
+    lines += ["", f"The {top} asked most often:", "", "| Agent | Asks | Best score | Search |", "|---|---|---|---|"]
+    for x in sorted(qs, key=lambda x: (-x.get("asks", 0), x.get("top_score") or 0))[:top]:
+        lines.append(f"| {', '.join(x.get('agents') or [])} | {x.get('asks', 0)} | {x.get('top_score') or 0:.2f} | "
+                     f"{x['query'].strip()[:110].replace('|', '/')} |")
+    return lines
 
 
 def _fix_for(fixes: list[dict], by_did: dict, rid: str, path: str, line: int) -> str:
@@ -299,7 +325,9 @@ def explain(run_id: str, did: str, out: str | None = None) -> Path:
         at = 1
     model_step = (f"Asked the model <code>{e(md.get('model', ''))}</code> "
                   f"({md.get('prompt_tokens', 0):,} tokens in, {md.get('completion_tokens', 0)} out, "
-                  f"{md.get('latency_ms', 0) / 1000:.1f} s).")
+                  f"{md.get('latency_ms', 0) / 1000:.1f} s; "
+                  f"${(md.get('prompt_tokens', 0) * llm.PRICE_IN + md.get('completion_tokens', 0) * llm.PRICE_OUT) / 1e6:.4f} "
+                  f"at the Claude Sonnet 4.6 list price). The token counts are stored in this turn's Meko metadata.")
     if searched:
         steps.insert(at, f"Gave the agent the best {len(sections)} handbook passages and {len(lessons)} lessons.")
         at += 1

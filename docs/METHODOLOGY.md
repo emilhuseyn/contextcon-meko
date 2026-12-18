@@ -50,11 +50,18 @@ configuration that gives the model the most information, and its quality is the 
 ## Measures
 
 - **Tokens**: `prompt_tokens` and `completion_tokens` from the model server's `usage` field for every call, summed
-  per task and per run. No estimates.
+  per task and per run. No estimates. Each decision's counts are also stored in its Meko turn metadata and shown,
+  with the cost, on its explain page. Meko's own usage view (`/datapacks/:id/usage`) shows 0 model tokens: its call
+  log has `input_tokens` and `output_tokens` columns, filled by a `track_token_usage` tool, but Meko local
+  1.20261215.0 does not offer that tool (40 tools in `tools/list`; a call returns `unknown tool`).
 - **Latency**: wall-clock time per task, from the start of the Scout to the end of the Curator, including every
   Meko call (`meko_ms` is reported separately).
 - **Cost**: tokens priced at the Anthropic API list price of Claude Sonnet 4.6, $3 per million input tokens and $15
-  per million output tokens, as a public reference; the local runs cost nothing.
+  per million output tokens, as a public reference (the same price in `pindesk/llm.py`, overridable with
+  `PINDESK_PRICE_IN` and `PINDESK_PRICE_OUT`); the local runs cost nothing. The counts are the qwen3 tokenizer's, so
+  a Claude tokenizer would give somewhat different absolute numbers. Both modes are counted the same way, so the
+  reduction, a ratio of two such counts, should move much less than the absolute numbers; we did not measure it with
+  another tokenizer.
 - **Quality**, against the 131 hand labels:
   - *Problem-site F1* (headline): a problem site is a download that is not PINNED. Predicted when the Scout calls
     the line a download and the final class is not PINNED.

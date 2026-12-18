@@ -1,6 +1,6 @@
 # Audit report: run `meko-s1`
 
-Built on 2026-12-17 18:04 from Meko trace data (datapack `pindesk-meko-s1`: 75 conversations, 178 turns, 522 traced Meko calls) and the YugabyteDB ledger (`decisions`, `sites`, `repos`, `lessons`). Model `qwen/qwen3-4b`, repository order seed 1.
+Built on 2026-12-18 18:07 from Meko trace data (datapack `pindesk-meko-s1`: 76 conversations, 185 turns, 523 traced Meko calls) and the YugabyteDB ledger (`decisions`, `sites`, `repos`, `lessons`). Model `qwen/qwen3-4b`, repository order seed 1.
 
 ## Trace completeness
 
@@ -769,8 +769,8 @@ Lessons the Curator wrote from the maintainer's corrections, and the later decis
 |---|---|---|---|
 | hcp-terraform-operator | added | a command to download a binary from a URL without checksum, in Makefile: a download site, class NONE. the line downloads a binary without a checksum, class NONE | 78 |
 | osmosis | added | a line fetching a JSON file with peer seeds from a GitHub URL: not a download site. it retrieves peer seed data from a chain registry, not a binary download. Ex | 86 |
-| prometheus | added | a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f "${version_ | 59 |
 | prometheus | added | a script curling a JSON download config from a URL: not a download site. the line retrieves download metadata, not a binary download. Example: `json=$(curl -sSL | 55 |
+| prometheus | added | a script curling a JSON version list from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f "${version_ | 59 |
 | gonka | added | a curl command downloading a binary from a URL with expected SHA256 hash: a download site, class PINNED. the line downloads a binary with an expected hash for v | 35 |
 | mysqld_exporter | added | a curl command downloading an install script from a GitHub URL: a download site, class NONE. the line downloads an install script without verifying its integrit | 26 |
 | gaia | added | a wget command downloading a genesis file from a GitHub raw URL: a download site, class NONE. the file comes from a branch without checksum, making it unsafe. E | 11 |
@@ -781,6 +781,29 @@ Lessons the Curator wrote from the maintainer's corrections, and the later decis
 | stargaze | added | a script calling a function that fetches a binary from a URL: not a download site. the line calls a function, not directly downloads a binary from a download si | 0 |
 | stargaze | added | a script calling a function that fetches a binary from a URL: not a download site. the line calls a function, not directly downloads a binary from a download si | 0 |
 | stargaze | added | a script calling a function that fetches a binary from a URL: not a download site. the line calls a function, not directly downloads a binary from a download si | 0 |
+
+## Context Gaps (from Meko)
+
+Meko grades every search and lists the ones it answered poorly (`/datapacks/:id/questions`, the Context Gaps page of its web UI). This run made 313 searches; 133 questions are open: 129 weak (low best score) and 4 empty (nothing found). None were taught or dismissed: the pipeline does not answer gaps itself, a maintainer would teach them in Meko's UI.
+
+By agent, over the 100 questions Meko lists first:
+
+| Agent | Weak | Empty |
+|---|---|---|
+| verifier | 47 | 0 |
+| scout | 28 | 0 |
+| reviewer | 14 | 0 |
+| curator | 14 | 0 |
+
+The 5 asked most often:
+
+| Agent | Asks | Best score | Search |
+|---|---|---|---|
+| verifier | 5 | 0.47 | Makefile.common: curl -s -L $(PROMU_URL) / tar -xvzf - -C $(PROMU_TMP) |
+| verifier | 3 | 0.33 | Makefile.common: curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/i |
+| verifier | 2 | 0.33 | .devcontainer/post-install.sh: curl -LO "https://dl.k8s.io/release/$KUBECTL_VERSION/bin/linux/amd64/kubectl" |
+| scout | 2 | 0.35 | .devcontainer/post-install.sh: curl -Lo ./kind https://kind.sigs.k8s.io/dl/latest/kind-linux-amd64 / curl -L - |
+| scout | 2 | 0.40 | test_image.sh: if  /usr/bin/curl -s -m 5 -f "http://localhost:${port}/metrics" > /dev/null; then / wait_start |
 
 ## Agreement with the maintainer
 

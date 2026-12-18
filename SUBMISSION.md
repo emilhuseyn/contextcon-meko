@@ -8,8 +8,8 @@ after sign-in, has not been read yet: check it against this list before filling 
 
 ## Theme
 
-Theme 08: Token Efficiency (primary). The build also covers Theme 07 (Auditability) and the Best use of shared
-memory prize; the guide says to select one theme per submission.
+Theme 08: Token Efficiency. This is the only theme claimed; the guide says to select one theme per submission.
+The build is also eligible for the Best use of shared memory prize.
 
 ## Project name
 

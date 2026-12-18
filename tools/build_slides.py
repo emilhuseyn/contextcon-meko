@@ -64,7 +64,7 @@ def main() -> None:
         f"""<h1>PinDesk</h1><h2>Four agents audit how open-source builds download binaries,<br>and remember what the
         maintainer taught them</h2><p class=big><b class=m>{red:.0f}% fewer tokens</b> on the same {m['tasks']}
         repository audits with Meko as the context layer, every decision traced.</p>
-        <p class=dim>ContextCon 2026 · Theme 08 Token efficiency · Theme 07 Auditability · shared memory<br>
+        <p class=dim>ContextCon 2026 · Theme 08 Token efficiency · shared memory across agents<br>
         Meko 1.20261215 (local) · YugabyteDB ledger · qwen3-4b on a laptop GPU</p>""",
         f"""<h1>The problem</h1><p>Builds download tools and libraries with <code>curl</code>, <code>wget</code>
         and <code>ADD</code>. If nothing checks the bytes against a value written in the repository, whoever can
