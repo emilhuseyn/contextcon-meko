@@ -103,6 +103,22 @@ def quality_slide(rows: list[dict]) -> str:
     would score {fail * 100:.0f}%.</li></ul>""")
 
 
+def v2_slide(rows: list[dict]) -> str:
+    p = ROOT / "docs" / "results-v2.json"
+    if not p.exists() or not (ROOT / "docs" / "frontier.png").exists():
+        return ""
+    v2 = json.loads(p.read_text(encoding="utf-8"))
+    B = [r for r in rows if r["mode"] == "baseline"]
+    M = [r for r in rows if r["mode"] == "meko"]
+    mean = lambda rs, k: st.mean(r[k] for r in rs)  # noqa: E731
+    return (f"""<h1>Post-hoc Meko v2: tokens against quality</h1><img src="frontier.png" style="max-height:600px">
+    <p class=dim>v2, declared before its {len(v2)} runs: the Verifier always sees the handbook's NONE shapes, lessons
+    below a 0.5 match are not shown. Problem-site F1: baseline {mean(B, 'problem_f1'):.3f}, v1
+    {mean(M, 'problem_f1'):.3f}, v2 {mean(v2, 'problem_f1'):.3f}; tokens per task {mean(B, 'tokens_per_task'):,.0f} /
+    {mean(M, 'tokens_per_task'):,.0f} / {mean(v2, 'tokens_per_task'):,.0f}. Designed after seeing v1's errors on
+    this corpus, so not a clean test; v1 stays the measured result.</p>""")
+
+
 def main() -> None:
     rows = json.loads((ROOT / "docs" / "results.json").read_text(encoding="utf-8"))
     A = {}
@@ -171,6 +187,7 @@ def main() -> None:
         repository orders</p>""",
         factor_slide(rows),
         quality_slide(rows),
+        v2_slide(rows),
         """<h1>Reduction at different scales</h1><img src="tokens-by-scale.png">""",
         ablation_slide(),
         """<h1>Auditability</h1><ul><li>every decision is a Meko turn: input, output, reasoning, plan, metadata
@@ -214,6 +231,7 @@ py -m pindesk audit meko-s1</pre><p>github.com/emilhuseyn/contextcon-meko</p>"""
     padding:20px 24px;font-size:34px;font-weight:600;text-align:center}.flow .y{border-color:#d29922}.flow small{
     display:block;font-size:20px;color:#7d8896;font-weight:400}.foot{position:absolute;bottom:30px;left:120px;
     font-size:20px;color:#7d8896}"""
+    slides = [x for x in slides if x]
     body = "".join(f"<section>{s}<div class=foot>PinDesk · ContextCon 2026 · {i + 1}/{len(slides)}</div></section>"
                    for i, s in enumerate(slides))
     out = ROOT / "docs" / "PinDesk-slides.html"
