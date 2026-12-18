@@ -302,6 +302,85 @@ def quality_section(agg: dict) -> list[str]:
     return lines
 
 
+def v2_section(agg: dict, labs: dict, out_dir: Path) -> list[str]:
+    dirs = sorted((p for p in RUNS.iterdir() if re.fullmatch(r"meko-v2-s\d+", p.name) and (p / "tasks.jsonl").exists()),
+                  key=lambda p: int(p.name.rsplit("-s", 1)[1]))
+    if not dirs or set(agg) != {"baseline", "meko"}:
+        return []
+    v2 = [summarize(load(d), labs) for d in dirs]
+    (out_dir / "results-v2.json").write_text(json.dumps(v2, indent=1), encoding="utf-8")
+    G = {"Baseline (no Meko)": agg["baseline"], "Meko v1 (measured)": agg["meko"], "Meko v2 (post-hoc)": v2}
+    lines = ["", "## Post-hoc variant: Meko v2", "",
+             f"Declared in `docs/METHODOLOGY.md` before its runs and designed after seeing v1's errors on this same "
+             f"corpus, so it is not a clean test. {len(v2)} runs (seeds "
+             f"{', '.join(str(r['seed']) for r in v2)}), compared with the same baseline runs. v1 stays the measured "
+             f"result.", "", "| | " + " | ".join(G) + " |", "|---|" + "---|" * len(G)]
+    for label, key, fmt, scale in (("Tokens per task", "tokens_per_task", ",.0f", 1),
+                                   ("Latency per task, s", "latency_s_per_task", ".1f", 1),
+                                   ("Problem-site F1", "problem_f1", ".3f", 1),
+                                   ("Decision accuracy", "decision_accuracy", ".3f", 1),
+                                   ("Verifier class accuracy", "verifier_accuracy", ".3f", 1),
+                                   ("Repository verdict accuracy", "verdict_accuracy", ".3f", 1),
+                                   ("Maintainer corrections per run", "mistakes", ".1f", 1)):
+        lines.append(f"| {label} | " + " | ".join(_ms([r[key] * scale for r in rs], fmt) for rs in G.values()) + " |")
+    tb = st.mean(r["tokens_per_task"] for r in agg["baseline"])
+    lines.append("| Fewer tokens than the baseline (mean tokens per task) | | " + " | ".join(
+        f"{(1 - st.mean(r['tokens_per_task'] for r in rs) / tb) * 100:.1f}% "
+        f"({tb / st.mean(r['tokens_per_task'] for r in rs):.2f}x)" for rs in (agg["meko"], v2)) + " |")
+    by = {("baseline", r["seed"]): r for r in agg["baseline"]} | {("v1", r["seed"]): r for r in agg["meko"]} | \
+         {("v2", r["seed"]): r for r in v2}
+    lines += ["", "Paired by seed, 95% intervals:", "", "| Measure | v2 minus baseline | v2 minus v1 |", "|---|---|---|"]
+    for label, key, scale, fmt in (("Problem-site F1", "problem_f1", 1, "+.3f"),
+                                   ("Decision accuracy, points", "decision_accuracy", 100, "+.1f"),
+                                   ("Verifier class accuracy, points", "verifier_accuracy", 100, "+.1f"),
+                                   ("Maintainer corrections per run", "mistakes", 1, "+.1f"),
+                                   ("Tokens per task", "tokens_per_task", 1, "+,.0f")):
+        cells = []
+        for ref in ("baseline", "v1"):
+            ss = [r["seed"] for r in v2 if (ref, r["seed"]) in by]
+            m, lo, hi = _ci([(by["v2", x][key] - by[ref, x][key]) * scale for x in ss])
+            cells.append(f"{m:{fmt}} ({lo:{fmt}} to {hi:{fmt}})")
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    conf = defaultdict(int)
+    for r in v2:
+        for k, v in r["confusion"].items():
+            conf[k] += v
+    lines += ["", f"v2 Verifier, summed over its runs: NONE called SAME_ORIGIN {conf.get('NONE>SAME_ORIGIN', 0)} "
+                  f"times (v1: {sum(r['confusion'].get('NONE>SAME_ORIGIN', 0) for r in agg['meko'])}), unsafe "
+                  f"downloads called PINNED {conf.get('NONE>PINNED', 0) + conf.get('SAME_ORIGIN>PINNED', 0)} (v1: "
+                  f"{sum(r['confusion'].get('NONE>PINNED', 0) + r['confusion'].get('SAME_ORIGIN>PINNED', 0) for r in agg['meko'])}"
+                  f"), wrong repository verdicts {sum(len(r['verdict_errors']) for r in v2)}.", "",
+              "![Tokens against quality](frontier.png)"]
+    frontier(G, out_dir / "frontier.png")
+    return lines
+
+
+def frontier(G: dict, path: Path) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    colors = ["#C2410C", "#1D4ED8", "#059669"]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), dpi=150)
+    for ax, key, title in ((axes[0], "problem_f1", "Problem-site F1"),
+                           (axes[1], "decision_accuracy", "Decision accuracy")):
+        for (label, rs), c in zip(G.items(), colors):
+            xs = [r["tokens_per_task"] / 1000 for r in rs]
+            ys = [r[key] for r in rs]
+            ax.scatter(xs, ys, color=c, alpha=0.35, s=14)
+            ax.errorbar(st.mean(xs), st.mean(ys), xerr=st.stdev(xs) if len(xs) > 1 else 0,
+                        yerr=st.stdev(ys) if len(ys) > 1 else 0, color=c, marker="o", ms=7, capsize=3, label=label)
+        ax.set_title(f"{title} (one dot per run)", fontsize=10, loc="left")
+        ax.set_xlabel("thousand tokens per task (repository)")
+        ax.set_xlim(left=0)
+        ax.grid(alpha=0.25)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.legend(frameon=False, fontsize=8, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
 def main(run_dirs: list[str], out: str) -> None:
     labs = corpus.labels()
     dirs = [Path(d) for d in run_dirs] if run_dirs else sorted(
@@ -372,6 +451,8 @@ def main(run_dirs: list[str], out: str) -> None:
             lines += paired_section(by, paired)
         lines += factor_section(agg)
         lines += quality_section(agg)
+        if not run_dirs:
+            lines += v2_section(agg, labs, out_p.parent)
     lines.append("")
     sets = [("Seeds 1-3 (first measured set)", [s for s in seeds if s <= 3]),
             (f"Seeds 4-{seeds[-1]} (added later, same code path)", [s for s in seeds if s > 3]),
