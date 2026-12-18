@@ -120,7 +120,7 @@ def main(run_id: str) -> None:
     memory, conversations with decision traces, artifacts. A YugabyteDB ledger holds every decision.</p>
     <div class=cards>{cards}</div>
     <h2>Look at the output</h2><ul>
-    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, 3 seeds each)</li>
+    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, {len(agg['meko'])} runs each, every run covers all 21 repositories)</li>
     <li><a href="audit.html">Audit report for run {e(run_id)}</a>, built from Meko trace data and the YugabyteDB
     ledger</li>
     <li><a href="ablation.html">What the team's lessons changed</a>: every decision that used a lesson from Meko's

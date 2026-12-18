@@ -22,22 +22,33 @@ Built for ContextCon 2026, Theme 08 (Token efficiency) and Theme 07 (Auditabilit
 ## Results
 
 Same four agents, same model (qwen3-4b, local), same instructions and code, same repository orders; only the
-context layer differs. 3 runs per mode, each auditing all 21 repositories (63 tasks per mode):
+context layer differs. **10 runs per mode (seeds 1-10). Each run audits all 21 repositories, so each mode has
+210 tasks** (one task = one repository). Mean ± standard deviation across the 10 runs:
 
 | | Baseline (no Meko) | Meko |
 |---|---|---|
-| Total tokens | 2,205,810 | 733,302 |
-| Tokens per task | 35,013 | 11,640 |
-| Latency per task (s) | 12.5 | 16.9 |
-| Cost per task (USD, reference price) | 0.1136 | 0.0433 |
-| Problem-site F1 | 0.922 ± 0.013 | 0.914 ± 0.028 |
-| Decisions matching the maintainer | 90.1% | 87.0% |
-| Repository verdicts correct | 95.2% | 100.0% |
+| Total tokens, 10 runs | 7,265,364 | 2,444,700 |
+| Tokens per task | 34,597 ± 985 | 11,641 ± 225 |
+| Latency per task (s) | 12.8 ± 0.9 | 17.8 ± 1.2 |
+| Cost per task (USD, at the Claude Sonnet 4.6 list price) | 0.1123 ± 0.0031 | 0.0434 ± 0.0009 |
+| Quality: problem-site F1 | 0.936 ± 0.018 | 0.921 ± 0.016 |
+| Decisions matching the maintainer | 91.3% ± 1.8 | 86.6% ± 2.5 |
+| Repository verdicts correct | 96.7% ± 2.3 | 100.0% ± 0.0 |
 
-**66.8% fewer tokens with Meko.** Problem-site F1 is within one standard deviation; Meko matched the maintainer
-on 87.0% of lines against 90.1%, and got every repository verdict right. On this
-machine Meko mode is slower (16.9 s vs 12.5 s per repository): local Meko's search adds about
-6.4 s per repository, while the long baseline prompts are cheap on a local GPU.
+**66.4% fewer tokens with Meko** (paired by seed: 66.3 ± 0.9%, range 65.1-67.4%). The saving costs some per-line
+quality: problem-site F1 is 0.015 lower with Meko (lower in 8 of 10 seed pairs), and Meko matched the maintainer on
+86.6% of lines against 91.3%. Meko got every repository verdict right in all 10 runs. On this machine Meko mode is
+slower (17.8 s vs 12.8 s per repository): local Meko's search adds about 7.0 s per repository, while the long
+baseline prompts are cheap on a local GPU. Cost is estimated at the Anthropic API list price of Claude Sonnet 4.6
+($3 per million input tokens, $15 per million output); the local runs cost nothing.
+
+The first measured set was seeds 1-3 (66.8% fewer tokens, F1 0.922 vs 0.914); seeds 4-10 were added later with the
+same model, prompts and decision code, nothing tuned in between. [docs/RESULTS.md](docs/RESULTS.md) shows both sets
+side by side.
+
+Did the shared memory matter? Every Scout and Verifier decision that used a team lesson from Meko was asked again
+without it (1,192 decisions over the 10 Meko runs, same prompt artifact otherwise). 203 answers changed: the lessons
+fixed 142 and broke 53, so 980 answers were right with the lessons and 891 without (`reports/meko-s*/ABLATION.md`).
 
 ![Tokens by scale](docs/tokens-by-scale.png)
 
@@ -78,7 +89,7 @@ Needs Python 3.11+ (standard library only), Pillow and ffmpeg for the video, Nod
 ```
 py -m pindesk run --mode baseline --seed 1       # without Meko
 py -m pindesk run --mode meko --seed 1           # with Meko
-bash tools/run_all.sh 1 2 3                      # the measured set: 3 seeds x 2 modes
+bash tools/run_all.sh 1 2 3 4 5 6 7 8 9 10       # the measured set: 10 seeds x 2 modes
 py -m pindesk score                              # docs/RESULTS.md, docs/results.json, docs/tokens-by-scale.png
 py -m pindesk ledger                             # load every run into YugabyteDB
 py -m pindesk audit meko-s1

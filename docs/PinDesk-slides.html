@@ -4,14 +4,14 @@
     h2{font-size:40px;font-weight:600;color:#aab4c0;margin:0 0 50px}p,li,td{font-size:32px;line-height:1.45}
     .big{font-size:40px}.dim{color:#7d8896;font-size:26px}.m{color:#58a6ff}.b{color:#f0883e}code{color:#bc8cff;
     font-size:.9em}table{border-collapse:collapse;width:100%}td,th{padding:12px 18px;border-bottom:1px solid
-    #2a3340;text-align:left;font-size:30px}th{font-size:30px}.feat td:first-child{color:#58a6ff;width:330px;
+    #2a3340;text-align:left;font-size:30px}th{font-size:30px}.abl td,.abl th{font-size:24px;padding:5px 18px}.feat td:first-child{color:#58a6ff;width:330px;
     font-weight:600}img{max-width:100%;max-height:820px;background:#fff;border-radius:8px}pre{font-size:28px;
     background:#11161d;padding:26px;border-radius:10px;color:#d7dde5}.flow{display:flex;align-items:center;
     gap:18px;font-size:40px;margin:40px 0}.flow span{background:#11161d;border:2px solid #58a6ff;border-radius:12px;
     padding:20px 24px;font-size:34px;font-weight:600;text-align:center}.flow .y{border-color:#d29922}.flow small{
     display:block;font-size:20px;color:#7d8896;font-weight:400}.foot{position:absolute;bottom:30px;left:120px;
     font-size:20px;color:#7d8896}</style></head><body><section><h1>PinDesk</h1><h2>Four agents audit how open-source builds download binaries,<br>and remember what the
-        maintainer taught them</h2><p class=big><b class=m>67% fewer tokens</b> on the same 63
+        maintainer taught them</h2><p class=big><b class=m>66% fewer tokens</b> on the same 210
         repository audits with Meko as the context layer, every decision traced.</p>
         <p class=dim>ContextCon 2026 · Theme 08 Token efficiency · Theme 07 Auditability · shared memory<br>
         Meko 1.20261215 (local) · YugabyteDB ledger · qwen3-4b on a laptop GPU</p><div class=foot>PinDesk · ContextCon 2026 · 1/10</div></section><section><h1>The problem</h1><p>Builds download tools and libraries with <code>curl</code>, <code>wget</code>
@@ -38,13 +38,13 @@
         <tr><td>Handoffs</td><td>Verifier and Reviewer read the upstream agent's Meko conversation</td></tr>
         <tr><td>Artifacts</td><td>every prompt (for replay) and a checkpoint per repository (for resume)</td></tr>
         <tr><td>YugabyteDB</td><td>YSQL ledger of decisions, sites, lessons, joined to Meko turns by id</td></tr>
-        </table><div class=foot>PinDesk · ContextCon 2026 · 4/10</div></section><section><h1>Token efficiency: results</h1><table><tr><th></th><th class=b>Baseline (no Meko)</th><th class=m>Meko</th></tr><tr><td>Runs × repositories</td><td>3 × 21</td><td>3 × 21</td></tr><tr><td>Total tokens</td><td>2,205,810</td><td>733,302</td></tr><tr><td>Tokens per task</td><td>35,013</td><td>11,640</td></tr><tr><td>Latency per task (s)</td><td>12.5</td><td>16.9</td></tr><tr><td>Cost per task (USD, reference price)</td><td>0.1136</td><td>0.0433</td></tr><tr><td>Problem-site F1</td><td>0.922</td><td>0.914</td></tr><tr><td>Decisions matching the maintainer</td><td>90.1%</td><td>87.0%</td></tr><tr><td>Repository verdicts correct</td><td>95.2%</td><td>100.0%</td></tr></table>
-        <p class=big><b class=m>66.8% fewer tokens</b> · same model, prompts, task text, temperature 0, same
+        </table><div class=foot>PinDesk · ContextCon 2026 · 4/10</div></section><section><h1>Token efficiency: results</h1><table><tr><th></th><th class=b>Baseline (no Meko)</th><th class=m>Meko</th></tr><tr><td>Runs × repositories</td><td>10 × 21</td><td>10 × 21</td></tr><tr><td>Total tokens</td><td>7,265,364</td><td>2,444,700</td></tr><tr><td>Tokens per task</td><td>34,597</td><td>11,641</td></tr><tr><td>Latency per task (s)</td><td>12.8</td><td>17.8</td></tr><tr><td>Cost per task (USD, Sonnet 4.6 list price)</td><td>0.1123</td><td>0.0434</td></tr><tr><td>Problem-site F1</td><td>0.936</td><td>0.921</td></tr><tr><td>Decisions matching the maintainer</td><td>91.3%</td><td>86.6%</td></tr><tr><td>Repository verdicts correct</td><td>96.7%</td><td>100.0%</td></tr></table>
+        <p class=big><b class=m>66.4% fewer tokens</b> · same model, prompts, task text, temperature 0, same
         repository orders</p><div class=foot>PinDesk · ContextCon 2026 · 5/10</div></section><section><h1>Reduction at different scales</h1><img src="tokens-by-scale.png"><div class=foot>PinDesk · ContextCon 2026 · 6/10</div></section><section><h1>Did the shared memory matter?</h1><p>Every Scout and Verifier decision that used team lessons
     was asked again from its Meko prompt artifact without them (same model, temperature 0).</p>
-    <table><tr><th>Run</th><th>Replayed</th><th>Changed</th><th class=m>Lessons fixed it</th><th>Lessons broke it
-    </th><th>Right with / without</th></tr><tr><td>meko-s1</td><td>122</td><td>21</td><td class=m>18</td><td>3</td><td>106 / 91</td></tr><tr><td>meko-s2</td><td>124</td><td>22</td><td class=m>16</td><td>5</td><td>99 / 88</td></tr><tr><td>meko-s3</td><td>117</td><td>22</td><td class=m>14</td><td>7</td><td>97 / 90</td></tr></table>
-    <p class=big>The maintainer's corrections, remembered in Meko, fixed <b class=m>48</b> answers and broke 15.
+    <table class=abl><tr><th>Run</th><th>Replayed</th><th>Changed</th><th class=m>Lessons fixed it</th><th>Lessons broke it
+    </th><th>Right with / without</th></tr><tr><td>meko-s1</td><td>122</td><td>21</td><td class=m>18</td><td>3</td><td>106 / 91</td></tr><tr><td>meko-s2</td><td>124</td><td>22</td><td class=m>16</td><td>5</td><td>99 / 88</td></tr><tr><td>meko-s3</td><td>117</td><td>22</td><td class=m>14</td><td>7</td><td>97 / 90</td></tr><tr><td>meko-s4</td><td>112</td><td>15</td><td class=m>12</td><td>2</td><td>93 / 83</td></tr><tr><td>meko-s5</td><td>120</td><td>18</td><td class=m>14</td><td>4</td><td>100 / 90</td></tr><tr><td>meko-s6</td><td>125</td><td>25</td><td class=m>15</td><td>9</td><td>97 / 91</td></tr><tr><td>meko-s7</td><td>118</td><td>19</td><td class=m>13</td><td>5</td><td>96 / 88</td></tr><tr><td>meko-s8</td><td>118</td><td>21</td><td class=m>12</td><td>8</td><td>94 / 90</td></tr><tr><td>meko-s9</td><td>120</td><td>21</td><td class=m>14</td><td>5</td><td>100 / 91</td></tr><tr><td>meko-s10</td><td>116</td><td>19</td><td class=m>14</td><td>5</td><td>98 / 89</td></tr><tr><th>all</th><th>1192</th><th>203</th><th class=m>142</th><th>53</th><th>980 / 891</th></tr></table>
+    <p class=big>The maintainer's corrections, remembered in Meko, fixed <b class=m>142</b> answers and broke 53.
     </p><div class=foot>PinDesk · ContextCon 2026 · 7/10</div></section><section><h1>Auditability</h1><ul><li>every decision is a Meko turn: input, output, reasoning, plan, metadata
         (tokens, latency, evidence, retrieved passages and memory ids), plus Meko's call trace</li>
         <li><code>pindesk audit &lt;run&gt;</code>: report from Meko trace data and SQL over the YugabyteDB ledger;

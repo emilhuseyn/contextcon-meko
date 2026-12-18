@@ -11,8 +11,8 @@ QUERIES = [
           sum(s.correct::int) AS lines_right, count(*) AS lines,
           round(100.0 * sum(s.correct::int) / count(*), 1) AS pct,
           (SELECT sum(d.prompt_tokens + d.completion_tokens) FROM decisions d JOIN runs r2 USING (run_id)
-            WHERE r2.mode = r.mode AND r2.run_id LIKE r2.mode || '-s%') AS tokens
-        FROM sites s JOIN runs r USING (run_id) WHERE r.run_id ~ '-s[0-9]$' GROUP BY r.mode ORDER BY r.mode;"""),
+            WHERE r2.mode = r.mode AND r2.run_id ~ '-s[0-9]+$') AS tokens
+        FROM sites s JOIN runs r USING (run_id) WHERE r.run_id ~ '-s[0-9]+$' GROUP BY r.mode ORDER BY r.mode;"""),
     ("Unsafe downloads found in run meko-s1, each joined to its Meko trace turn",
      ["repo_id", "site", "class", "meko_turn", "tokens"],
      """SELECT s.repo_id, s.path || ':' || s.line AS site, s.final_class AS class,

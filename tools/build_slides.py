@@ -22,7 +22,8 @@ e = html.escape
 
 def ablation_slide() -> str:
     sums = [json.loads(p.read_text(encoding="utf-8"))["summary"]
-            for p in sorted((ROOT / "reports").glob("meko-s*/ablation.json"))]
+            for p in sorted((ROOT / "reports").glob("meko-s*/ablation.json"),
+                            key=lambda p: int(p.parent.name.split("-s")[-1]))]
     if not sums:
         return "<h1>Shared memory</h1><p>(run <code>pindesk ablate</code>)</p>"
     rows = "".join(f"<tr><td>{e(x['run'])}</td><td>{x['replayed']}</td><td>{x['changed']}</td>"
@@ -30,9 +31,12 @@ def ablation_slide() -> str:
                    f"</td></tr>" for x in sums)
     h = sum(x["helped"] for x in sums)
     k = sum(x["hurt"] for x in sums)
+    rows += (f"<tr><th>all</th><th>{sum(x['replayed'] for x in sums)}</th><th>{sum(x['changed'] for x in sums)}</th>"
+             f"<th class=m>{h}</th><th>{k}</th><th>{sum(x['right_with'] for x in sums)} / "
+             f"{sum(x['right_without'] for x in sums)}</th></tr>")
     return (f"""<h1>Did the shared memory matter?</h1><p>Every Scout and Verifier decision that used team lessons
     was asked again from its Meko prompt artifact without them (same model, temperature 0).</p>
-    <table><tr><th>Run</th><th>Replayed</th><th>Changed</th><th class=m>Lessons fixed it</th><th>Lessons broke it
+    <table class=abl><tr><th>Run</th><th>Replayed</th><th>Changed</th><th class=m>Lessons fixed it</th><th>Lessons broke it
     </th><th>Right with / without</th></tr>{rows}</table>
     <p class=big>The maintainer's corrections, remembered in Meko, fixed <b class=m>{h}</b> answers and broke {k}.
     </p>""")
@@ -94,7 +98,7 @@ def main() -> None:
             ("Total tokens", f"{b['sum']:,}", f"{m['sum']:,}"),
             ("Tokens per task", f"{b['tokens_per_task']:,.0f}", f"{m['tokens_per_task']:,.0f}"),
             ("Latency per task (s)", f"{b['latency_s_per_task']:.1f}", f"{m['latency_s_per_task']:.1f}"),
-            ("Cost per task (USD, reference price)", f"{b['cost_usd_per_task']:.4f}",
+            ("Cost per task (USD, Sonnet 4.6 list price)", f"{b['cost_usd_per_task']:.4f}",
              f"{m['cost_usd_per_task']:.4f}"),
             ("Problem-site F1", f"{b['problem_f1']:.3f}", f"{m['problem_f1']:.3f}"),
             ("Decisions matching the maintainer", f"{b['decision_accuracy'] * 100:.1f}%",
@@ -139,7 +143,7 @@ py -m pindesk audit meko-s1</pre><p>github.com/emilhuseyn/contextcon-meko</p>"""
     h2{font-size:40px;font-weight:600;color:#aab4c0;margin:0 0 50px}p,li,td{font-size:32px;line-height:1.45}
     .big{font-size:40px}.dim{color:#7d8896;font-size:26px}.m{color:#58a6ff}.b{color:#f0883e}code{color:#bc8cff;
     font-size:.9em}table{border-collapse:collapse;width:100%}td,th{padding:12px 18px;border-bottom:1px solid
-    #2a3340;text-align:left;font-size:30px}th{font-size:30px}.feat td:first-child{color:#58a6ff;width:330px;
+    #2a3340;text-align:left;font-size:30px}th{font-size:30px}.abl td,.abl th{font-size:24px;padding:5px 18px}.feat td:first-child{color:#58a6ff;width:330px;
     font-weight:600}img{max-width:100%;max-height:820px;background:#fff;border-radius:8px}pre{font-size:28px;
     background:#11161d;padding:26px;border-radius:10px;color:#d7dde5}.flow{display:flex;align-items:center;
     gap:18px;font-size:40px;margin:40px 0}.flow span{background:#11161d;border:2px solid #58a6ff;border-radius:12px;

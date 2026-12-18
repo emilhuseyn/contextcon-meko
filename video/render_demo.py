@@ -256,8 +256,9 @@ def s_results(mv: Movie, D: dict) -> None:
     a = D["agg"]
     b, m = a["baseline"], a["meko"]
     red = (1 - m["sum_tokens"] / b["sum_tokens"]) * 100
-    img, d = base(f"Mean of {b['runs']} runs per mode ({b['tasks']} repository tasks each). Token counts are the "
-                  "model server's own usage numbers. Cost uses a reference API price; the runs cost nothing.",
+    img, d = base(f"Mean of {b['runs']} runs per mode; each run audits all 21 repositories ({b['tasks']} tasks per mode). "
+                  "Tokens are the model server's own usage numbers. Cost at the Claude Sonnet 4.6 list price "
+                  "($3 / $15 per million tokens); the local runs cost nothing.",
                   "Results")
     rows = [("Total tokens (all runs)", f"{b['sum_tokens']:,}", f"{m['sum_tokens']:,}"),
             ("Tokens per task", f"{b['tokens_per_task']:,.0f}", f"{m['tokens_per_task']:,.0f}"),
@@ -325,7 +326,7 @@ def s_terminal(mv: Movie, name: str, title: str, caption: str, scene: str, secon
 
 def s_ablation(mv: Movie, D: dict) -> None:
     sums = []
-    for r in ("meko-s1", "meko-s2", "meko-s3"):
+    for r in [f"meko-s{i}" for i in range(1, 11)]:
         p = ROOT / "reports" / r / "ablation.json"
         if p.exists():
             sums.append(json.loads(p.read_text(encoding="utf-8"))["summary"])
@@ -341,22 +342,22 @@ def s_ablation(mv: Movie, D: dict) -> None:
         d.text((x, 130), h, font=UI_B, fill=DIM)
     tot = {k: 0 for k in ("replayed", "changed", "helped", "hurt", "right_with", "right_without")}
     for i, sm in enumerate(sums):
-        y = 200 + i * 70
+        y = 185 + i * 50
         vals = [sm["run"], str(sm["replayed"]), str(sm["changed"]), str(sm["helped"]), str(sm["hurt"]),
                 f"{sm['right_with']} / {sm['right_without']}"]
         for k in tot:
             tot[k] += sm[k]
         for j, (x, v) in enumerate(zip(xs, vals)):
             d.text((x, y), v, font=UI_M, fill=GREEN if j == 3 else RED if j == 4 else TEXT)
-    y = 200 + len(sums) * 70 + 20
+    y = 185 + len(sums) * 50 + 20
     d.line((100, y - 10, 1820, y - 10), fill=BORDER, width=2)
     vals = ["all", str(tot["replayed"]), str(tot["changed"]), str(tot["helped"]), str(tot["hurt"]),
             f"{tot['right_with']} / {tot['right_without']}"]
     for j, (x, v) in enumerate(zip(xs, vals)):
         d.text((x, y), v, font=UI_B, fill=GREEN if j == 3 else RED if j == 4 else TEXT)
-    d.text((100, y + 110), f"The maintainer's corrections, remembered in Meko, fixed {tot['helped']} answers and broke "
+    d.text((100, y + 80), f"The maintainer's corrections, remembered in Meko, fixed {tot['helped']} answers and broke "
                            f"{tot['hurt']}.", font=UI_L, fill=MEKO_C)
-    d.text((100, y + 180), "Each replay is recorded as an auditor turn in Meko; per-decision detail in "
+    d.text((100, y + 145), "Each replay is recorded as an auditor turn in Meko; per-decision detail in "
                            "reports/<run>/ABLATION.md.", font=UI_S, fill=DIM)
     mv.add(img, 14)
 

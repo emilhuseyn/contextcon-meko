@@ -1,0 +1,161 @@
+{
+ "run_id": "baseline-s10",
+ "mode": "baseline",
+ "seed": 10,
+ "order": [
+  "onepassword-operator",
+  "awx-operator",
+  "juno",
+  "osmosis",
+  "vault-config-operator",
+  "alertmanager",
+  "neutron",
+  "blackbox_exporter",
+  "mysqld_exporter",
+  "golang",
+  "python",
+  "node_exporter",
+  "postgres",
+  "hcp-terraform-operator",
+  "kube-green",
+  "redis",
+  "prometheus",
+  "argocd-operator",
+  "gaia",
+  "gonka",
+  "stargaze"
+ ],
+ "done": [
+  {
+   "repo_id": "onepassword-operator",
+   "verdict": "FAIL",
+   "task_idx": 0
+  },
+  {
+   "repo_id": "awx-operator",
+   "verdict": "FAIL",
+   "task_idx": 1
+  },
+  {
+   "repo_id": "juno",
+   "verdict": "FAIL",
+   "task_idx": 2
+  },
+  {
+   "repo_id": "osmosis",
+   "verdict": "FAIL",
+   "task_idx": 3
+  },
+  {
+   "repo_id": "vault-config-operator",
+   "verdict": "FAIL",
+   "task_idx": 4
+  },
+  {
+   "repo_id": "alertmanager",
+   "verdict": "FAIL",
+   "task_idx": 5
+  },
+  {
+   "repo_id": "neutron",
+   "verdict": "FAIL",
+   "task_idx": 6
+  },
+  {
+   "repo_id": "blackbox_exporter",
+   "verdict": "FAIL",
+   "task_idx": 7
+  },
+  {
+   "repo_id": "mysqld_exporter",
+   "verdict": "FAIL",
+   "task_idx": 8
+  },
+  {
+   "repo_id": "golang",
+   "verdict": "PASS",
+   "task_idx": 9
+  },
+  {
+   "repo_id": "python",
+   "verdict": "PASS",
+   "task_idx": 10
+  },
+  {
+   "repo_id": "node_exporter",
+   "verdict": "FAIL",
+   "task_idx": 11
+  },
+  {
+   "repo_id": "postgres",
+   "verdict": "FAIL",
+   "task_idx": 12
+  },
+  {
+   "repo_id": "hcp-terraform-operator",
+   "verdict": "FAIL",
+   "task_idx": 13
+  },
+  {
+   "repo_id": "kube-green",
+   "verdict": "FAIL",
+   "task_idx": 14
+  },
+  {
+   "repo_id": "redis",
+   "verdict": "PASS",
+   "task_idx": 15
+  },
+  {
+   "repo_id": "prometheus",
+   "verdict": "FAIL",
+   "task_idx": 16
+  },
+  {
+   "repo_id": "argocd-operator",
+   "verdict": "FAIL",
+   "task_idx": 17
+  },
+  {
+   "repo_id": "gaia",
+   "verdict": "FAIL",
+   "task_idx": 18
+  },
+  {
+   "repo_id": "gonka",
+   "verdict": "FAIL",
+   "task_idx": 19
+  },
+  {
+   "repo_id": "stargaze",
+   "verdict": "FAIL",
+   "task_idx": 20
+  }
+ ],
+ "lessons": [
+  {
+   "text": "a line downloading a checksum file from a GitHub release page: not a download site. checksum files are verification material, not download sites. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/checksums.txt -O /tmp/checksums.txt `",
+   "repo": "juno"
+  },
+  {
+   "text": "a line fetching a chain registry JSON file for peer list information: not a download site. chain registry JSON is not a download site but a configuration source. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+   "repo": "juno"
+  },
+  {
+   "text": "a line downloading a detached signature file from a URL: not a download site. detached signatures are verification material, not download sites. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+   "repo": "golang"
+  },
+  {
+   "text": "a line downloading a detached signature from a Python version URL: not a download site. detached signatures are verification material, not download sites. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`",
+   "repo": "python"
+  },
+  {
+   "text": "a line downloading a binary from a GitHub release page with version substitution: a download site, class PINNED. this is a download site for a pinned binary, requiring GPG verification. Example: `wget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \\`",
+   "repo": "postgres"
+  },
+  {
+   "text": "a line fetching JSON metadata from a URL for release information: not a download site. the URL is not a direct download site but a metadata source. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+   "repo": "prometheus"
+  }
+ ]
+}

@@ -1,0 +1,2251 @@
+{
+ "summary": {
+  "run": "meko-s9",
+  "replayed": 120,
+  "changed": 21,
+  "helped": 14,
+  "hurt": 5,
+  "neither": 2,
+  "right_with": 100,
+  "right_without": 91,
+  "lesson_tokens": 23050
+ },
+ "decisions": [
+  {
+   "decision_id": "hcp-terraform-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 1,
+   "with": [
+    343,
+    382
+   ],
+   "without": [
+    343,
+    382
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1580,
+   "prompt_tokens_without": 1515,
+   "message_id": "cf25a41c4a7ab203ce19e2a9c131b726"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:343",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1364,
+   "prompt_tokens_without": 1299,
+   "message_id": "f2895814cd4109ef49339360e367c311"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:382",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1381,
+   "prompt_tokens_without": 1316,
+   "message_id": "5c8fcd0413ebe3f69faaf409619d926a"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1100,
+   "prompt_tokens_without": 947,
+   "message_id": "52a6a9a94512b85608d4b1c4fe491fba"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile.builder",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [
+    33
+   ],
+   "without": [
+    33
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1317,
+   "prompt_tokens_without": 1120,
+   "message_id": "1813180ebb58f7e9d9e0bf1f02322fa3"
+  },
+  {
+   "decision_id": "neutron:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [
+    40,
+    69
+   ],
+   "without": [
+    40,
+    69
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1344,
+   "prompt_tokens_without": 1191,
+   "message_id": "8ffcde590388aaed2bd5cfc0cdb097b8"
+  },
+  {
+   "decision_id": "neutron:verify:Dockerfile.builder:33",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1300,
+   "prompt_tokens_without": 1103,
+   "message_id": "79eb0e36839002a13b5df4b6093d5102"
+  },
+  {
+   "decision_id": "neutron:verify:contrib/statesync.bash:40",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1327,
+   "prompt_tokens_without": 1130,
+   "message_id": "8e0f2b30f75360d06fdcfc48dafa57ab"
+  },
+  {
+   "decision_id": "neutron:verify:contrib/statesync.bash:69",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1355,
+   "prompt_tokens_without": 1272,
+   "message_id": "0dc652243846ee4f23665098278ae0d2"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    315,
+    347
+   ],
+   "without": [
+    315,
+    347
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1723,
+   "prompt_tokens_without": 1526,
+   "message_id": "b6c3409c440c23cbe60785f4e92195a0"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1204,
+   "prompt_tokens_without": 985,
+   "message_id": "b6a581492837e5056dcff98c59e26d74"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:315",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1504,
+   "prompt_tokens_without": 1307,
+   "message_id": "3d565f210b2d26318bd6a0cc75f7ecac"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:347",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1578,
+   "prompt_tokens_without": 1381,
+   "message_id": "b08769e66360c8e8ac754d5be7b855ae"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1257,
+   "prompt_tokens_without": 1038,
+   "message_id": "b481d7c6ca491ff610de493b4ed6aee0"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1288,
+   "prompt_tokens_without": 1069,
+   "message_id": "03597efcf5a3efc5db7f4ae210e63800"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1299,
+   "prompt_tokens_without": 1080,
+   "message_id": "91b8a7a3c2db46498614770ee0ba0084"
+  },
+  {
+   "decision_id": "blackbox_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    402
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1411,
+   "prompt_tokens_without": 1218,
+   "message_id": "d29ce4d59268671f184bb9fb1d14dfbe"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1536,
+   "prompt_tokens_without": 1339,
+   "message_id": "a0654c3adfc30820c83cd7645e160a34"
+  },
+  {
+   "decision_id": "redis:scout:7.2/debian/Dockerfile",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    44,
+    45,
+    79
+   ],
+   "without": [
+    44,
+    45,
+    79
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 4116,
+   "prompt_tokens_without": 3897,
+   "message_id": "6ff8047b3510a65459d19f92ea7154a3"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:44",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a signature file from a URL: not a download site. signature files are not download sites, they are verification materials. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 2684,
+   "prompt_tokens_without": 2485,
+   "message_id": "7e3ddc0a1fca173b305d10f57899157d"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:45",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 2708,
+   "prompt_tokens_without": 2483,
+   "message_id": "4f6e51e7cbf85d5d26c2112430b98031"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:79",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 2626,
+   "prompt_tokens_without": 2405,
+   "message_id": "266e4878ca3fd0ee48d862fe09d8f4f4"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1437,
+   "prompt_tokens_without": 1220,
+   "message_id": "22664a8e161ec7c5e39810472c284011"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1209,
+   "prompt_tokens_without": 988,
+   "message_id": "40ba6668ff9f254948d8bd5459d06290"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1562,
+   "prompt_tokens_without": 1341,
+   "message_id": "cf1d66cffb6cb3d34ff5b1359e9795cd"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1463,
+   "prompt_tokens_without": 1246,
+   "message_id": "18944986ad4994f22d2b62016151f1c7"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/get-buf.sh",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    7
+   ],
+   "without": [
+    7
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1112,
+   "prompt_tokens_without": 893,
+   "message_id": "149a3c81caa221e8189d50bc66d55475"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/proto-installer.sh",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    69,
+    81,
+    102
+   ],
+   "without": [
+    69,
+    81,
+    102
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1847,
+   "prompt_tokens_without": 1626,
+   "message_id": "2717714cf59e63a92b5e8409ffc4e4a4"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:19",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1618,
+   "prompt_tokens_without": 1465,
+   "message_id": "653ab510f62746388881cf8266f522cb"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:20",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1502,
+   "prompt_tokens_without": 1349,
+   "message_id": "345b9d0b58bfb4f0758486f735bea6a9"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/get-buf.sh:7",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1289,
+   "prompt_tokens_without": 1070,
+   "message_id": "8ff535ce878b84685d1aeccc1a380948"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:69",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1504,
+   "prompt_tokens_without": 1283,
+   "message_id": "c5c191c4d6110625c74702086538482d"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:81",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1398,
+   "prompt_tokens_without": 1177,
+   "message_id": "239214202ff15dbd3437b713beed083f"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:102",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from a GitHub URL: a download site, class NONE. the script is fetched from a GitHub release, classified as a download site. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1450,
+   "prompt_tokens_without": 1233,
+   "message_id": "df0bb183754899f5eb94eb1610a78bbd"
+  },
+  {
+   "decision_id": "gonka:scout:inference-chain/Makefile",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "without": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 3783,
+   "prompt_tokens_without": 3540,
+   "message_id": "c17bddaaa7df894123d32372706ac38e"
+  },
+  {
+   "decision_id": "gonka:scout:decentralized-api/Makefile",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    153
+   ],
+   "without": [
+    153
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1607,
+   "prompt_tokens_without": 1388,
+   "message_id": "eb7bcb9e7163185562010f5acba77911"
+  },
+  {
+   "decision_id": "gonka:scout:scripts/fetch-libwasmvm.sh",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    23,
+    27
+   ],
+   "without": [
+    23,
+    27
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1347,
+   "prompt_tokens_without": 1104,
+   "message_id": "6e2b98507eadbf9c8d68af0a2c996061"
+  },
+  {
+   "decision_id": "gonka:scout:devshard/Dockerfile.host",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 1227,
+   "prompt_tokens_without": 988,
+   "message_id": "2e4cde127b9c27dd05754744070ad541"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:53",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 1677,
+   "prompt_tokens_without": 1434,
+   "message_id": "7ad783ef73c2337baa6a8026d7f84958"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:91",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2138,
+   "prompt_tokens_without": 1895,
+   "message_id": "beb9c41cb4ad844509a8e8645cda1a59"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:261",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2380,
+   "prompt_tokens_without": 2137,
+   "message_id": "ceb8915ba0ce0f23d789f10320a007af"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:278",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2378,
+   "prompt_tokens_without": 2135,
+   "message_id": "b10d6f460ec0c3cea08535c469088adc"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:297",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 2062,
+   "prompt_tokens_without": 1819,
+   "message_id": "92a0a24d00325b51b77102138a32a4c7"
+  },
+  {
+   "decision_id": "gonka:verify:decentralized-api/Makefile:153",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 2071,
+   "prompt_tokens_without": 1828,
+   "message_id": "4f03b1c193656a73a2c2af2b65ee77b5"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:23",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1734,
+   "prompt_tokens_without": 1491,
+   "message_id": "0240dc93cb2917c0c51012571b414bb1"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:27",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1771,
+   "prompt_tokens_without": 1528,
+   "message_id": "a984729d204ef07621c78d911cd50221"
+  },
+  {
+   "decision_id": "kube-green:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    332,
+    348
+   ],
+   "without": [
+    332,
+    348
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1565,
+   "prompt_tokens_without": 1346,
+   "message_id": "01951c1edc12f8696fef846e71957e10"
+  },
+  {
+   "decision_id": "kube-green:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 1383,
+   "prompt_tokens_without": 1144,
+   "message_id": "a542ca03b35c694844365bff2fa8f097"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:332",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1516,
+   "prompt_tokens_without": 1297,
+   "message_id": "1e4c8a7dafd380652fe82e35300c0328"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:348",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1405,
+   "prompt_tokens_without": 1186,
+   "message_id": "ad2aa4f6eae41c6627340a166a85042b"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1255,
+   "prompt_tokens_without": 1036,
+   "message_id": "58f0d83f01c5bce657f14b5eb042f84c"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1286,
+   "prompt_tokens_without": 1067,
+   "message_id": "50a88b2b1f31fc44fa2cb345b1f3f2c0"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an operator-sdk binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1297,
+   "prompt_tokens_without": 1078,
+   "message_id": "0222189827816dfad23bba64920f05f9"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    34
+   ],
+   "without": [
+    34
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1355,
+   "prompt_tokens_without": 1108,
+   "message_id": "3db1ff0d29ecde4cefba729ac00e6b12"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile.cosmovisor",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    35
+   ],
+   "without": [
+    35
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1241,
+   "prompt_tokens_without": 994,
+   "message_id": "7f37f586e5feb2d2c5cf4e89b405e8b3"
+  },
+  {
+   "decision_id": "osmosis:scout:scripts/archivenode.bash",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    34
+   ],
+   "without": [
+    24,
+    34
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1449,
+   "prompt_tokens_without": 1202,
+   "message_id": "792de7b5ecd4e503166f18f84cd57b90"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile:34",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1441,
+   "prompt_tokens_without": 1194,
+   "message_id": "31ec10315d6b5cbc24e5992275e2202a"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile.cosmovisor:35",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1341,
+   "prompt_tokens_without": 1094,
+   "message_id": "8b8721a8ca266fb09df7d45e5423ba49"
+  },
+  {
+   "decision_id": "osmosis:verify:scripts/archivenode.bash:34",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "Dockerfile ADD command downloading a binary from a release URL with a specific version: a download site, class PINNED. The binary is fetched from a release URL and has a literal hash checked. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1554,
+   "prompt_tokens_without": 1307,
+   "message_id": "0d29c2eb0b88e985cd0e582dbac950b9"
+  },
+  {
+   "decision_id": "argocd-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    125,
+    164,
+    344
+   ],
+   "without": [
+    125,
+    164,
+    344
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1888,
+   "prompt_tokens_without": 1731,
+   "message_id": "e36b707a1902e8bf3c344d14151a2c55"
+  },
+  {
+   "decision_id": "argocd-operator:scout:build/util/Dockerfile",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    31,
+    37,
+    41
+   ],
+   "without": [
+    31,
+    37,
+    41
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1587,
+   "prompt_tokens_without": 1430,
+   "message_id": "a18095e252b09b2b98be21f24fb48115"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:125",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1233,
+   "prompt_tokens_without": 1076,
+   "message_id": "81f0988570827a51d7421f0204d0bf1c"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:164",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1391,
+   "prompt_tokens_without": 1234,
+   "message_id": "0002d490ae3a7adef1c6f16e1e5beaa3"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:344",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1657,
+   "prompt_tokens_without": 1500,
+   "message_id": "e79102233e7f2c9c65e14e214ed7944f"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:31",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1257,
+   "prompt_tokens_without": 1100,
+   "message_id": "6597216286233eba23e5ae21a628e353"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:37",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1204,
+   "prompt_tokens_without": 1047,
+   "message_id": "158cde233a7836f01909570de29dbb07"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:41",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1265,
+   "prompt_tokens_without": 1108,
+   "message_id": "cd1d4e245ce237012d0cdc6e77b6107f"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    145
+   ],
+   "without": [
+    145
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1115,
+   "prompt_tokens_without": 958,
+   "message_id": "411dba6347582dbc59a67ab37def4680"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    402
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1373,
+   "prompt_tokens_without": 1216,
+   "message_id": "56362a1bba988fdb8589b1552bc3d6d7"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/check-go-mod-version.sh",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    11
+   ],
+   "without": [
+    11
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1319,
+   "prompt_tokens_without": 1162,
+   "message_id": "b503dcfa93834695086be5018667fb6e"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/ui_release.sh",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    61
+   ],
+   "without": [
+    61
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1477,
+   "prompt_tokens_without": 1320,
+   "message_id": "7b20c5d70644d8107d4787b1bea46777"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile:145",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1427,
+   "prompt_tokens_without": 1270,
+   "message_id": "74ffb00dd0dbf417475bd22c8b5ba5ee"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1494,
+   "prompt_tokens_without": 1337,
+   "message_id": "ec67b162f2cdcf3beae6adb3568028e7"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/check-go-mod-version.sh:11",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1266,
+   "prompt_tokens_without": 1109,
+   "message_id": "b1e58b3e825cdaaea5f8217d58671cb9"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/ui_release.sh:61",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1296,
+   "prompt_tokens_without": 1139,
+   "message_id": "af385fdf323e17bcbbcd00ba3cd8c308"
+  },
+  {
+   "decision_id": "python:scout:3.12/slim-bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [
+    63,
+    65
+   ],
+   "without": [
+    63,
+    65
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 2244,
+   "prompt_tokens_without": 2047,
+   "message_id": "e04512bf2425acd80e8fa966c50ef4c2"
+  },
+  {
+   "decision_id": "python:verify:3.12/slim-bookworm/Dockerfile:63",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 2270,
+   "prompt_tokens_without": 2073,
+   "message_id": "4c170d59185344c193b8f2d0cee62c5f"
+  },
+  {
+   "decision_id": "python:verify:3.12/slim-bookworm/Dockerfile:65",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 2563,
+   "prompt_tokens_without": 2366,
+   "message_id": "e853e9bb79e645ccd145d903f93af608"
+  },
+  {
+   "decision_id": "gaia:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    18
+   ],
+   "without": [
+    18
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1447,
+   "prompt_tokens_without": 1250,
+   "message_id": "821b59a9bd2e81de7840ce5f64927038"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/devtools/Makefile",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    80,
+    92,
+    99,
+    106
+   ],
+   "without": [
+    80,
+    92,
+    99,
+    106
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1973,
+   "prompt_tokens_without": 1777,
+   "message_id": "fa00d7af3ce386f177cd9ed5eb494450"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/get_node.sh",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    8
+   ],
+   "without": [
+    8
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a Python release URL: not a download site. it's not a download site but verification material for a binary. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1206,
+   "prompt_tokens_without": 983,
+   "message_id": "0a354a5ed7cc1778d4d0cbd6c6578173"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    37
+   ],
+   "without": [
+    37,
+    59
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1206,
+   "prompt_tokens_without": 1014,
+   "message_id": "303409759f0520d1a7946294d83168e0"
+  },
+  {
+   "decision_id": "gaia:verify:Dockerfile:18",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1283,
+   "prompt_tokens_without": 1192,
+   "message_id": "8dee7014066594af5f0d2695c4e70871"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:80",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`"
+   ],
+   "prompt_tokens_with": 1372,
+   "prompt_tokens_without": 1175,
+   "message_id": "25337ca6447c80f390f71e4fbfd93231"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:92",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1463,
+   "prompt_tokens_without": 1267,
+   "message_id": "04391380cbee370892226fd2d0b3197a"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:99",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1420,
+   "prompt_tokens_without": 1224,
+   "message_id": "15d53a2b238cda49931cf8ee25a3f2b9"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:106",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1482,
+   "prompt_tokens_without": 1286,
+   "message_id": "1825e85dfa482e6f3edf3a0855194095"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/get_node.sh:8",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a Python release URL: not a download site. it's not a download site but verification material for a binary. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1406,
+   "prompt_tokens_without": 1183,
+   "message_id": "8ed23b0935039352f05c17ae4b79dda0"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/statesync.bash:37",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1175,
+   "prompt_tokens_without": 1048,
+   "message_id": "fbc96fb18cb2f5d4f0c3e67b68a46058"
+  },
+  {
+   "decision_id": "juno:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    36
+   ],
+   "without": [
+    36
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile uses ADD to fetch a binary from: a download site, class PINNED. The hash is checked during the build to ensure the binary matches the expected version. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "wget command downloading a detached signature from a Python release URL: not a download site. it's not a download site but verification material for a binary. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1434,
+   "prompt_tokens_without": 1198,
+   "message_id": "a66815863881e9dcddf118c8688e187d"
+  },
+  {
+   "decision_id": "juno:scout:proto/Dockerfile",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1071,
+   "prompt_tokens_without": 879,
+   "message_id": "74a9f43b9d105342addaa1679945112d"
+  },
+  {
+   "decision_id": "juno:scout:scripts/statesync.bash",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    14
+   ],
+   "without": [
+    14,
+    36
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command downloading a detached signature from a Python release URL: not a download site. it's not a download site but verification material for a binary. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1204,
+   "prompt_tokens_without": 986,
+   "message_id": "2b9b18a7f6648c9718ab0257bf12dc8f"
+  },
+  {
+   "decision_id": "juno:verify:Dockerfile:36",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile uses ADD to fetch a binary from: a download site, class PINNED. The hash is checked during the build to ensure the binary matches the expected version. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "wget command downloading a detached signature from a Python release URL: not a download site. it's not a download site but verification material for a binary. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1569,
+   "prompt_tokens_without": 1333,
+   "message_id": "5399ee2642e15de078e1653a4a32d670"
+  },
+  {
+   "decision_id": "juno:verify:scripts/statesync.bash:14",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a chain registry URL: not a download site. fetches peer list data, not a binary or download site. Example: `NEUTROND_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/chain.json`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1272,
+   "prompt_tokens_without": 1075,
+   "message_id": "6c9135800ffbf696663045cc01f879c7"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    149
+   ],
+   "without": [
+    149
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1112,
+   "prompt_tokens_without": 916,
+   "message_id": "872e4a5412e1f319f21053a6633610e1"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1691,
+   "prompt_tokens_without": 1495,
+   "message_id": "d157db5560eabfb8df982ad4062a7590"
+  },
+  {
+   "decision_id": "node_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "Dockerfile uses ADD to fetch a binary from: a download site, class PINNED. The hash is checked during the build to ensure the binary matches the expected version. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1190,
+   "prompt_tokens_without": 985,
+   "message_id": "2f534c79e80837b3231b8191595a10cf"
+  },
+  {
+   "decision_id": "node_exporter:scout:end-to-end-test.sh",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    318,
+    321
+   ],
+   "without": [
+    318,
+    321
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "Dockerfile uses ADD to fetch a binary from: a download site, class PINNED. The hash is checked during the build to ensure the binary matches the expected version. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1380,
+   "prompt_tokens_without": 1175,
+   "message_id": "32278da75fe2b2dfe743994f445711e3"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile:149",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1539,
+   "prompt_tokens_without": 1343,
+   "message_id": "7df9f1e86b8a97fb1e0e892c16829de0"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "Dockerfile uses ADD to fetch a binary from: a download site, class PINNED. The hash is checked during the build to ensure the binary matches the expected version. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1586,
+   "prompt_tokens_without": 1381,
+   "message_id": "4c8cd3f74e8e297fac089f6d9beaebfc"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1439,
+   "prompt_tokens_without": 1243,
+   "message_id": "a1acc6cf190a5270759182f35dc59bb9"
+  },
+  {
+   "decision_id": "node_exporter:verify:end-to-end-test.sh:318",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1307,
+   "prompt_tokens_without": 1111,
+   "message_id": "238f9b0053b0257727d0787f5d75c100"
+  },
+  {
+   "decision_id": "node_exporter:verify:end-to-end-test.sh:321",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "wget command downloading a detached signature from a Python release URL: not a download site. it's not a download site but verification material for a binary. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1307,
+   "prompt_tokens_without": 1110,
+   "message_id": "ecf77b28c595415d36bb41d44bba4e72"
+  },
+  {
+   "decision_id": "alertmanager:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1382,
+   "prompt_tokens_without": 1216,
+   "message_id": "880aa1705bfdf298a4151fbe3955d3cc"
+  },
+  {
+   "decision_id": "alertmanager:scout:examples/ha/send_alerts.sh",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1770,
+   "prompt_tokens_without": 1628,
+   "message_id": "5c04a54db6cdf955c27db140b2480bb6"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`",
+    "Dockerfile uses ADD to fetch a binary from: a download site, class PINNED. The hash is checked during the build to ensure the binary matches the expected version. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1542,
+   "prompt_tokens_without": 1337,
+   "message_id": "5794ba0a03ae8d872b9b0b980370f6a2"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching install.sh from a tag URL: a download site, class NONE. the script is fetched from a tag and executed, not checked. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1409,
+   "prompt_tokens_without": 1242,
+   "message_id": "cd3f1bdf5b77853663d8a2f0f04d9454"
+  },
+  {
+   "decision_id": "awx-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 18,
+   "with": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "without": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 2052,
+   "prompt_tokens_without": 1880,
+   "message_id": "d19b6359623587fadf73cf00af183ce5"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:142",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1416,
+   "prompt_tokens_without": 1244,
+   "message_id": "3e2a84853a5fd5a6646e06ba6cc54d71"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:158",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1365,
+   "prompt_tokens_without": 1193,
+   "message_id": "24764f27f9d13cc62f001370f38abe06"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:174",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1333,
+   "prompt_tokens_without": 1161,
+   "message_id": "4d2619126cddb947dafb751517ad2b87"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:206",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a release URL: a download site, class NONE. the binary has no checksum, so it's classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.23.0/$${OS}-$${`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1446,
+   "prompt_tokens_without": 1274,
+   "message_id": "a2a5cecd085b7bddde8ab747aa86e76e"
+  },
+  {
+   "decision_id": "vault-config-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "without": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 2767,
+   "prompt_tokens_without": 2625,
+   "message_id": "2f577e1341d1dcda7a49958ecd8910d4"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:519",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1549,
+   "prompt_tokens_without": 1407,
+   "message_id": "39ddd88956c5ed8691605dd06ba3065f"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:553",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1575,
+   "prompt_tokens_without": 1433,
+   "message_id": "d71d50c0cbc796726c534e8a5e672a36"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:719",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1508,
+   "prompt_tokens_without": 1366,
+   "message_id": "af8f862d88053ef6e69151fdc736d904"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:732",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1662,
+   "prompt_tokens_without": 1520,
+   "message_id": "16fec9f23da74cc587d1a15ff65e8977"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:747",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `curl -s -f \"$@\"`",
+    "wget command executing local HTTP GET helper from arguments: not a download site. the command runs a local HTTP GET helper, not a download site. Example: `wget -O - \"$@\"`",
+    "curl command fetching version list JSON metadata: not a download site. it's not a binary but version data from a repository. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1544,
+   "prompt_tokens_without": 1402,
+   "message_id": "0997095c0167ba8928c81b59ad007084"
+  },
+  {
+   "decision_id": "postgres:scout:16/bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    48
+   ],
+   "without": [
+    48,
+    49
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "Dockerfile uses ADD to fetch a binary from: a download site, class PINNED. The hash is checked during the build to ensure the binary matches the expected version. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget command downloading a detached signature from a Python release URL: not a download site. it's not a download site but verification material for a binary. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1629,
+   "prompt_tokens_without": 1463,
+   "message_id": "33e1db66ea25f3955833539a2d74ff7e"
+  },
+  {
+   "decision_id": "postgres:verify:16/bookworm/Dockerfile:48",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile uses ADD to fetch a binary from: a download site, class PINNED. The hash is checked during the build to ensure the binary matches the expected version. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "curl downloading opm binary from operator-registry release URL: a download site, class NONE. fetches opm binary without checksum, not a download site. Example: `curl -sSLo $(OPM)-$(OPM_VERSION) https://github.com/operator-framework/operator-registry/releases/download/$(O`"
+   ],
+   "prompt_tokens_with": 1581,
+   "prompt_tokens_without": 1416,
+   "message_id": "7d6fcc126d29ba02654b9e63e771e0dd"
+  }
+ ]
+}

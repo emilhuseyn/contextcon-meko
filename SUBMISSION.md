@@ -36,7 +36,7 @@ https://github.com/emilhuseyn/contextcon-meko (private until Emil approves makin
 
 - Architecture and every Meko feature used: `docs/ARCHITECTURE.md`
 - Methodology: `docs/METHODOLOGY.md`
-- Results (token and quality metrics, 3 seeds × 2 modes): `docs/RESULTS.md`
+- Results (token, latency, cost and quality metrics; 10 runs per mode, each run covers all 21 repositories): `docs/RESULTS.md`
 - Audit report example: `reports/meko-s1/AUDIT.md`; what the lessons changed: `reports/meko-s*/ABLATION.md`
 
 ## Short description (if the form asks for one)
@@ -48,11 +48,13 @@ context layer: the policy handbook is its knowledge base, the maintainer's corre
 reasoning, plan, metadata and Meko's call trace, and every prompt and checkpoint is a Meko artifact. A
 YugabyteDB ledger holds every decision, joined to its Meko turn.
 
-Measured on 21 real repositories, 3 runs per mode with the same model, instructions and code: Meko cut tokens
-by 66.8% (2,205,810 to 733,302), problem-site F1 0.922 without Meko and 0.914 with it. Replaying every decision
-that used a lesson without it: the lessons fixed 48 answers and broke 15. Every one of 155 decisions in the
-audited run has a Meko trace; the audit report, plain-language explain pages, replay and resume are built
-from that trace data.
+Measured on 21 real repositories, 10 runs per mode (each run audits all 21) with the same model, instructions
+and code: Meko cut tokens by 66.4% (7,265,364 to 2,444,700; 34,597 to 11,641 per task). Quality drops a
+little: problem-site F1 0.936 without Meko and 0.921 with it, decisions matching the maintainer 91.3% and
+86.6%; repository verdicts were all right with Meko. Replaying every decision that used a lesson without it
+(1,192 decisions over the 10 Meko runs): the lessons fixed 142 answers and broke 53. Every one of 155
+decisions in the audited run has a Meko trace; the audit report, plain-language explain pages, replay and
+resume are built from that trace data.
 
 ## Before publishing
 

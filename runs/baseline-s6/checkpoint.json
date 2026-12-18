@@ -1,0 +1,177 @@
+{
+ "run_id": "baseline-s6",
+ "mode": "baseline",
+ "seed": 6,
+ "order": [
+  "postgres",
+  "blackbox_exporter",
+  "awx-operator",
+  "osmosis",
+  "redis",
+  "mysqld_exporter",
+  "onepassword-operator",
+  "node_exporter",
+  "hcp-terraform-operator",
+  "gaia",
+  "juno",
+  "kube-green",
+  "neutron",
+  "python",
+  "vault-config-operator",
+  "prometheus",
+  "gonka",
+  "alertmanager",
+  "argocd-operator",
+  "golang",
+  "stargaze"
+ ],
+ "done": [
+  {
+   "repo_id": "postgres",
+   "verdict": "FAIL",
+   "task_idx": 0
+  },
+  {
+   "repo_id": "blackbox_exporter",
+   "verdict": "FAIL",
+   "task_idx": 1
+  },
+  {
+   "repo_id": "awx-operator",
+   "verdict": "FAIL",
+   "task_idx": 2
+  },
+  {
+   "repo_id": "osmosis",
+   "verdict": "FAIL",
+   "task_idx": 3
+  },
+  {
+   "repo_id": "redis",
+   "verdict": "PASS",
+   "task_idx": 4
+  },
+  {
+   "repo_id": "mysqld_exporter",
+   "verdict": "FAIL",
+   "task_idx": 5
+  },
+  {
+   "repo_id": "onepassword-operator",
+   "verdict": "FAIL",
+   "task_idx": 6
+  },
+  {
+   "repo_id": "node_exporter",
+   "verdict": "FAIL",
+   "task_idx": 7
+  },
+  {
+   "repo_id": "hcp-terraform-operator",
+   "verdict": "FAIL",
+   "task_idx": 8
+  },
+  {
+   "repo_id": "gaia",
+   "verdict": "FAIL",
+   "task_idx": 9
+  },
+  {
+   "repo_id": "juno",
+   "verdict": "FAIL",
+   "task_idx": 10
+  },
+  {
+   "repo_id": "kube-green",
+   "verdict": "FAIL",
+   "task_idx": 11
+  },
+  {
+   "repo_id": "neutron",
+   "verdict": "FAIL",
+   "task_idx": 12
+  },
+  {
+   "repo_id": "python",
+   "verdict": "PASS",
+   "task_idx": 13
+  },
+  {
+   "repo_id": "vault-config-operator",
+   "verdict": "FAIL",
+   "task_idx": 14
+  },
+  {
+   "repo_id": "prometheus",
+   "verdict": "FAIL",
+   "task_idx": 15
+  },
+  {
+   "repo_id": "gonka",
+   "verdict": "FAIL",
+   "task_idx": 16
+  },
+  {
+   "repo_id": "alertmanager",
+   "verdict": "FAIL",
+   "task_idx": 17
+  },
+  {
+   "repo_id": "argocd-operator",
+   "verdict": "FAIL",
+   "task_idx": 18
+  },
+  {
+   "repo_id": "golang",
+   "verdict": "PASS",
+   "task_idx": 19
+  },
+  {
+   "repo_id": "stargaze",
+   "verdict": "FAIL",
+   "task_idx": 20
+  }
+ ],
+ "lessons": [
+  {
+   "text": "wget command downloading a binary from a URL with version substitution, used in Dockerfile: a download site, class PINNED. The line downloads a binary from a URL with version variables, requiring pinned key verification. Example: `wget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \\`",
+   "repo": "postgres"
+  },
+  {
+   "text": "wget command downloading a signature file from a URL with version substitution, used in Dockerfile: not a download site. The line downloads a signature file, which is not a download site but a verification material. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+   "repo": "postgres"
+  },
+  {
+   "text": "wget downloading a checksum file from a URL with version substitution, used in Dockerfile: not a download site. checksum files are verification material, not download sites. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/checksums.txt -O /tmp/checksums.txt `",
+   "repo": "osmosis"
+  },
+  {
+   "text": "wget downloading a signature file from a URL with version substitution, used in Dockerfile: not a download site. signature files are verification material, not download sites. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+   "repo": "redis"
+  },
+  {
+   "text": "ADD command downloading a binary from a URL with version substitution, used in Dockerfile: a download site, class PINNED. The line downloads a binary from a versioned URL, requiring pinned key verification. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+   "repo": "gaia"
+  },
+  {
+   "text": "wget downloading a checksum file from a URL with version substitution, used in a script: not a download site. checksum files are verification material, not download sites. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/checksums.txt -O /tmp/checksums.txt `",
+   "repo": "juno"
+  },
+  {
+   "text": "curl fetching a JSON file from a URL with version substitution, used in a script: not a download site. JSON files containing peer lists are not binary downloads but data references. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+   "repo": "juno"
+  },
+  {
+   "text": "wget downloading a signature file from a URL with version substitution, used in Dockerfile: not a download site. signature files are verification material, not download sites. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`",
+   "repo": "python"
+  },
+  {
+   "text": "curl fetching JSON metadata from a URL with version substitution, used in a script: not a download site. JSON files containing version lists are not binary downloads but metadata. Example: `curl -s -f \"${version_url}\" \\`",
+   "repo": "prometheus"
+  },
+  {
+   "text": "wget downloading a signature file from a URL with version substitution, used in Dockerfile: not a download site. signature files are verification material, not download sites. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+   "repo": "golang"
+  }
+ ]
+}

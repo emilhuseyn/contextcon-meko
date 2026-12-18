@@ -1,0 +1,189 @@
+{
+ "run_id": "baseline-s4",
+ "mode": "baseline",
+ "seed": 4,
+ "order": [
+  "gaia",
+  "hcp-terraform-operator",
+  "python",
+  "juno",
+  "golang",
+  "awx-operator",
+  "vault-config-operator",
+  "stargaze",
+  "osmosis",
+  "mysqld_exporter",
+  "alertmanager",
+  "redis",
+  "prometheus",
+  "postgres",
+  "gonka",
+  "node_exporter",
+  "argocd-operator",
+  "blackbox_exporter",
+  "onepassword-operator",
+  "neutron",
+  "kube-green"
+ ],
+ "done": [
+  {
+   "repo_id": "gaia",
+   "verdict": "FAIL",
+   "task_idx": 0
+  },
+  {
+   "repo_id": "hcp-terraform-operator",
+   "verdict": "FAIL",
+   "task_idx": 1
+  },
+  {
+   "repo_id": "python",
+   "verdict": "PASS",
+   "task_idx": 2
+  },
+  {
+   "repo_id": "juno",
+   "verdict": "FAIL",
+   "task_idx": 3
+  },
+  {
+   "repo_id": "golang",
+   "verdict": "PASS",
+   "task_idx": 4
+  },
+  {
+   "repo_id": "awx-operator",
+   "verdict": "FAIL",
+   "task_idx": 5
+  },
+  {
+   "repo_id": "vault-config-operator",
+   "verdict": "FAIL",
+   "task_idx": 6
+  },
+  {
+   "repo_id": "stargaze",
+   "verdict": "FAIL",
+   "task_idx": 7
+  },
+  {
+   "repo_id": "osmosis",
+   "verdict": "FAIL",
+   "task_idx": 8
+  },
+  {
+   "repo_id": "mysqld_exporter",
+   "verdict": "FAIL",
+   "task_idx": 9
+  },
+  {
+   "repo_id": "alertmanager",
+   "verdict": "FAIL",
+   "task_idx": 10
+  },
+  {
+   "repo_id": "redis",
+   "verdict": "PASS",
+   "task_idx": 11
+  },
+  {
+   "repo_id": "prometheus",
+   "verdict": "FAIL",
+   "task_idx": 12
+  },
+  {
+   "repo_id": "postgres",
+   "verdict": "PASS",
+   "task_idx": 13
+  },
+  {
+   "repo_id": "gonka",
+   "verdict": "FAIL",
+   "task_idx": 14
+  },
+  {
+   "repo_id": "node_exporter",
+   "verdict": "FAIL",
+   "task_idx": 15
+  },
+  {
+   "repo_id": "argocd-operator",
+   "verdict": "FAIL",
+   "task_idx": 16
+  },
+  {
+   "repo_id": "blackbox_exporter",
+   "verdict": "FAIL",
+   "task_idx": 17
+  },
+  {
+   "repo_id": "onepassword-operator",
+   "verdict": "FAIL",
+   "task_idx": 18
+  },
+  {
+   "repo_id": "neutron",
+   "verdict": "FAIL",
+   "task_idx": 19
+  },
+  {
+   "repo_id": "kube-green",
+   "verdict": "FAIL",
+   "task_idx": 20
+  }
+ ],
+ "lessons": [
+  {
+   "text": "a command that fetches and processes JSON data from a chain registry: not a download site. the line downloads and parses peer seed information from a blockchain registry. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+   "repo": "gaia"
+  },
+  {
+   "text": "a command that downloads and verifies a detached signature from a Python release page: not a download site. the line fetches a detached GPG signature for a Python tarball. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`",
+   "repo": "python"
+  },
+  {
+   "text": "a command that downloads a checksum file from a chain registry: not a download site. the line fetches verification material from a blockchain registry, not a download site. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/checksums.txt -O /tmp/checksums.txt `",
+   "repo": "juno"
+  },
+  {
+   "text": "a command that fetches JSON data from a chain registry for peer seeds: not a download site. the line retrieves peer seed information from a blockchain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+   "repo": "juno"
+  },
+  {
+   "text": "a line that fetches a detached GPG signature from a release page: not a download site. the line downloads a verification material for a binary release. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+   "repo": "golang"
+  },
+  {
+   "text": "a Dockerfile line that downloads a binary from a release page with a specific hash check: a download site, class PINNED. the line downloads a binary from a release page and checks a literal hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+   "repo": "stargaze"
+  },
+  {
+   "text": "a Dockerfile line that downloads an architecture-specific binary from a release page: a download site, class PINNED. the line downloads an architecture-specific binary from a release page and checks a literal hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.aarch64.a /lib/libwasmvm_muslc`",
+   "repo": "stargaze"
+  },
+  {
+   "text": "a line that downloads a detached GPG signature from a release page: not a download site. the line fetches a verification material for a binary release. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+   "repo": "redis"
+  },
+  {
+   "text": "a line that fetches JSON metadata from a non-download site: not a download site. it retrieves metadata from a non-download site, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+   "repo": "prometheus"
+  },
+  {
+   "text": "a line that downloads a detached GPG signature from a release page: not a download site. the line fetches a verification material for a binary release. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+   "repo": "postgres"
+  },
+  {
+   "text": "a command that downloads an architecture-specific binary from a release page without hash check: a download site, class NONE. the line downloads a binary from a release page but does not verify its integrity. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+   "repo": "gonka"
+  },
+  {
+   "text": "a command that downloads an architecture-specific binary from a release page without hash check: a download site, class NONE. the line downloads a binary from a release page but does not verify its integrity. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.aarch64.a $(WASMVM_STATIC_LINUX_ARM64_URL) && \\`",
+   "repo": "gonka"
+  },
+  {
+   "text": "a command that downloads a binary from a release page without hash check: a download site, class NONE. the line downloads a binary from a release page but does not verify its integrity. Example: `curl -L -o /tmp/wasmvm-static-$(OS)-$(ARCH)/libwasmvm.a $(WASMVM_STATIC_DARWIN_URL); \\`",
+   "repo": "gonka"
+  }
+ ]
+}

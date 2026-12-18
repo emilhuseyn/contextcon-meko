@@ -1,0 +1,2126 @@
+{
+ "summary": {
+  "run": "meko-s4",
+  "replayed": 112,
+  "changed": 15,
+  "helped": 12,
+  "hurt": 2,
+  "neither": 1,
+  "right_with": 93,
+  "right_without": 83,
+  "lesson_tokens": 25690
+ },
+ "decisions": [
+  {
+   "decision_id": "hcp-terraform-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 1,
+   "with": [
+    343,
+    382
+   ],
+   "without": [
+    343,
+    382
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1689,
+   "prompt_tokens_without": 1515,
+   "message_id": "ce933823b8dfb0eeda8c82043b16935a"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:343",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1473,
+   "prompt_tokens_without": 1299,
+   "message_id": "f08d964f2a6de9982cb6d59dfec60e3e"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:382",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1490,
+   "prompt_tokens_without": 1316,
+   "message_id": "570b2f5af4a1bedf941ecab0a6562528"
+  },
+  {
+   "decision_id": "python:scout:3.12/slim-bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [
+    63,
+    65
+   ],
+   "without": [
+    63,
+    65
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 2221,
+   "prompt_tokens_without": 2047,
+   "message_id": "d9e848f63481c0379176c15ead59ea6c"
+  },
+  {
+   "decision_id": "python:verify:3.12/slim-bookworm/Dockerfile:63",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 2247,
+   "prompt_tokens_without": 2073,
+   "message_id": "e5ecffba4fe6c4ad6f22bb4622e51a92"
+  },
+  {
+   "decision_id": "python:verify:3.12/slim-bookworm/Dockerfile:65",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 2540,
+   "prompt_tokens_without": 2366,
+   "message_id": "a76733edd717c1667cba3ec5ef6b2a79"
+  },
+  {
+   "decision_id": "juno:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    36
+   ],
+   "without": [
+    36
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a wget command downloading a detached signature from a Python release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1443,
+   "prompt_tokens_without": 1198,
+   "message_id": "9853b3096e2e34fc4e0d13b6f33bdf8d"
+  },
+  {
+   "decision_id": "juno:scout:proto/Dockerfile",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a wget command downloading a detached signature from a Python release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1124,
+   "prompt_tokens_without": 879,
+   "message_id": "b36178e84a0b5d962721d611daad1bbe"
+  },
+  {
+   "decision_id": "juno:scout:scripts/statesync.bash",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    14,
+    36
+   ],
+   "without": [
+    14,
+    36
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a wget command downloading a detached signature from a Python release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1231,
+   "prompt_tokens_without": 986,
+   "message_id": "3815174ff9b1e4369a4af24352456a71"
+  },
+  {
+   "decision_id": "juno:verify:Dockerfile:36",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a wget command downloading a detached signature from a Python release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1578,
+   "prompt_tokens_without": 1333,
+   "message_id": "598e6a86cdd12d643aa20a0898d918ff"
+  },
+  {
+   "decision_id": "juno:verify:scripts/statesync.bash:14",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a wget command downloading a detached signature from a Python release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`"
+   ],
+   "prompt_tokens_with": 1320,
+   "prompt_tokens_without": 1075,
+   "message_id": "94bc897f481903f2dcee18ce1fa6dcb7"
+  },
+  {
+   "decision_id": "golang:scout:1.26/bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    49,
+    50
+   ],
+   "without": [
+    49,
+    50
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 2728,
+   "prompt_tokens_without": 2479,
+   "message_id": "0e563a60bdb59bb1e6cf62e3b3faa931"
+  },
+  {
+   "decision_id": "golang:verify:1.26/bookworm/Dockerfile:49",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 2880,
+   "prompt_tokens_without": 2631,
+   "message_id": "0d692788217bd87b76835c437bc4d38c"
+  },
+  {
+   "decision_id": "golang:verify:1.26/bookworm/Dockerfile:50",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 2885,
+   "prompt_tokens_without": 2636,
+   "message_id": "82e73b3502e187966c4a39f7715a03d6"
+  },
+  {
+   "decision_id": "awx-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "without": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 2129,
+   "prompt_tokens_without": 1880,
+   "message_id": "2bd5ba18f583d81ac2df6803e8d7fdcc"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:142",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 1493,
+   "prompt_tokens_without": 1244,
+   "message_id": "3f35a8d86233f6927190a32119829279"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:158",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 1442,
+   "prompt_tokens_without": 1193,
+   "message_id": "9308592096c0348b34b81a51445869ff"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:174",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 1496,
+   "prompt_tokens_without": 1247,
+   "message_id": "43597c49662f2bbb36968c7a6ca0e914"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:206",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1560,
+   "prompt_tokens_without": 1311,
+   "message_id": "a419751ff81a3460f9d039d4eb0c441f"
+  },
+  {
+   "decision_id": "vault-config-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "without": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 2869,
+   "prompt_tokens_without": 2625,
+   "message_id": "b53f09dbfc3acf811d140f3c2cb733d7"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:519",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1651,
+   "prompt_tokens_without": 1407,
+   "message_id": "396cbde28eead95f86b36ed3c64eb7fb"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:553",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1714,
+   "prompt_tokens_without": 1470,
+   "message_id": "57cf686ffa4be425f4a6ffbf99c53cab"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:719",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1607,
+   "prompt_tokens_without": 1366,
+   "message_id": "445262fbb6cea3311a14a59c9948410e"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:732",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1764,
+   "prompt_tokens_without": 1520,
+   "message_id": "cdc5804f97c94743207440b231a6a8fa"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:747",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "wget command downloading a detached signature from a release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1618,
+   "prompt_tokens_without": 1402,
+   "message_id": "7509cb50342ed9495ee16ccf260adcf1"
+  },
+  {
+   "decision_id": "stargaze:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    19,
+    20
+   ],
+   "without": [
+    19,
+    20
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1255,
+   "prompt_tokens_without": 1164,
+   "message_id": "dd7645285a6f377cd8014856b5b262c9"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/get-buf.sh",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    7
+   ],
+   "without": [
+    7
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1134,
+   "prompt_tokens_without": 893,
+   "message_id": "5b4c527f48d0495f422f5739d853c971"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/proto-installer.sh",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    69,
+    81,
+    102
+   ],
+   "without": [
+    69,
+    81,
+    102
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1870,
+   "prompt_tokens_without": 1626,
+   "message_id": "5d14e5cfa745f71943562806e8144bea"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:19",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1709,
+   "prompt_tokens_without": 1465,
+   "message_id": "a8755fbb13ae7db0a4948f5da12d258b"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:20",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1593,
+   "prompt_tokens_without": 1349,
+   "message_id": "3115020fa8fc35bd6c96824199e9ddb5"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/get-buf.sh:7",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1311,
+   "prompt_tokens_without": 1070,
+   "message_id": "ecce4b84e96c37f62d0475bc6f992b4c"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:69",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1564,
+   "prompt_tokens_without": 1320,
+   "message_id": "aa7048c22dfc2dbf8ca781571dc713fc"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:81",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1421,
+   "prompt_tokens_without": 1177,
+   "message_id": "e848f3878b31f16ae0072334a3edaf16"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:102",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 1482,
+   "prompt_tokens_without": 1233,
+   "message_id": "9879137cb7166da5ec63d9429658c5e6"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    34
+   ],
+   "without": [
+    34
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1370,
+   "prompt_tokens_without": 1108,
+   "message_id": "b5a43790d0e808f256aa996de1299dc6"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile.cosmovisor",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    35
+   ],
+   "without": [
+    35
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1269,
+   "prompt_tokens_without": 1007,
+   "message_id": "6fc7484d2eb20d25c1918ff73584b0ff"
+  },
+  {
+   "decision_id": "osmosis:scout:scripts/archivenode.bash",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    34
+   ],
+   "without": [
+    24,
+    34
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1578,
+   "prompt_tokens_without": 1319,
+   "message_id": "65294bafca4cd4de7a6fe5a66488346a"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile:34",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1350,
+   "prompt_tokens_without": 1091,
+   "message_id": "fd5130c2786234c856f77ae282fe8023"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile.cosmovisor:35",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1508,
+   "prompt_tokens_without": 1246,
+   "message_id": "66e554d6e569b361945b98da8286a60d"
+  },
+  {
+   "decision_id": "osmosis:verify:scripts/archivenode.bash:34",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 1530,
+   "prompt_tokens_without": 1271,
+   "message_id": "551240f23da5d49adf9531a634bc3e09"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1444,
+   "prompt_tokens_without": 1220,
+   "message_id": "1acff161df5a43999c4b673efdbdd103"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1232,
+   "prompt_tokens_without": 988,
+   "message_id": "101f8280ca05a5bbe354f76383e53575"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1585,
+   "prompt_tokens_without": 1341,
+   "message_id": "91aab2a36fde6b35a58828e1cba6e988"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1470,
+   "prompt_tokens_without": 1246,
+   "message_id": "b9d50ce73076c51ec9d08a1aaea86851"
+  },
+  {
+   "decision_id": "alertmanager:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1440,
+   "prompt_tokens_without": 1216,
+   "message_id": "f368169dc33b6e885f0dc07f97be8c7e"
+  },
+  {
+   "decision_id": "alertmanager:scout:examples/ha/send_alerts.sh",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1877,
+   "prompt_tokens_without": 1628,
+   "message_id": "85ba4f0d927782e482aee3d5b60401a6"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1581,
+   "prompt_tokens_without": 1337,
+   "message_id": "52c643db0d5ecf099baffa6358cfb3d9"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a detached signature from a release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1466,
+   "prompt_tokens_without": 1242,
+   "message_id": "35ef7a4f31e27927332a6e3f8d41ff64"
+  },
+  {
+   "decision_id": "redis:scout:7.2/debian/Dockerfile",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    44,
+    45,
+    79
+   ],
+   "without": [
+    44,
+    45,
+    79
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 4141,
+   "prompt_tokens_without": 3897,
+   "message_id": "88541b883ac656717ac44175700a5638"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:44",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "wget command downloading a detached signature from a release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 2636,
+   "prompt_tokens_without": 2472,
+   "message_id": "34223d15f1b9c4c5acb7076dc84c501c"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:45",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "wget command downloading a detached signature from a release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 2717,
+   "prompt_tokens_without": 2483,
+   "message_id": "bf1467a38e3ff3127605b76ffd81080b"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:79",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 2649,
+   "prompt_tokens_without": 2405,
+   "message_id": "3610f01074ada65b6b03b63d8c00f71f"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    145
+   ],
+   "without": [
+    145
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1217,
+   "prompt_tokens_without": 958,
+   "message_id": "417b4d086395f9f22008e2fc7da9e67d"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1460,
+   "prompt_tokens_without": 1216,
+   "message_id": "3b8c1a34a25140aaac867c49d9795c2c"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/check-go-mod-version.sh",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    11
+   ],
+   "without": [
+    11
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1406,
+   "prompt_tokens_without": 1162,
+   "message_id": "364c21aeebd41f54e1e451d46c937104"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/ui_release.sh",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    61
+   ],
+   "without": [
+    61
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 1579,
+   "prompt_tokens_without": 1320,
+   "message_id": "cd60d176a130704885f1b2eaa4ef35f1"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile:145",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1565,
+   "prompt_tokens_without": 1306,
+   "message_id": "bc89122fa968e428f08293485e91e572"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1581,
+   "prompt_tokens_without": 1337,
+   "message_id": "8fdd67afcd5c29d1ec4be9492b5b126e"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1486,
+   "prompt_tokens_without": 1242,
+   "message_id": "6dea39e16b9a241711850f8cdbb4594d"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/check-go-mod-version.sh:11",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1353,
+   "prompt_tokens_without": 1109,
+   "message_id": "f6d84d7910dd6714b691f407c37bf233"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/ui_release.sh:61",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 1344,
+   "prompt_tokens_without": 1103,
+   "message_id": "9f42ed5784a8137af38bbdae060ba484"
+  },
+  {
+   "decision_id": "postgres:scout:16/bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [
+    48
+   ],
+   "without": [
+    48,
+    49
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1652,
+   "prompt_tokens_without": 1463,
+   "message_id": "42fdcdbf4252c64216624c43625a627b"
+  },
+  {
+   "decision_id": "postgres:verify:16/bookworm/Dockerfile:48",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1600,
+   "prompt_tokens_without": 1416,
+   "message_id": "3a66865d357cf90329a1ef73a493bf58"
+  },
+  {
+   "decision_id": "gonka:scout:inference-chain/Makefile",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "without": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 3799,
+   "prompt_tokens_without": 3540,
+   "message_id": "bc041aa4cfb89f9571829634b2a2425f"
+  },
+  {
+   "decision_id": "gonka:scout:decentralized-api/Makefile",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    153
+   ],
+   "without": [
+    153
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1597,
+   "prompt_tokens_without": 1388,
+   "message_id": "50d5be949d429fa91e177bc4ce5a8e7a"
+  },
+  {
+   "decision_id": "gonka:scout:scripts/fetch-libwasmvm.sh",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    23,
+    27
+   ],
+   "without": [
+    23,
+    27
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1363,
+   "prompt_tokens_without": 1104,
+   "message_id": "57bcdee0ccc6ab8d68be6c20613ef31e"
+  },
+  {
+   "decision_id": "gonka:scout:devshard/Dockerfile.host",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 1219,
+   "prompt_tokens_without": 988,
+   "message_id": "ad4dbe3b3f79b32c6c46c96d5972f85f"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:53",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1678,
+   "prompt_tokens_without": 1434,
+   "message_id": "86ae1b84cbca25802da618102c9c314b"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:91",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 2091,
+   "prompt_tokens_without": 1895,
+   "message_id": "b1944dd8e6100b576c9b7ffe58d74e19"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:261",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 2399,
+   "prompt_tokens_without": 2137,
+   "message_id": "3c10190d6edff8b7bc69dae6bb4581f7"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:278",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 2359,
+   "prompt_tokens_without": 2135,
+   "message_id": "941acd663d7421e8737769a6bd7eac9b"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:297",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1884,
+   "prompt_tokens_without": 1670,
+   "message_id": "b1a0ae1d43583746a58c5de0cf642820"
+  },
+  {
+   "decision_id": "gonka:verify:decentralized-api/Makefile:153",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 2024,
+   "prompt_tokens_without": 1828,
+   "message_id": "6e71a66421a5dec937167cd5aba2e083"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:23",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1750,
+   "prompt_tokens_without": 1491,
+   "message_id": "5ebfbaba3d9ef0f5a3efe789f58c8fd8"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:27",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1787,
+   "prompt_tokens_without": 1528,
+   "message_id": "981963aea43a454edc5089702fab6f14"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    149
+   ],
+   "without": [
+    149
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1122,
+   "prompt_tokens_without": 916,
+   "message_id": "c592f17cafc72cb20df63ec582737960"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    402
+   ],
+   "without": [
+    402
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1709,
+   "prompt_tokens_without": 1495,
+   "message_id": "68d750635771478a3b017a7c3993349a"
+  },
+  {
+   "decision_id": "node_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1201,
+   "prompt_tokens_without": 985,
+   "message_id": "9ca71a0c02e9658187b2b0822744ff63"
+  },
+  {
+   "decision_id": "node_exporter:scout:end-to-end-test.sh",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    318,
+    321
+   ],
+   "without": [
+    318,
+    321
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1391,
+   "prompt_tokens_without": 1175,
+   "message_id": "ffb84e30220ddc7f2fc0b1820940a89d"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile:149",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1552,
+   "prompt_tokens_without": 1343,
+   "message_id": "14a41953da2e10b79c9f923d1540cb35"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1598,
+   "prompt_tokens_without": 1381,
+   "message_id": "7059660d76ba49e16c3709c3f6a320b9"
+  },
+  {
+   "decision_id": "node_exporter:verify:end-to-end-test.sh:318",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1327,
+   "prompt_tokens_without": 1111,
+   "message_id": "8113372a710c69a19916b9b0778b34fd"
+  },
+  {
+   "decision_id": "node_exporter:verify:end-to-end-test.sh:321",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1283,
+   "prompt_tokens_without": 1110,
+   "message_id": "879bc4b509c23ba8585d679c105b99ab"
+  },
+  {
+   "decision_id": "argocd-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    125,
+    164,
+    344
+   ],
+   "without": [
+    125,
+    164,
+    344
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`"
+   ],
+   "prompt_tokens_with": 1778,
+   "prompt_tokens_without": 1570,
+   "message_id": "19723324b6fd15a03bab0544eb702941"
+  },
+  {
+   "decision_id": "argocd-operator:scout:build/util/Dockerfile",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    31,
+    37,
+    41
+   ],
+   "without": [
+    31,
+    37,
+    41
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 1615,
+   "prompt_tokens_without": 1387,
+   "message_id": "5a7b547a3f190414f486aed9f42f8d69"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:125",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`"
+   ],
+   "prompt_tokens_with": 1256,
+   "prompt_tokens_without": 1076,
+   "message_id": "7ec9075d6d218a6392f01b2e25357f7f"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:164",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1476,
+   "prompt_tokens_without": 1234,
+   "message_id": "f8d28d199935a093e7821b06b960dc4e"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:344",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1708,
+   "prompt_tokens_without": 1500,
+   "message_id": "5ca94eab1a5645d47eb2f57bf161133b"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:31",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`"
+   ],
+   "prompt_tokens_with": 1296,
+   "prompt_tokens_without": 1100,
+   "message_id": "11f93e6025fd6fbcf86ec38b9e7cb61d"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:37",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading opm binary from release page with no checksum: a download site, class NONE. binary used as a scaffold tool with no checksum, class NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1252,
+   "prompt_tokens_without": 1047,
+   "message_id": "7d5fc60495aeecff1e4633d127a68a46"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:41",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1286,
+   "prompt_tokens_without": 1108,
+   "message_id": "6bf4a59e8f816ef5b6464466b37c4083"
+  },
+  {
+   "decision_id": "blackbox_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1433,
+   "prompt_tokens_without": 1218,
+   "message_id": "b14027ee67095370d3901ae9b4be874e"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1587,
+   "prompt_tokens_without": 1339,
+   "message_id": "3feec8312fa75f3d764bf53c999e5752"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`"
+   ],
+   "prompt_tokens_with": 1458,
+   "prompt_tokens_without": 1244,
+   "message_id": "1510ef86b5909ec90082352e295d0c17"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 18,
+   "with": [
+    315,
+    347
+   ],
+   "without": [
+    315,
+    347
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1738,
+   "prompt_tokens_without": 1526,
+   "message_id": "ce8e681995131d7053e83903e2742018"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 18,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1233,
+   "prompt_tokens_without": 985,
+   "message_id": "746ccb5ec5c8440efd24a7ec7671cbba"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:315",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1554,
+   "prompt_tokens_without": 1307,
+   "message_id": "8c196da1a3b8826116ac9e340a955a2b"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:347",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1556,
+   "prompt_tokens_without": 1344,
+   "message_id": "ee0cf70e131aeec8dfac6164c3ee747f"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1252,
+   "prompt_tokens_without": 1038,
+   "message_id": "1eb45c60d4f0b4d61efad792088600ee"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1318,
+   "prompt_tokens_without": 1069,
+   "message_id": "b99c1cd3be48e36152d3447a19debd64"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1290,
+   "prompt_tokens_without": 1080,
+   "message_id": "94106b9e49137c40fba47c22251cb018"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata for release info: not a download site. the line retrieves release data, not a binary download. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`",
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`"
+   ],
+   "prompt_tokens_with": 1163,
+   "prompt_tokens_without": 947,
+   "message_id": "a69cb808d3809ac3f3f236057281eaef"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile.builder",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    33
+   ],
+   "without": [
+    33
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1389,
+   "prompt_tokens_without": 1120,
+   "message_id": "f66a195afb934cf6033b42c6b3631e4a"
+  },
+  {
+   "decision_id": "neutron:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    40
+   ],
+   "without": [
+    40,
+    69
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1440,
+   "prompt_tokens_without": 1191,
+   "message_id": "e274d926ef4b82bfd2cea55ac1639c38"
+  },
+  {
+   "decision_id": "neutron:verify:Dockerfile.builder:33",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "Dockerfile ADD command fetching a specific version binary from a release page with no checksum: a download site, class PINNED. The binary is fetched from a release page without a checksum, class PINNED. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/v2.3.2/libwasmvm_muslc.x86_64.a /lib/libwasmvm_muslc.`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1524,
+   "prompt_tokens_without": 1255,
+   "message_id": "2927ccd3946d8bbf79ab12bd062a24e7"
+  },
+  {
+   "decision_id": "neutron:verify:contrib/statesync.bash:40",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a wget command downloading a detached signature from a Python release page: not a download site. the file is a signature, not a binary, and not from a download site. Example: `wget -O python.tar.xz.asc \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1371,
+   "prompt_tokens_without": 1130,
+   "message_id": "6a7aaa851060fe91247f1921d7fc9ac1"
+  },
+  {
+   "decision_id": "kube-green:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    332
+   ],
+   "without": [
+    332,
+    348
+   ],
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1558,
+   "prompt_tokens_without": 1346,
+   "message_id": "d34d3c81a19214d8723dc4a63a811efe"
+  },
+  {
+   "decision_id": "kube-green:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1231,
+   "prompt_tokens_without": 983,
+   "message_id": "a030c2690b3858c8aa68796516b7261b"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:332",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl downloading a specific x86_64 binary from a URL without checksum: a download site, class NONE. binary is fetched without hash check, class NONE. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1544,
+   "prompt_tokens_without": 1297,
+   "message_id": "5c37e5a921a2bb1afaddb8f93629117b"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1250,
+   "prompt_tokens_without": 1036,
+   "message_id": "0ff83d9b3b97c6031184f1a9d2c5e0ae"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "a curl command downloading a buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading another buf plugin binary with no checksum from a release page: a download site, class NONE. the binary has no checksum and is used as a plugin, so class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-lint-${UNAM`"
+   ],
+   "prompt_tokens_with": 1316,
+   "prompt_tokens_without": 1067,
+   "message_id": "3db1166d44640911273763422c64d575"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command fetching a JSON file with peer seed information from a chain registry: not a download site. the line fetches peer seeds from a chain registry, not a download site. Example: `JUNOD_P2P_SEEDS=\"$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/chain.json | jq`",
+    "curl downloading an install script from a GitHub repo, piped to sh: a download site, class NONE. the line downloads an install script, not a binary, and is used for installation. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl fetching JSON metadata from a URL: not a download site. the line fetches version metadata, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1288,
+   "prompt_tokens_without": 1078,
+   "message_id": "847c8f2f4e00b78b5fb348c0145dea3b"
+  }
+ ]
+}

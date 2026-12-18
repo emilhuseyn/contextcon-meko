@@ -1,0 +1,59 @@
+{
+  "run_id": "meko-s6",
+  "mode": "meko",
+  "seed": 6,
+  "order": [
+    "postgres",
+    "blackbox_exporter",
+    "awx-operator",
+    "osmosis",
+    "redis",
+    "mysqld_exporter",
+    "onepassword-operator",
+    "node_exporter",
+    "hcp-terraform-operator",
+    "gaia",
+    "juno",
+    "kube-green",
+    "neutron",
+    "python",
+    "vault-config-operator",
+    "prometheus",
+    "gonka",
+    "alertmanager",
+    "argocd-operator",
+    "golang",
+    "stargaze"
+  ],
+  "model": "qwen/qwen3-4b",
+  "price_in_per_m": 3.0,
+  "price_out_per_m": 15.0,
+  "started": "2026-12-18T14:05:14",
+  "setup": {
+    "datapack_id": "64c4e772-740d-4f51-93ab-3b30539bc172",
+    "orchestrator_conversation": "04d20e36cd4b4a3594d8770a5d1438a2",
+    "handbook": [
+      {
+        "file": "01-policy.md",
+        "state": "completed"
+      },
+      {
+        "file": "02-pinned-idioms.md",
+        "state": "completed"
+      },
+      {
+        "file": "03-weak-checks.md",
+        "state": "completed"
+      },
+      {
+        "file": "04-not-downloads.md",
+        "state": "completed"
+      },
+      {
+        "file": "05-fix-templates.md",
+        "state": "completed"
+      }
+    ],
+    "setup_ms": 10404
+  }
+}

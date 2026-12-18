@@ -1,8 +1,8 @@
 yugabyte=# -- Quality and tokens per mode, all measured runs
 mode     | runs | lines_right | lines | pct  | tokens 
 ---------+------+-------------+-------+------+--------
-baseline | 3    | 354         | 393   | 90.1 | 2205810
-meko     | 3    | 342         | 393   | 87.0 | 733302 
+baseline | 10   | 1196        | 1310  | 91.3 | 7265364
+meko     | 10   | 1135        | 1310  | 86.6 | 2444700
 (2 rows)
 
 yugabyte=# -- Unsafe downloads found in run meko-s1, each joined to its Meko trace turn

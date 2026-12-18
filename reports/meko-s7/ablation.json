@@ -1,0 +1,2209 @@
+{
+ "summary": {
+  "run": "meko-s7",
+  "replayed": 118,
+  "changed": 19,
+  "helped": 13,
+  "hurt": 5,
+  "neither": 1,
+  "right_with": 96,
+  "right_without": 88,
+  "lesson_tokens": 22438
+ },
+ "decisions": [
+  {
+   "decision_id": "vault-config-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 1,
+   "with": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "without": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2759,
+   "prompt_tokens_without": 2625,
+   "message_id": "1c86f6c3f06c80567bf191577fc22255"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:519",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1542,
+   "prompt_tokens_without": 1407,
+   "message_id": "ae184a51277f4107d708df8cfe899040"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:553",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1605,
+   "prompt_tokens_without": 1470,
+   "message_id": "da43bd31ab39281335f63a670c541d1d"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:719",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1500,
+   "prompt_tokens_without": 1366,
+   "message_id": "5bdb9d35d83339bdb72e932f6ecb247e"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:732",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1654,
+   "prompt_tokens_without": 1520,
+   "message_id": "0214bbd7607bbe9b0466a72cb2087aa3"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:747",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1536,
+   "prompt_tokens_without": 1402,
+   "message_id": "60252869b217625861e18d414abb111a"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1355,
+   "prompt_tokens_without": 1220,
+   "message_id": "c2da38270653f01bb9134d0295681934"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1123,
+   "prompt_tokens_without": 988,
+   "message_id": "51c270de7840477d0bcc859570ad3503"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1476,
+   "prompt_tokens_without": 1341,
+   "message_id": "fcee7c3aafca86ddc24488def61c6c24"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1381,
+   "prompt_tokens_without": 1246,
+   "message_id": "bf5c85b31aa357e49b85ba69465d21da"
+  },
+  {
+   "decision_id": "postgres:scout:16/bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    48
+   ],
+   "without": [
+    48,
+    49
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1598,
+   "prompt_tokens_without": 1463,
+   "message_id": "0e892d9fa792174a178fc9bc2805b227"
+  },
+  {
+   "decision_id": "postgres:verify:16/bookworm/Dockerfile:48",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1495,
+   "prompt_tokens_without": 1416,
+   "message_id": "fa648383512a71327b6e9fb03eff1d7a"
+  },
+  {
+   "decision_id": "awx-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "without": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 2015,
+   "prompt_tokens_without": 1880,
+   "message_id": "319f3a9c2e0b21c35ba59c128f009b48"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:142",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1378,
+   "prompt_tokens_without": 1244,
+   "message_id": "92582aed363a58f9077b1d6c319917f7"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:158",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1328,
+   "prompt_tokens_without": 1193,
+   "message_id": "594f3a18d901a541a3bbd6bb4feb5103"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:174",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1382,
+   "prompt_tokens_without": 1247,
+   "message_id": "0d9fd4846e675adccd8dd330b17610a1"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:206",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1446,
+   "prompt_tokens_without": 1311,
+   "message_id": "436bb9729e9bde72e932357e6dffb3be"
+  },
+  {
+   "decision_id": "gaia:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    18
+   ],
+   "without": [
+    18
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1327,
+   "prompt_tokens_without": 1250,
+   "message_id": "653d72e44f611435845ad6dc8fd6f538"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/devtools/Makefile",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    80,
+    92,
+    99,
+    106
+   ],
+   "without": [
+    80,
+    92,
+    99,
+    106
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1911,
+   "prompt_tokens_without": 1777,
+   "message_id": "ff41d3f4ed2f628917c52036e3271971"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/get_node.sh",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    8
+   ],
+   "without": [
+    8
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1118,
+   "prompt_tokens_without": 983,
+   "message_id": "4cbb30aa800f1a53be28da9bd913ca62"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    37,
+    59
+   ],
+   "without": [
+    37,
+    59
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1148,
+   "prompt_tokens_without": 1014,
+   "message_id": "57139d46140550af3cea3201a734e9df"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:80",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1310,
+   "prompt_tokens_without": 1175,
+   "message_id": "2cb5b0bcef171aadcc27bff29d44f6c7"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:92",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1338,
+   "prompt_tokens_without": 1204,
+   "message_id": "dd079eb7ca9e8e6fa17b8489d12e52e0"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:99",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1359,
+   "prompt_tokens_without": 1224,
+   "message_id": "d0a44cf48280244b69da7ba650b0e1c0"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:106",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1421,
+   "prompt_tokens_without": 1286,
+   "message_id": "a801ae3524192a7e333304cb8c7fdfff"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/get_node.sh:8",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1318,
+   "prompt_tokens_without": 1183,
+   "message_id": "ed0413b060c082225383c64be6cfe6b8"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/statesync.bash:37",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1125,
+   "prompt_tokens_without": 1048,
+   "message_id": "edb94ba6e0bb63b43820497c04bde0fa"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/statesync.bash:59",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1441,
+   "prompt_tokens_without": 1364,
+   "message_id": "6644931bb5ecd3f87292fa9ee9bbbb39"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    343,
+    382
+   ],
+   "without": [
+    343,
+    382
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1724,
+   "prompt_tokens_without": 1515,
+   "message_id": "d46909ba52528e47091459a9b2596c9b"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:343",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `"
+   ],
+   "prompt_tokens_with": 1508,
+   "prompt_tokens_without": 1299,
+   "message_id": "29f6e430f2145e328bf040ecff9c3695"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:382",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1559,
+   "prompt_tokens_without": 1316,
+   "message_id": "1ac6bd42e9034a7bceefffb7f75e03eb"
+  },
+  {
+   "decision_id": "redis:scout:7.2/debian/Dockerfile",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    44,
+    45,
+    79
+   ],
+   "without": [
+    44,
+    45,
+    79
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 4106,
+   "prompt_tokens_without": 3897,
+   "message_id": "8e602b71c83f5cbcaeedea4161b4e917"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:44",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 2697,
+   "prompt_tokens_without": 2472,
+   "message_id": "917bf2094624ad79ca6729e56e285301"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:45",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 2707,
+   "prompt_tokens_without": 2483,
+   "message_id": "c9fb7e3c098c018c4ba75e362dd31902"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:79",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 2629,
+   "prompt_tokens_without": 2405,
+   "message_id": "95b3d9b3b6222fbc4c7caa8141678890"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    34
+   ],
+   "without": [
+    34
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1277,
+   "prompt_tokens_without": 1108,
+   "message_id": "c407cafdfd3645b613985047da506694"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile.cosmovisor",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    35
+   ],
+   "without": [
+    35
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1176,
+   "prompt_tokens_without": 1007,
+   "message_id": "259bc0cae1c73da28b5006586f5ae2be"
+  },
+  {
+   "decision_id": "osmosis:scout:scripts/archivenode.bash",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    34
+   ],
+   "without": [
+    24,
+    34
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1527,
+   "prompt_tokens_without": 1319,
+   "message_id": "a43a24ddce97214b7ad23fdd2370cc8c"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile:34",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1316,
+   "prompt_tokens_without": 1091,
+   "message_id": "a3a8eb9d4f132bcff8ee7fbd15ff7c8c"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile.cosmovisor:35",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1471,
+   "prompt_tokens_without": 1246,
+   "message_id": "7b8752ba2979c69cd7ec8e1ae2131a09"
+  },
+  {
+   "decision_id": "osmosis:verify:scripts/archivenode.bash:34",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1473,
+   "prompt_tokens_without": 1271,
+   "message_id": "91045054b7b64df60d8508328715af08"
+  },
+  {
+   "decision_id": "stargaze:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    19,
+    20
+   ],
+   "without": [
+    19,
+    20
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1348,
+   "prompt_tokens_without": 1164,
+   "message_id": "061b3fc7fb343d34e2ccb6a2363ae55d"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/get-buf.sh",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    7
+   ],
+   "without": [
+    7
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1100,
+   "prompt_tokens_without": 893,
+   "message_id": "11e51fac2e3605c801226a4b4ac1d2cb"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/proto-installer.sh",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    69,
+    81,
+    102,
+    151,
+    152,
+    154
+   ],
+   "without": [
+    69,
+    81,
+    102
+   ],
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1833,
+   "prompt_tokens_without": 1626,
+   "message_id": "5e2516e09d59d81e7f25cf1ef55ac7d7"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:19",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1701,
+   "prompt_tokens_without": 1465,
+   "message_id": "1d040d113c965627ddf86fc2ebf26362"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:20",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1585,
+   "prompt_tokens_without": 1349,
+   "message_id": "a6b6f45f850bad20979eb65f87659ba5"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/get-buf.sh:7",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1277,
+   "prompt_tokens_without": 1070,
+   "message_id": "d123903dec6173fb7b02f7cea3a8367e"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:69",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1527,
+   "prompt_tokens_without": 1320,
+   "message_id": "b8245f1f769bf6e3cc66b050fdf5bb84"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:81",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1385,
+   "prompt_tokens_without": 1177,
+   "message_id": "21713e380560de904cd94ff0644e2017"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:102",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1440,
+   "prompt_tokens_without": 1233,
+   "message_id": "b9431277dbd12a6a6adea9a213bf1d64"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:151",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1462,
+   "prompt_tokens_without": 1241,
+   "message_id": "909fd590b1deeedaa9e868c4f730713e"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:152",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary without checksum from a release page: a download site, class NONE. the binary is fetched directly without verification. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1347,
+   "prompt_tokens_without": 1160,
+   "message_id": "7802995bba8619b7cc48949a86eaf0df"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:154",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1377,
+   "prompt_tokens_without": 1175,
+   "message_id": "b1cef48a7b4522a2a02eb6964f50de80"
+  },
+  {
+   "decision_id": "argocd-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    125,
+    164,
+    344
+   ],
+   "without": [
+    125,
+    164,
+    344
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1771,
+   "prompt_tokens_without": 1570,
+   "message_id": "509bd8bf1382363152aa30ea3a34f236"
+  },
+  {
+   "decision_id": "argocd-operator:scout:build/util/Dockerfile",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    31,
+    37,
+    41
+   ],
+   "without": [
+    31,
+    37,
+    41
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1610,
+   "prompt_tokens_without": 1387,
+   "message_id": "a4692978ae94dc515246c1f9c241e5c1"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:125",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1277,
+   "prompt_tokens_without": 1076,
+   "message_id": "c94e6e24f9bd90f7ee483d2a8d092ed6"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:164",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1436,
+   "prompt_tokens_without": 1234,
+   "message_id": "0a0dfb5fce0e6bedce9f4b904bcbc849"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:344",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `"
+   ],
+   "prompt_tokens_with": 1721,
+   "prompt_tokens_without": 1500,
+   "message_id": "bac049d37fdccdb8189a1eef91893d9b"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:31",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `"
+   ],
+   "prompt_tokens_with": 1251,
+   "prompt_tokens_without": 1100,
+   "message_id": "f8b5729cda9108e7127c817d72613da4"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:37",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1249,
+   "prompt_tokens_without": 1047,
+   "message_id": "16653f20cd5be8dd94c8b20782b0b668"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:41",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1185,
+   "prompt_tokens_without": 1108,
+   "message_id": "48542768db9b9b33ceb8080db0310b65"
+  },
+  {
+   "decision_id": "alertmanager:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1424,
+   "prompt_tokens_without": 1216,
+   "message_id": "c7b9e14c4f8b769b0dcf240d74b19ee5"
+  },
+  {
+   "decision_id": "alertmanager:scout:examples/ha/send_alerts.sh",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `"
+   ],
+   "prompt_tokens_with": 1841,
+   "prompt_tokens_without": 1628,
+   "message_id": "1bdbdd8dc297f7dd0afb84bf7a62e8fd"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1545,
+   "prompt_tokens_without": 1337,
+   "message_id": "2e25c2feb4ddb4d4abaebb459eccf057"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1447,
+   "prompt_tokens_without": 1242,
+   "message_id": "b6216e9d28a2afaaa68e55f6c8bb0041"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    145
+   ],
+   "without": [
+    145
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1184,
+   "prompt_tokens_without": 958,
+   "message_id": "fb56568a7be88a6e045bc66e952f22ca"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1424,
+   "prompt_tokens_without": 1216,
+   "message_id": "458aea98eb5e02acb43f34a640fb64c6"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/check-go-mod-version.sh",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    11
+   ],
+   "without": [
+    11
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1367,
+   "prompt_tokens_without": 1162,
+   "message_id": "0d03275728b3cfccb2ea9068f9941ae5"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/ui_release.sh",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    61
+   ],
+   "without": [
+    61
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1521,
+   "prompt_tokens_without": 1320,
+   "message_id": "46ac2c518f2b0f7361ec0fd758b7aba2"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile:145",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1532,
+   "prompt_tokens_without": 1306,
+   "message_id": "f050df7fdc6761c67d54123fe7ba9dfd"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1545,
+   "prompt_tokens_without": 1337,
+   "message_id": "b6089ceae1cca2c5e7b134e3d106b6f7"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1447,
+   "prompt_tokens_without": 1242,
+   "message_id": "ae372f35168bea5d7516f6746073cb83"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/check-go-mod-version.sh:11",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`"
+   ],
+   "prompt_tokens_with": 1314,
+   "prompt_tokens_without": 1109,
+   "message_id": "b302bf6d075b5480bee2d3d48d139f04"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/ui_release.sh:61",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a detached signature from a URL: not a download site. the line fetches a signature file, not the binary itself for verification. Example: `wget -O /usr/local/bin/gosu.asc \"$url.asc\"; \\`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1293,
+   "prompt_tokens_without": 1103,
+   "message_id": "d9011f95f50084904ad33d1d6495700b"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1146,
+   "prompt_tokens_without": 947,
+   "message_id": "bd76b597500ba996c04080d91d6d5ba1"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile.builder",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [
+    33
+   ],
+   "without": [
+    33
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1374,
+   "prompt_tokens_without": 1120,
+   "message_id": "f2c2712925468529da4ac325268b1571"
+  },
+  {
+   "decision_id": "neutron:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [
+    40
+   ],
+   "without": [
+    40,
+    69
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1432,
+   "prompt_tokens_without": 1191,
+   "message_id": "e1ceed926c2b3f81ecb0cfdd276036ce"
+  },
+  {
+   "decision_id": "neutron:verify:Dockerfile.builder:33",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1357,
+   "prompt_tokens_without": 1103,
+   "message_id": "452b163a8a0bdd7dac4e95f70d2bed66"
+  },
+  {
+   "decision_id": "neutron:verify:contrib/statesync.bash:40",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1241,
+   "prompt_tokens_without": 1018,
+   "message_id": "82d9e2708d4cdaf04b761f786d36e067"
+  },
+  {
+   "decision_id": "juno:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    36
+   ],
+   "without": [
+    36
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1452,
+   "prompt_tokens_without": 1198,
+   "message_id": "0467e60560183b2ab9605db8a87636b2"
+  },
+  {
+   "decision_id": "juno:scout:proto/Dockerfile",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1054,
+   "prompt_tokens_without": 879,
+   "message_id": "afa6262de87bdec3e4875d86adbe6e1e"
+  },
+  {
+   "decision_id": "juno:scout:scripts/statesync.bash",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    14
+   ],
+   "without": [
+    14,
+    36
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`"
+   ],
+   "prompt_tokens_with": 1185,
+   "prompt_tokens_without": 986,
+   "message_id": "df7854b2c0f39fa2d6e6c77db37636c6"
+  },
+  {
+   "decision_id": "juno:verify:Dockerfile:36",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1587,
+   "prompt_tokens_without": 1333,
+   "message_id": "36228a60a205e61fad9e08c2e95b1b49"
+  },
+  {
+   "decision_id": "juno:verify:scripts/statesync.bash:14",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1274,
+   "prompt_tokens_without": 1075,
+   "message_id": "992bae73ab0de9aa1f205016deb47596"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    315,
+    347
+   ],
+   "without": [
+    315,
+    347
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1729,
+   "prompt_tokens_without": 1526,
+   "message_id": "5e693ed221594603c9178e48f6204570"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `"
+   ],
+   "prompt_tokens_with": 1359,
+   "prompt_tokens_without": 1146,
+   "message_id": "7d525724550d5d8d0ca043785bd921a8"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:315",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1533,
+   "prompt_tokens_without": 1307,
+   "message_id": "81a9fe1ce6a31c5dd0d291d80362dc50"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:347",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1584,
+   "prompt_tokens_without": 1381,
+   "message_id": "67f35e2259fbc4df30443af536ecd4b3"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1226,
+   "prompt_tokens_without": 1038,
+   "message_id": "46f6371acb5c1e857d5a9f44b00a9419"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1269,
+   "prompt_tokens_without": 1069,
+   "message_id": "68e7010fef3a7a56660fdf4d099d410a"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches a version string from a Kubernetes release page: not a download site. it retrieves metadata, not a downloadable binary. Example: `KUBECTL_VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1280,
+   "prompt_tokens_without": 1080,
+   "message_id": "0730ef4b3f7dab9001334f525dc1c286"
+  },
+  {
+   "decision_id": "golang:scout:1.26/bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    49,
+    50
+   ],
+   "without": [
+    49,
+    50
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2682,
+   "prompt_tokens_without": 2479,
+   "message_id": "537b7525cdcebb23f789acf5b126ec71"
+  },
+  {
+   "decision_id": "golang:verify:1.26/bookworm/Dockerfile:49",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 2834,
+   "prompt_tokens_without": 2631,
+   "message_id": "53ef4a969971f3478d12de9e1853f283"
+  },
+  {
+   "decision_id": "golang:verify:1.26/bookworm/Dockerfile:50",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 2790,
+   "prompt_tokens_without": 2587,
+   "message_id": "3f1cd054d469bdac9b7a6b0122c57461"
+  },
+  {
+   "decision_id": "gonka:scout:inference-chain/Makefile",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "without": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 3677,
+   "prompt_tokens_without": 3431,
+   "message_id": "4193788bb1b77039e427a55301f08fb7"
+  },
+  {
+   "decision_id": "gonka:scout:decentralized-api/Makefile",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    153
+   ],
+   "without": [
+    153
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1504,
+   "prompt_tokens_without": 1278,
+   "message_id": "36e82ad604f307d9e27316df134f9770"
+  },
+  {
+   "decision_id": "gonka:scout:scripts/fetch-libwasmvm.sh",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    23,
+    27
+   ],
+   "without": [
+    23,
+    27
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1228,
+   "prompt_tokens_without": 995,
+   "message_id": "14789a6a9366cb2441174a9e8758e23c"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:53",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1648,
+   "prompt_tokens_without": 1434,
+   "message_id": "4da710c883f9c271ddc5e4c57101b985"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:91",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2141,
+   "prompt_tokens_without": 1895,
+   "message_id": "2c7bc32c7f836912d4cced5901b234e4"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:261",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 2371,
+   "prompt_tokens_without": 2137,
+   "message_id": "5e68fe6596d62eec2b3e0bd8bcb06738"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:278",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 2369,
+   "prompt_tokens_without": 2135,
+   "message_id": "db1bbfbca07f1420bcbda9a4fd1e263e"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:297",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2025,
+   "prompt_tokens_without": 1819,
+   "message_id": "18413323c042b7ae8e114d0cd8f5be55"
+  },
+  {
+   "decision_id": "gonka:verify:decentralized-api/Makefile:153",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that downloads a binary from a release page with version variables: a download site, class SAME_ORIGIN. the line fetches a binary from a GitHub release, using version variables. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 2074,
+   "prompt_tokens_without": 1828,
+   "message_id": "3138876b3b0b858384ca783262f64a58"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:23",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1722,
+   "prompt_tokens_without": 1491,
+   "message_id": "d1d05dac5a905d832ab192b3f118b78c"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:27",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with a specific version and hashes it for verification: a download site, class PINNED. the line fetches a binary from a release page and verifies it with a hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1759,
+   "prompt_tokens_without": 1528,
+   "message_id": "c628b14c7d05fe454f48d0c92e627dba"
+  },
+  {
+   "decision_id": "gonka:verify:devshard/Dockerfile.host:34",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `"
+   ],
+   "prompt_tokens_with": 1166,
+   "prompt_tokens_without": 1022,
+   "message_id": "0e829fa702cb328e9e1d41b0d8ce2d5c"
+  },
+  {
+   "decision_id": "blackbox_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 18,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that downloads a Darwin libwasmvm binary from a URL with no checksum: a download site, class NONE. the binary is fetched without checksum and is part of a build process. Example: `curl -L -o /tmp/wasmvm-static-$(OS)-$(ARCH)/libwasmvm.a $(WASMVM_STATIC_DARWIN_URL); \\`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1306,
+   "prompt_tokens_without": 1109,
+   "message_id": "5fc19c4f9f9b0f8b612790e0eacac36e"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1576,
+   "prompt_tokens_without": 1375,
+   "message_id": "24757b8f938c4bb00c57a1bee1720dea"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that downloads a Darwin libwasmvm binary from a URL with no checksum: a download site, class NONE. the binary is fetched without checksum and is part of a build process. Example: `curl -L -o /tmp/wasmvm-static-$(OS)-$(ARCH)/libwasmvm.a $(WASMVM_STATIC_DARWIN_URL); \\`",
+    "a line that downloads a libwasmvm binary from a URL with no checksum: a download site, class NONE. the binary is fetched without checksum and is part of a build process. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`"
+   ],
+   "prompt_tokens_with": 1472,
+   "prompt_tokens_without": 1244,
+   "message_id": "bdb8a73c656e59e1eba69613775585a4"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    149
+   ],
+   "without": [
+    149
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `"
+   ],
+   "prompt_tokens_with": 1110,
+   "prompt_tokens_without": 916,
+   "message_id": "43b96e29d552c374258792f35da756d6"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads a Darwin libwasmvm binary from a URL with no checksum: a download site, class NONE. the binary is fetched without checksum and is part of a build process. Example: `curl -L -o /tmp/wasmvm-static-$(OS)-$(ARCH)/libwasmvm.a $(WASMVM_STATIC_DARWIN_URL); \\`"
+   ],
+   "prompt_tokens_with": 1718,
+   "prompt_tokens_without": 1495,
+   "message_id": "30cdf06ade475ec0ea68fa786913ab37"
+  },
+  {
+   "decision_id": "node_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads an ARM64 libwasmvm binary from a URL with no checksum: a download site, class NONE. the binary is fetched without checksum and is part of a build process. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.aarch64.a $(WASMVM_STATIC_LINUX_ARM64_URL) && \\`",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1199,
+   "prompt_tokens_without": 985,
+   "message_id": "1c46cb746bf3155f95fd64e5733e6709"
+  },
+  {
+   "decision_id": "node_exporter:scout:end-to-end-test.sh",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [],
+   "without": [
+    318,
+    321
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that fetches JSON metadata from a URL, not a binary download: not a download site. the line retrieves version information from a JSON file, not a binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1356,
+   "prompt_tokens_without": 1175,
+   "message_id": "041f0731333c9f8309bed36ce1a00524"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile:149",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that fetches JSON data from a chain registry to get peer information: not a download site. the line retrieves JSON data from a chain registry, not a download site. Example: `GAIAD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/chain.json `",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1511,
+   "prompt_tokens_without": 1306,
+   "message_id": "3144a511969991e47468a3d2d70e161e"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1618,
+   "prompt_tokens_without": 1417,
+   "message_id": "6eec3c974076b89f3f0fbf892b546f7c"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that downloads a Darwin libwasmvm binary from a URL with no checksum: a download site, class NONE. the binary is fetched without checksum and is part of a build process. Example: `curl -L -o /tmp/wasmvm-static-$(OS)-$(ARCH)/libwasmvm.a $(WASMVM_STATIC_DARWIN_URL); \\`",
+    "a line that downloads a libwasmvm binary from a URL with no checksum: a download site, class NONE. the binary is fetched without checksum and is part of a build process. Example: `curl -L -o /lib/wasmvm-static/libwasmvm_muslc.x86_64.a $(WASMVM_STATIC_LINUX_X64_URL) && \\`"
+   ],
+   "prompt_tokens_with": 1471,
+   "prompt_tokens_without": 1243,
+   "message_id": "067e754eceecec831aa33c6d8979f72a"
+  },
+  {
+   "decision_id": "python:scout:3.12/slim-bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    63
+   ],
+   "without": [
+    63
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 2139,
+   "prompt_tokens_without": 1938,
+   "message_id": "71b880a841810c003b4b710455af35bb"
+  },
+  {
+   "decision_id": "python:verify:3.12/slim-bookworm/Dockerfile:63",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "a line that downloads a binary from a release page with no checksum: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "a line that downloads JSON metadata for release information: not a download site. the line fetches a JSON file containing release data, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 2275,
+   "prompt_tokens_without": 2073,
+   "message_id": "5e8b17c95cfea6efcc9d76ca0ac41459"
+  }
+ ]
+}

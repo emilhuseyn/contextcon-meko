@@ -1,0 +1,2345 @@
+{
+ "summary": {
+  "run": "meko-s6",
+  "replayed": 125,
+  "changed": 25,
+  "helped": 15,
+  "hurt": 9,
+  "neither": 1,
+  "right_with": 97,
+  "right_without": 91,
+  "lesson_tokens": 24703
+ },
+ "decisions": [
+  {
+   "decision_id": "blackbox_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 1,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1309,
+   "prompt_tokens_without": 1218,
+   "message_id": "3c88de465a351c07d3facb4b17846bcb"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1430,
+   "prompt_tokens_without": 1339,
+   "message_id": "9dd2056c48d41debf0d5ddd78c9dfeb9"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 1,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1335,
+   "prompt_tokens_without": 1244,
+   "message_id": "63cb8aa0e4aa4fa84248046fc4888ba1"
+  },
+  {
+   "decision_id": "awx-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "without": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1971,
+   "prompt_tokens_without": 1880,
+   "message_id": "dc2484b1d393beb06a5994f4832a932c"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:142",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1335,
+   "prompt_tokens_without": 1244,
+   "message_id": "2f1fa5ca308b3c99717ecdec1e0cb675"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:158",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1284,
+   "prompt_tokens_without": 1193,
+   "message_id": "b891fb4046426a13c232fbfbd4cfba52"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:174",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1338,
+   "prompt_tokens_without": 1247,
+   "message_id": "c7cd7dd239c33c59c5de5748926c3a94"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:206",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1402,
+   "prompt_tokens_without": 1311,
+   "message_id": "b3c58392fbf0ffca3ef647114c46a342"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    34
+   ],
+   "without": [
+    34
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1199,
+   "prompt_tokens_without": 1108,
+   "message_id": "a2e7a9612983280289c6d10e8c689aca"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile.cosmovisor",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    35
+   ],
+   "without": [
+    35
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1098,
+   "prompt_tokens_without": 1007,
+   "message_id": "05c22736ebd36cdc891f07847a57cabb"
+  },
+  {
+   "decision_id": "osmosis:scout:scripts/archivenode.bash",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    24,
+    34
+   ],
+   "without": [
+    24,
+    34
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1410,
+   "prompt_tokens_without": 1319,
+   "message_id": "ae6ba6d810922438d7a34c93794e2c94"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile:34",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1182,
+   "prompt_tokens_without": 1091,
+   "message_id": "d9dc4f7553baa104748a1889288043d4"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile.cosmovisor:35",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1337,
+   "prompt_tokens_without": 1246,
+   "message_id": "26e810dba6b0477f1ce7e47f3596a6b1"
+  },
+  {
+   "decision_id": "osmosis:verify:scripts/archivenode.bash:24",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1400,
+   "prompt_tokens_without": 1309,
+   "message_id": "09f8a275b0ea1f6d1c7aa7859d3afe3c"
+  },
+  {
+   "decision_id": "osmosis:verify:scripts/archivenode.bash:34",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1362,
+   "prompt_tokens_without": 1271,
+   "message_id": "c3d851e7d22d502001b980c0231572ba"
+  },
+  {
+   "decision_id": "redis:scout:7.2/debian/Dockerfile",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    45,
+    79
+   ],
+   "without": [
+    44,
+    45,
+    79
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 4156,
+   "prompt_tokens_without": 3897,
+   "message_id": "f7bb56d0bef044f322a4f8c258271f5e"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:45",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2742,
+   "prompt_tokens_without": 2483,
+   "message_id": "d37dab9028a64c79e2747eb2857321ef"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:79",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 2664,
+   "prompt_tokens_without": 2405,
+   "message_id": "e2c9b516ff5bd5b93658212029a472d0"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1479,
+   "prompt_tokens_without": 1220,
+   "message_id": "83bdadb26f4b882913b0529bd87e47ee"
+  },
+  {
+   "decision_id": "mysqld_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1247,
+   "prompt_tokens_without": 988,
+   "message_id": "a94d1b3ab7e8578d8d27968a214c3028"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1600,
+   "prompt_tokens_without": 1341,
+   "message_id": "a00a28fce022f39b3f95d9c56adeda6e"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`"
+   ],
+   "prompt_tokens_with": 1505,
+   "prompt_tokens_without": 1246,
+   "message_id": "514e55f4e37c1bc187b680fb34aef4a8"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    315,
+    347
+   ],
+   "without": [
+    315,
+    347
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1762,
+   "prompt_tokens_without": 1526,
+   "message_id": "c2e2e90714a029e992965aa382139595"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1386,
+   "prompt_tokens_without": 1146,
+   "message_id": "619d47625b8804c455629758c6c0b5e3"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:315",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1551,
+   "prompt_tokens_without": 1307,
+   "message_id": "afae835c7e0674da39edfd999fd2cb74"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:347",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1636,
+   "prompt_tokens_without": 1381,
+   "message_id": "88e93f7501f43afc92c7e4c61ad4c464"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1278,
+   "prompt_tokens_without": 1038,
+   "message_id": "d9472e1212b5b50102b31c7f44d5cdea"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1239,
+   "prompt_tokens_without": 1069,
+   "message_id": "0ca496dcbe3be061df7323ded0fff41f"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`"
+   ],
+   "prompt_tokens_with": 1317,
+   "prompt_tokens_without": 1080,
+   "message_id": "8b9902f726cccf2fe93077f18bdffcc4"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    149
+   ],
+   "without": [
+    149
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1152,
+   "prompt_tokens_without": 916,
+   "message_id": "a049d0dcd5368b55ea9b64144d7e4105"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1731,
+   "prompt_tokens_without": 1495,
+   "message_id": "ad981d4c1e3abd10b469f99fcc2a0c57"
+  },
+  {
+   "decision_id": "node_exporter:scout:test_image.sh",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`"
+   ],
+   "prompt_tokens_with": 1205,
+   "prompt_tokens_without": 985,
+   "message_id": "50334ea2577e3fdfcaef925e9a6db407"
+  },
+  {
+   "decision_id": "node_exporter:scout:end-to-end-test.sh",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    318,
+    321
+   ],
+   "without": [
+    318,
+    321
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1401,
+   "prompt_tokens_without": 1175,
+   "message_id": "44869b77db565f968970913b6f1a19a1"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile:149",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1580,
+   "prompt_tokens_without": 1343,
+   "message_id": "4afaa059d32850a8268a1a6b874be981"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1599,
+   "prompt_tokens_without": 1381,
+   "message_id": "e240bc6de6a18b9909aa1b2698fa45c2"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1461,
+   "prompt_tokens_without": 1243,
+   "message_id": "cb0eabf2bb92de74e3f45775bfffba7b"
+  },
+  {
+   "decision_id": "node_exporter:verify:end-to-end-test.sh:318",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1333,
+   "prompt_tokens_without": 1111,
+   "message_id": "12f27c3cf8c6188785d49de7aeaa26a1"
+  },
+  {
+   "decision_id": "node_exporter:verify:end-to-end-test.sh:321",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1347,
+   "prompt_tokens_without": 1110,
+   "message_id": "7cef930b38394f3793da300c41dfca4b"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    343,
+    382
+   ],
+   "without": [
+    343,
+    382
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1714,
+   "prompt_tokens_without": 1515,
+   "message_id": "77c007e7a9b376b958c10af0729e6e04"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:343",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1498,
+   "prompt_tokens_without": 1299,
+   "message_id": "622152240232a96d0357cfd73a716f73"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:382",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1515,
+   "prompt_tokens_without": 1316,
+   "message_id": "23105da7039574bf3f13b0ecb927ddb7"
+  },
+  {
+   "decision_id": "gaia:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    18
+   ],
+   "without": [
+    18
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1495,
+   "prompt_tokens_without": 1250,
+   "message_id": "4f7f50c8b1a85f944e98845122d36d25"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/devtools/Makefile",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    80,
+    92,
+    99,
+    106
+   ],
+   "without": [
+    80,
+    92,
+    99,
+    106
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 2017,
+   "prompt_tokens_without": 1777,
+   "message_id": "fea431e8159855ae03ea3c69a3ec732c"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/get_node.sh",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    8
+   ],
+   "without": [
+    8
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1216,
+   "prompt_tokens_without": 983,
+   "message_id": "ba6581374ffbd8edb399f34d7859c4f4"
+  },
+  {
+   "decision_id": "gaia:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    37
+   ],
+   "without": [
+    37,
+    59
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1246,
+   "prompt_tokens_without": 1014,
+   "message_id": "fcd30fa2319f4803ce50d92fc341cf7e"
+  },
+  {
+   "decision_id": "gaia:verify:Dockerfile:18",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1437,
+   "prompt_tokens_without": 1192,
+   "message_id": "9531d3a6dffea85c16d81a8b7648ac66"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:80",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1353,
+   "prompt_tokens_without": 1175,
+   "message_id": "573f91a3820fb7c3e0980f24f4e484f6"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:92",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1401,
+   "prompt_tokens_without": 1204,
+   "message_id": "fa3d1b87f653f1a5461c04b9c6284ab1"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:99",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1613,
+   "prompt_tokens_without": 1373,
+   "message_id": "58403c487632c0764a6bcdc5e9029534"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/devtools/Makefile:106",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1526,
+   "prompt_tokens_without": 1286,
+   "message_id": "985d7dcf88b35b695b6d6aa39d3d8505"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/get_node.sh:8",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1416,
+   "prompt_tokens_without": 1183,
+   "message_id": "01885555b4cb4b882a9ac36055a6e4f4"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/statesync.bash:37",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1149,
+   "prompt_tokens_without": 1048,
+   "message_id": "38c13a86cf7bb56999e496d27846fa4c"
+  },
+  {
+   "decision_id": "juno:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    36
+   ],
+   "without": [
+    36
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "ADD command downloading a shared library from a GitHub release with a literal hash: a download site, class PINNED. the hash is hardcoded, not checked via grep. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1455,
+   "prompt_tokens_without": 1198,
+   "message_id": "c2bb40832ea2d575ef4205f78910d1be"
+  },
+  {
+   "decision_id": "juno:scout:proto/Dockerfile",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1092,
+   "prompt_tokens_without": 879,
+   "message_id": "ab90a756678affa351b5fb850ad7cffb"
+  },
+  {
+   "decision_id": "juno:scout:scripts/statesync.bash",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    14
+   ],
+   "without": [
+    14,
+    36
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`"
+   ],
+   "prompt_tokens_with": 1223,
+   "prompt_tokens_without": 986,
+   "message_id": "c849ff30689259d4ecd6b096cb43c707"
+  },
+  {
+   "decision_id": "juno:verify:Dockerfile:36",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "ADD command downloading a shared library from a GitHub release with a literal hash: a download site, class PINNED. the hash is hardcoded, not checked via grep. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1590,
+   "prompt_tokens_without": 1333,
+   "message_id": "ac47e985d29ff187d74796c14442756f"
+  },
+  {
+   "decision_id": "juno:verify:scripts/statesync.bash:14",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "ADD command downloading a shared library from a GitHub release with a literal hash: a download site, class PINNED. the hash is hardcoded, not checked via grep. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1324,
+   "prompt_tokens_without": 1075,
+   "message_id": "749271bd96a6a647d1c564f5a01b7b11"
+  },
+  {
+   "decision_id": "kube-green:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    332,
+    348
+   ],
+   "without": [
+    332,
+    348
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1545,
+   "prompt_tokens_without": 1346,
+   "message_id": "51050ccc145c9aa458d44b37336887dd"
+  },
+  {
+   "decision_id": "kube-green:scout:.devcontainer/post-install.sh",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    4,
+    8,
+    13
+   ],
+   "without": [
+    4,
+    8,
+    13
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1366,
+   "prompt_tokens_without": 1144,
+   "message_id": "b9167e05bb8f584b835dff74da2caff3"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:332",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1496,
+   "prompt_tokens_without": 1297,
+   "message_id": "540575db98bb8aa6fb3ab088926399b4"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:348",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`",
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1385,
+   "prompt_tokens_without": 1186,
+   "message_id": "e8c0113caa25225d30d60c2c4c6747c0"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:4",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command downloading an opm binary from a GitHub release, no checksum: a download site, class NONE. opm binary without checksum is classified as NONE. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1269,
+   "prompt_tokens_without": 1036,
+   "message_id": "d2523fec82dfcc249fe4cb86c0d3e036"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an operator-sdk binary from a GitHub release, no checksum: a download site, class NONE. operator-sdk binary without checksum is classified as NONE. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1276,
+   "prompt_tokens_without": 1067,
+   "message_id": "6506e505f2587c2076c6c5930801e8b1"
+  },
+  {
+   "decision_id": "kube-green:verify:.devcontainer/post-install.sh:13",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1294,
+   "prompt_tokens_without": 1078,
+   "message_id": "c36c06c18d42f7055e731f32324fccff"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1183,
+   "prompt_tokens_without": 947,
+   "message_id": "a33584d4f1d1e8f980194a7a2ee0f4a2"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile.builder",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    33
+   ],
+   "without": [
+    33
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "ADD command downloading a shared library from a GitHub release with a literal hash: a download site, class PINNED. the hash is hardcoded, not checked via grep. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1377,
+   "prompt_tokens_without": 1120,
+   "message_id": "a481b3f44b17031621da2ccea6395d2e"
+  },
+  {
+   "decision_id": "neutron:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    40
+   ],
+   "without": [
+    40,
+    69
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "ADD command downloading a shared library from a GitHub release with a literal hash: a download site, class PINNED. the hash is hardcoded, not checked via grep. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1440,
+   "prompt_tokens_without": 1191,
+   "message_id": "6666368a5716d65dc080452482cf69af"
+  },
+  {
+   "decision_id": "neutron:verify:Dockerfile.builder:33",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a shared library from a GitHub release with a literal hash: a download site, class PINNED. the hash is hardcoded, not checked via grep. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget command downloading a file from a GitHub release, file type is shared library, checked against checksums.txt from same release: a download site, class SAME_ORIGIN. the line fetches a shared library from a GitHub release, which is classified as SAME_ORIGIN. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1360,
+   "prompt_tokens_without": 1103,
+   "message_id": "dd26903787d75a1adf852deee36d48c1"
+  },
+  {
+   "decision_id": "neutron:verify:contrib/statesync.bash:40",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1231,
+   "prompt_tokens_without": 1018,
+   "message_id": "92a927aac6ea4f27da47dcec703423aa"
+  },
+  {
+   "decision_id": "python:scout:3.12/slim-bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [
+    63
+   ],
+   "without": [
+    63,
+    65
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 2264,
+   "prompt_tokens_without": 2047,
+   "message_id": "86682dcb48712fddbcac9a3d96cee63e"
+  },
+  {
+   "decision_id": "python:verify:3.12/slim-bookworm/Dockerfile:63",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 2286,
+   "prompt_tokens_without": 2073,
+   "message_id": "44d059d269dffa6818a70e000560d1ed"
+  },
+  {
+   "decision_id": "vault-config-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "without": [
+    519,
+    553,
+    719,
+    732,
+    747
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2841,
+   "prompt_tokens_without": 2625,
+   "message_id": "5db5505c6f8b537b43614a365596637d"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:519",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1609,
+   "prompt_tokens_without": 1407,
+   "message_id": "f681dc286400c560cf1bd65d3854a048"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:553",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1648,
+   "prompt_tokens_without": 1470,
+   "message_id": "76937ab11317ebaf479473b2793fe770"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:719",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`"
+   ],
+   "prompt_tokens_with": 1580,
+   "prompt_tokens_without": 1366,
+   "message_id": "958780e376c10114f621d5c1aa7fa26b"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:732",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1560,
+   "prompt_tokens_without": 1383,
+   "message_id": "ead561e2b501738ce6914f7ea074b0e1"
+  },
+  {
+   "decision_id": "vault-config-operator:verify:Makefile:747",
+   "agent": "verifier",
+   "task_idx": 14,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`"
+   ],
+   "prompt_tokens_with": 1616,
+   "prompt_tokens_without": 1402,
+   "message_id": "eded5c49ad68f7fc93277980c4d791b4"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    145
+   ],
+   "without": [
+    145
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1160,
+   "prompt_tokens_without": 958,
+   "message_id": "d2f38eb82877d21537e502ea63738125"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1417,
+   "prompt_tokens_without": 1216,
+   "message_id": "a72acae644f4980425d90b693ae4fed7"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/check-go-mod-version.sh",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    11
+   ],
+   "without": [
+    11
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`"
+   ],
+   "prompt_tokens_with": 1365,
+   "prompt_tokens_without": 1162,
+   "message_id": "52d860aa25c9b660c6f728af046f369e"
+  },
+  {
+   "decision_id": "prometheus:scout:scripts/ui_release.sh",
+   "agent": "scout",
+   "task_idx": 15,
+   "with": [
+    61
+   ],
+   "without": [
+    61
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1546,
+   "prompt_tokens_without": 1320,
+   "message_id": "adfd7e964b7156abfae1bd627d7eb530"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile:145",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1508,
+   "prompt_tokens_without": 1306,
+   "message_id": "a451363ed6e5f79d89d6b2ddfcea86a2"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`"
+   ],
+   "prompt_tokens_with": 1538,
+   "prompt_tokens_without": 1337,
+   "message_id": "6248432b24bb4b3381fea0c3c8ca6649"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`"
+   ],
+   "prompt_tokens_with": 1445,
+   "prompt_tokens_without": 1242,
+   "message_id": "ef5cb1e5e691e8b37a2d88c5d88728cb"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/check-go-mod-version.sh:11",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`"
+   ],
+   "prompt_tokens_with": 1312,
+   "prompt_tokens_without": 1109,
+   "message_id": "89cd2b8b96bb8feec201302d5b33e6bd"
+  },
+  {
+   "decision_id": "prometheus:verify:scripts/ui_release.sh:61",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching a tarball from a URL, piped into tar with no checksum: a download site, class NONE. the line fetches a tarball without checksum verification. Example: `curl -s -L $(PROMU_URL) | tar -xvzf - -C $(PROMU_TMP)`",
+    "curl command fetching an install script from a GitHub repo, piped to sh: a download site, class NONE. the line fetches an install script without checksum verification. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1375,
+   "prompt_tokens_without": 1139,
+   "message_id": "f77d1cba1711461e37e86adc7cbe9651"
+  },
+  {
+   "decision_id": "gonka:scout:inference-chain/Makefile",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "without": [
+    53,
+    91,
+    261,
+    278,
+    297
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 3721,
+   "prompt_tokens_without": 3540,
+   "message_id": "6107e4d661e80bb6fec43a23eec99c70"
+  },
+  {
+   "decision_id": "gonka:scout:decentralized-api/Makefile",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    153
+   ],
+   "without": [
+    153
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1543,
+   "prompt_tokens_without": 1388,
+   "message_id": "706ae9b72d434cefc3d6556dc4c0f3f1"
+  },
+  {
+   "decision_id": "gonka:scout:scripts/fetch-libwasmvm.sh",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [
+    23,
+    27
+   ],
+   "without": [
+    23,
+    27
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1284,
+   "prompt_tokens_without": 1104,
+   "message_id": "7de9f4ab468cef8a3c15cfc9d9964896"
+  },
+  {
+   "decision_id": "gonka:scout:devshard/Dockerfile.host",
+   "agent": "scout",
+   "task_idx": 16,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1202,
+   "prompt_tokens_without": 988,
+   "message_id": "131e559bef941704f932d147f4d97214"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:53",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1615,
+   "prompt_tokens_without": 1434,
+   "message_id": "4f844996e2c5b8a7fc12e0b835e7320f"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:91",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "SAME_ORIGIN",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 2086,
+   "prompt_tokens_without": 1895,
+   "message_id": "e8aed994363f45884ba3ad8fdfe830e1"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:261",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 2292,
+   "prompt_tokens_without": 2137,
+   "message_id": "08767a90951ad8e564668398c715c2c1"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:278",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 2289,
+   "prompt_tokens_without": 2135,
+   "message_id": "6e3a17f6fa1ccf3e3c0d53a3335dca10"
+  },
+  {
+   "decision_id": "gonka:verify:inference-chain/Makefile:297",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1862,
+   "prompt_tokens_without": 1681,
+   "message_id": "7a0201ee1080930b744c5322ee1fb808"
+  },
+  {
+   "decision_id": "gonka:verify:decentralized-api/Makefile:153",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "SAME_ORIGIN",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 2088,
+   "prompt_tokens_without": 1900,
+   "message_id": "ff372d69db78248497247ca47e0eca41"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:23",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1707,
+   "prompt_tokens_without": 1527,
+   "message_id": "8bfa5cc5ea494ef3973c7d3f41a4e44a"
+  },
+  {
+   "decision_id": "gonka:verify:scripts/fetch-libwasmvm.sh:27",
+   "agent": "verifier",
+   "task_idx": 16,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `wget -O - \"$@\"`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1708,
+   "prompt_tokens_without": 1528,
+   "message_id": "46b747be1816d573e8cea76cdd042713"
+  },
+  {
+   "decision_id": "alertmanager:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1413,
+   "prompt_tokens_without": 1216,
+   "message_id": "4a5667fd857e7f083f4b5e73d4f2ac56"
+  },
+  {
+   "decision_id": "alertmanager:scout:examples/ha/send_alerts.sh",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1805,
+   "prompt_tokens_without": 1628,
+   "message_id": "46635a8d5185f14128b89d46404d484d"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1534,
+   "prompt_tokens_without": 1337,
+   "message_id": "dddcdde4b10abed380f4f02946bd3147"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1418,
+   "prompt_tokens_without": 1242,
+   "message_id": "0c169d2f640a466fd4d1cf4bdff93ae7"
+  },
+  {
+   "decision_id": "argocd-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 18,
+   "with": [
+    125,
+    164,
+    344
+   ],
+   "without": [
+    125,
+    164,
+    344
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1767,
+   "prompt_tokens_without": 1570,
+   "message_id": "ef0a40b543db05c0f9376538e40d0886"
+  },
+  {
+   "decision_id": "argocd-operator:scout:build/util/Dockerfile",
+   "agent": "scout",
+   "task_idx": 18,
+   "with": [
+    31,
+    37,
+    41
+   ],
+   "without": [
+    31,
+    37,
+    41
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1562,
+   "prompt_tokens_without": 1387,
+   "message_id": "645dda46d340802ceb81624ce8e3be26"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:125",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1168,
+   "prompt_tokens_without": 1015,
+   "message_id": "b8f23f79fdee0829cbfc39e830d5e990"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:164",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1433,
+   "prompt_tokens_without": 1234,
+   "message_id": "1d87dd36014dae774ffa115cb30a7477"
+  },
+  {
+   "decision_id": "argocd-operator:verify:Makefile:344",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "SAME_ORIGIN",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1697,
+   "prompt_tokens_without": 1500,
+   "message_id": "27580b061a4f486baacc3770bc57b34f"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:31",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 1254,
+   "prompt_tokens_without": 1100,
+   "message_id": "2438b6d7314be62fb2129d343a26fb74"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:37",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`",
+    "curl command fetching JSON data from a GitHub repository, file type is JSON configuration: not a download site. the line fetches a JSON file from a GitHub repo, which is not considered a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1258,
+   "prompt_tokens_without": 1047,
+   "message_id": "526c3801ec8822e79c7b1489e59b8385"
+  },
+  {
+   "decision_id": "argocd-operator:verify:build/util/Dockerfile:41",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1280,
+   "prompt_tokens_without": 1108,
+   "message_id": "5eca7d479cbad5e5cb991c3f03fde74f"
+  },
+  {
+   "decision_id": "golang:scout:1.26/bookworm/Dockerfile",
+   "agent": "scout",
+   "task_idx": 19,
+   "with": [
+    49,
+    50
+   ],
+   "without": [
+    49,
+    50
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command executing a local HTTP GET helper with arguments: not a download site. the line is not a download site but a script that fetches content from a URL. Example: `curl -s -f \"$@\"`"
+   ],
+   "prompt_tokens_with": 2674,
+   "prompt_tokens_without": 2479,
+   "message_id": "a0875665e47da3627a336248a56edc67"
+  },
+  {
+   "decision_id": "golang:verify:1.26/bookworm/Dockerfile:49",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 2854,
+   "prompt_tokens_without": 2631,
+   "message_id": "6e53a818f7aaa82f80e39e9b6204086d"
+  },
+  {
+   "decision_id": "golang:verify:1.26/bookworm/Dockerfile:50",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 2810,
+   "prompt_tokens_without": 2587,
+   "message_id": "117d10dfa57b219751622d7acc1bf60e"
+  },
+  {
+   "decision_id": "stargaze:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    19,
+    20
+   ],
+   "without": [
+    19,
+    20
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1317,
+   "prompt_tokens_without": 1164,
+   "message_id": "9a7ac0338219173b5c7cdac99effe2a2"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/get-buf.sh",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    7
+   ],
+   "without": [
+    7
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1096,
+   "prompt_tokens_without": 893,
+   "message_id": "d542a2c59c0ae10c3663ae123738722a"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/proto-installer.sh",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    69,
+    81,
+    102,
+    151,
+    152,
+    154
+   ],
+   "without": [
+    69,
+    81,
+    102
+   ],
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`"
+   ],
+   "prompt_tokens_with": 1825,
+   "prompt_tokens_without": 1626,
+   "message_id": "fc1a8ed0775574ae1e78b20b920d4f9f"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:19",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "wget fetching a signature file from a URL: not a download site. fetches verification material, not a binary download. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1667,
+   "prompt_tokens_without": 1465,
+   "message_id": "f6f107f3909ca3b1a16455ea3289fb24"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:20",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "wget fetching a signature file from a URL: not a download site. fetches verification material, not a binary download. Example: `wget -O go.tgz.asc \"$url.asc\"; \\`",
+    "curl downloading a binary from a URL with expected hash via script: a download site, class PINNED. the line downloads a binary from a URL that is pinned via a script. Example: `curl -fsSL -o \"$$archive\" '$(WASMVM_STATIC_LINUX_X64_URL)'; \\`"
+   ],
+   "prompt_tokens_with": 1551,
+   "prompt_tokens_without": 1349,
+   "message_id": "449a8123c0464318d8366b27276cd24a"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/get-buf.sh:7",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1273,
+   "prompt_tokens_without": 1070,
+   "message_id": "66e1c0b32661474504264df314383c6a"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:69",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1517,
+   "prompt_tokens_without": 1295,
+   "message_id": "2e6ca19ea70cda8b627259dc3572f1d7"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:81",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1406,
+   "prompt_tokens_without": 1177,
+   "message_id": "d1e93130e851bf19dc2de20ed694d08c"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:102",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`",
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`"
+   ],
+   "prompt_tokens_with": 1473,
+   "prompt_tokens_without": 1244,
+   "message_id": "611fdf7fc8d32a0e9c73266e5f2f8d46"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:151",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl downloading binary from GitHub release URL with version and OS/ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.73.0/$${OS}-$${`",
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1500,
+   "prompt_tokens_without": 1277,
+   "message_id": "029e4c64b6fbbc692c33b11ebb13f47c"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:152",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`",
+    "wget command downloading a detached signature from a GitHub release: not a download site. the line fetches a detached signature, not a download site. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 1415,
+   "prompt_tokens_without": 1196,
+   "message_id": "2a26bcc9ad4776684ea7359be9608d67"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:154",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl downloading install script from GitHub release URL: a download site, class NONE. script fetched from GitHub is not a binary but an installation script. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl fetching metadata from a download JSON URL: not a download site. downloads metadata file for release information, not a binary. Example: `json=$(curl -sSL \"${DOWNLOAD_JSON_URL}\" || true)`",
+    "curl downloading binary from GitHub release URL with OS and ARCH variables: a download site, class NONE. binary fetched from GitHub release is class NONE as no checksum is present. Example: `curl -sSLo $(OPERATOR_SDK) https://github.com/operator-framework/operator-sdk/releases/download/$(OPERATOR_SDK`"
+   ],
+   "prompt_tokens_with": 1367,
+   "prompt_tokens_without": 1175,
+   "message_id": "911e9c64ad99611dffff2ad69c7f1ac0"
+  }
+ ]
+}

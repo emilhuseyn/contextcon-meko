@@ -158,10 +158,14 @@ def main(run_dirs: list[str], out: str) -> None:
 
     modes = [m for m in ("baseline", "meko") if any(r["mode"] == m for r in rows)]
     agg = {m: [r for r in rows if r["mode"] == m] for m in modes}
+    seeds = sorted({r["seed"] for r in rows})
     lines = ["# Results", "",
-             f"Model: `{rows[0]['model']}` (local, LM Studio, temperature 0). Cost at a reference API price of "
-             f"${llm.PRICE_IN:g} per million input tokens and ${llm.PRICE_OUT:g} per million output tokens; "
-             "the runs themselves cost nothing.", "",
+             f"Each run audits all {rows[0]['tasks']} repositories of the corpus once (one task = one repository). "
+             f"Each mode has {min(len(v) for v in agg.values())} runs, seeds {seeds[0]}-{seeds[-1]}; a seed sets the "
+             "repository order, and both modes use the same seeds and the same inputs.", "",
+             f"Model: `{rows[0]['model']}` (local, LM Studio, temperature 0). Cost is estimated at the Anthropic API "
+             f"list price of Claude Sonnet 4.6, ${llm.PRICE_IN:g} per million input tokens and ${llm.PRICE_OUT:g} "
+             "per million output tokens, as a reference; the local runs themselves cost nothing.", "",
              "| | " + " | ".join("Baseline (no Meko)" if m == "baseline" else "Meko" for m in modes) + " |",
              "|---|" + "---|" * len(modes)]
 
@@ -198,8 +202,36 @@ def main(run_dirs: list[str], out: str) -> None:
         k = sum(r["total_tokens"] for r in agg["meko"])
         lines += ["", f"Token reduction with Meko: **{(1 - k / b) * 100:.1f}%** "
                       f"({b:,} → {k:,} tokens over the same tasks)."]
+        by = {(r["mode"], r["seed"]): r for r in rows}
+        paired = [s for s in seeds if ("baseline", s) in by and ("meko", s) in by]
+        if len(paired) > 1:
+            red = [(1 - by["meko", s]["total_tokens"] / by["baseline", s]["total_tokens"]) * 100 for s in paired]
+            df1 = [by["meko", s]["problem_f1"] - by["baseline", s]["problem_f1"] for s in paired]
+            lines += ["", f"Paired by seed ({len(paired)} pairs): reduction {_ms(red, '.1f')}% "
+                          f"(range {min(red):.1f}-{max(red):.1f}%); problem-site F1, Meko minus baseline, "
+                          f"{st.mean(df1):+.3f} ± {st.stdev(df1):.3f}, Meko equal or higher in {sum(d >= 0 for d in df1)} of {len(paired)} seeds."]
     lines += ["", "Mean ± standard deviation across runs. Each run audits every repository once, in an order "
-                  "set by its seed; both modes use the same seeds.", "",
+                  "set by its seed; both modes use the same seeds.", ""]
+    sets = [("Seeds 1-3 (first measured set)", [s for s in seeds if s <= 3]),
+            (f"Seeds 4-{seeds[-1]} (added later, same code path)", [s for s in seeds if s > 3]),
+            (f"All seeds 1-{seeds[-1]}", seeds)]
+    if len(modes) == 2 and all(ss for _, ss in sets[:2]):
+        lines += ["## By seed set", "", "The first three seeds were the whole measured set at first; they stay "
+                  "here so the numbers can be compared.", "",
+                  "| Seeds | Runs per mode | Tokens/task baseline | Tokens/task Meko | Reduction | F1 baseline | "
+                  "F1 Meko | Decision acc. baseline | Decision acc. Meko | Latency/task s baseline | Latency/task s Meko |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for label, ss in sets:
+            g = {m: [r for r in agg[m] if r["seed"] in ss] for m in modes}
+            tb, tk = (sum(r["total_tokens"] for r in g[m]) for m in modes)
+            mean = lambda m, key: st.mean(r[key] for r in g[m])
+            lines.append(f"| {label} | {len(g['meko'])} | {mean('baseline', 'tokens_per_task'):,.0f} | "
+                         f"{mean('meko', 'tokens_per_task'):,.0f} | {(1 - tk / tb) * 100:.1f}% | "
+                         f"{mean('baseline', 'problem_f1'):.3f} | {mean('meko', 'problem_f1'):.3f} | "
+                         f"{mean('baseline', 'decision_accuracy'):.3f} | {mean('meko', 'decision_accuracy'):.3f} | "
+                         f"{mean('baseline', 'latency_s_per_task'):.1f} | {mean('meko', 'latency_s_per_task'):.1f} |")
+        lines.append("")
+    lines += [
               "## By agent (tokens per run)", "", "| Agent | " + " | ".join(modes) + " |", "|---|" + "---|" * len(modes)]
     for a in ("scout", "verifier", "reviewer", "curator"):
         cells = []

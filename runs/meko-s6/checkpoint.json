@@ -1,0 +1,172 @@
+{
+ "run_id": "meko-s6",
+ "mode": "meko",
+ "seed": 6,
+ "order": [
+  "postgres",
+  "blackbox_exporter",
+  "awx-operator",
+  "osmosis",
+  "redis",
+  "mysqld_exporter",
+  "onepassword-operator",
+  "node_exporter",
+  "hcp-terraform-operator",
+  "gaia",
+  "juno",
+  "kube-green",
+  "neutron",
+  "python",
+  "vault-config-operator",
+  "prometheus",
+  "gonka",
+  "alertmanager",
+  "argocd-operator",
+  "golang",
+  "stargaze"
+ ],
+ "done": [
+  {
+   "repo_id": "postgres",
+   "verdict": "PASS",
+   "task_idx": 0
+  },
+  {
+   "repo_id": "blackbox_exporter",
+   "verdict": "FAIL",
+   "task_idx": 1
+  },
+  {
+   "repo_id": "awx-operator",
+   "verdict": "FAIL",
+   "task_idx": 2
+  },
+  {
+   "repo_id": "osmosis",
+   "verdict": "FAIL",
+   "task_idx": 3
+  },
+  {
+   "repo_id": "redis",
+   "verdict": "PASS",
+   "task_idx": 4
+  },
+  {
+   "repo_id": "mysqld_exporter",
+   "verdict": "FAIL",
+   "task_idx": 5
+  },
+  {
+   "repo_id": "onepassword-operator",
+   "verdict": "FAIL",
+   "task_idx": 6
+  },
+  {
+   "repo_id": "node_exporter",
+   "verdict": "FAIL",
+   "task_idx": 7
+  },
+  {
+   "repo_id": "hcp-terraform-operator",
+   "verdict": "FAIL",
+   "task_idx": 8
+  },
+  {
+   "repo_id": "gaia",
+   "verdict": "FAIL",
+   "task_idx": 9
+  },
+  {
+   "repo_id": "juno",
+   "verdict": "FAIL",
+   "task_idx": 10
+  },
+  {
+   "repo_id": "kube-green",
+   "verdict": "FAIL",
+   "task_idx": 11
+  },
+  {
+   "repo_id": "neutron",
+   "verdict": "FAIL",
+   "task_idx": 12
+  },
+  {
+   "repo_id": "python",
+   "verdict": "PASS",
+   "task_idx": 13
+  },
+  {
+   "repo_id": "vault-config-operator",
+   "verdict": "FAIL",
+   "task_idx": 14
+  },
+  {
+   "repo_id": "prometheus",
+   "verdict": "FAIL",
+   "task_idx": 15
+  },
+  {
+   "repo_id": "gonka",
+   "verdict": "FAIL",
+   "task_idx": 16
+  },
+  {
+   "repo_id": "alertmanager",
+   "verdict": "FAIL",
+   "task_idx": 17
+  },
+  {
+   "repo_id": "argocd-operator",
+   "verdict": "FAIL",
+   "task_idx": 18
+  },
+  {
+   "repo_id": "golang",
+   "verdict": "PASS",
+   "task_idx": 19
+  },
+  {
+   "repo_id": "stargaze",
+   "verdict": "FAIL",
+   "task_idx": 20
+  }
+ ],
+ "memory_support": {
+  "15e7447c-f47c-4e86-9755-a7b144a7eac9": [
+   "node_exporter",
+   "prometheus"
+  ],
+  "7b8e20e5-e14d-4751-b9ab-257808fb251e": [
+   "node_exporter",
+   "prometheus"
+  ],
+  "a98d2af4-e07d-4289-ba3a-309de08c3523": [
+   "hcp-terraform-operator",
+   "kube-green"
+  ],
+  "12597629-8ff0-4b8c-ad9e-df4022864029": [
+   "hcp-terraform-operator",
+   "kube-green"
+  ],
+  "61e105d5-49fd-4dc0-b013-bd34e94fbd61": [
+   "juno",
+   "neutron"
+  ],
+  "e1803753-7798-4873-b6cb-44d4ddfc3e22": [
+   "juno",
+   "neutron"
+  ],
+  "ccaa27e4-5483-43a2-91d9-9035e79a291c": [
+   "stargaze"
+  ]
+ },
+ "promoted": [
+  "12597629-8ff0-4b8c-ad9e-df4022864029",
+  "15e7447c-f47c-4e86-9755-a7b144a7eac9",
+  "61e105d5-49fd-4dc0-b013-bd34e94fbd61",
+  "7b8e20e5-e14d-4751-b9ab-257808fb251e",
+  "a98d2af4-e07d-4289-ba3a-309de08c3523",
+  "e1803753-7798-4873-b6cb-44d4ddfc3e22"
+ ]
+}

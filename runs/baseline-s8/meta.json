@@ -1,0 +1,35 @@
+{
+  "run_id": "baseline-s8",
+  "mode": "baseline",
+  "seed": 8,
+  "order": [
+    "postgres",
+    "vault-config-operator",
+    "gaia",
+    "osmosis",
+    "juno",
+    "neutron",
+    "python",
+    "hcp-terraform-operator",
+    "prometheus",
+    "mysqld_exporter",
+    "stargaze",
+    "alertmanager",
+    "onepassword-operator",
+    "golang",
+    "argocd-operator",
+    "gonka",
+    "redis",
+    "node_exporter",
+    "blackbox_exporter",
+    "awx-operator",
+    "kube-green"
+  ],
+  "model": "qwen/qwen3-4b",
+  "price_in_per_m": 3.0,
+  "price_out_per_m": 15.0,
+  "started": "2026-12-18T14:22:32",
+  "setup": {
+    "handbook_chars": 12491
+  }
+}

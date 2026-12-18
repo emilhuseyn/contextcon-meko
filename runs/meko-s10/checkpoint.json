@@ -1,0 +1,165 @@
+{
+ "run_id": "meko-s10",
+ "mode": "meko",
+ "seed": 10,
+ "order": [
+  "onepassword-operator",
+  "awx-operator",
+  "juno",
+  "osmosis",
+  "vault-config-operator",
+  "alertmanager",
+  "neutron",
+  "blackbox_exporter",
+  "mysqld_exporter",
+  "golang",
+  "python",
+  "node_exporter",
+  "postgres",
+  "hcp-terraform-operator",
+  "kube-green",
+  "redis",
+  "prometheus",
+  "argocd-operator",
+  "gaia",
+  "gonka",
+  "stargaze"
+ ],
+ "done": [
+  {
+   "repo_id": "onepassword-operator",
+   "verdict": "FAIL",
+   "task_idx": 0
+  },
+  {
+   "repo_id": "awx-operator",
+   "verdict": "FAIL",
+   "task_idx": 1
+  },
+  {
+   "repo_id": "juno",
+   "verdict": "FAIL",
+   "task_idx": 2
+  },
+  {
+   "repo_id": "osmosis",
+   "verdict": "FAIL",
+   "task_idx": 3
+  },
+  {
+   "repo_id": "vault-config-operator",
+   "verdict": "FAIL",
+   "task_idx": 4
+  },
+  {
+   "repo_id": "alertmanager",
+   "verdict": "FAIL",
+   "task_idx": 5
+  },
+  {
+   "repo_id": "neutron",
+   "verdict": "FAIL",
+   "task_idx": 6
+  },
+  {
+   "repo_id": "blackbox_exporter",
+   "verdict": "FAIL",
+   "task_idx": 7
+  },
+  {
+   "repo_id": "mysqld_exporter",
+   "verdict": "FAIL",
+   "task_idx": 8
+  },
+  {
+   "repo_id": "golang",
+   "verdict": "PASS",
+   "task_idx": 9
+  },
+  {
+   "repo_id": "python",
+   "verdict": "PASS",
+   "task_idx": 10
+  },
+  {
+   "repo_id": "node_exporter",
+   "verdict": "FAIL",
+   "task_idx": 11
+  },
+  {
+   "repo_id": "postgres",
+   "verdict": "PASS",
+   "task_idx": 12
+  },
+  {
+   "repo_id": "hcp-terraform-operator",
+   "verdict": "FAIL",
+   "task_idx": 13
+  },
+  {
+   "repo_id": "kube-green",
+   "verdict": "FAIL",
+   "task_idx": 14
+  },
+  {
+   "repo_id": "redis",
+   "verdict": "PASS",
+   "task_idx": 15
+  },
+  {
+   "repo_id": "prometheus",
+   "verdict": "FAIL",
+   "task_idx": 16
+  },
+  {
+   "repo_id": "argocd-operator",
+   "verdict": "FAIL",
+   "task_idx": 17
+  },
+  {
+   "repo_id": "gaia",
+   "verdict": "FAIL",
+   "task_idx": 18
+  },
+  {
+   "repo_id": "gonka",
+   "verdict": "FAIL",
+   "task_idx": 19
+  },
+  {
+   "repo_id": "stargaze",
+   "verdict": "FAIL",
+   "task_idx": 20
+  }
+ ],
+ "memory_support": {
+  "ce3fe44b-5675-4a5e-b744-d77710adcba8": [
+   "awx-operator",
+   "hcp-terraform-operator"
+  ],
+  "9676a3f2-a2d3-44b8-ae38-6eb7d5f8c3ac": [
+   "awx-operator",
+   "vault-config-operator"
+  ],
+  "c73c1879-b6b9-4a7b-b758-a94d2023bd1d": [
+   "neutron",
+   "osmosis"
+  ],
+  "53c2fd7c-ba5f-4379-a3ff-01540816e3d9": [
+   "blackbox_exporter",
+   "mysqld_exporter"
+  ],
+  "33d799b0-8c92-488f-8bbd-7749fdaf01c2": [
+   "gaia"
+  ],
+  "024fa8cc-9bca-4971-98b6-c642cbd0093e": [
+   "stargaze"
+  ]
+ },
+ "promoted": [
+  "53c2fd7c-ba5f-4379-a3ff-01540816e3d9",
+  "9676a3f2-a2d3-44b8-ae38-6eb7d5f8c3ac",
+  "c73c1879-b6b9-4a7b-b758-a94d2023bd1d",
+  "ce3fe44b-5675-4a5e-b744-d77710adcba8"
+ ]
+}

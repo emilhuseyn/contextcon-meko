@@ -11,8 +11,16 @@ what does it do to latency, cost and quality?
 
 One task is the audit of one repository: Scout over each build file, Verifier over each download site the Scout
 found, Reviewer over the repository, then the maintainer's review and Curator. A run audits all 21 repositories of
-`corpus/repos.json` once, in an order set by its seed (`random.Random(seed).shuffle`). Seeds 1, 2 and 3 were run in
-both modes, so each mode has 3 runs × 21 tasks = 63 tasks, and each run order is the same in both modes.
+`corpus/repos.json` once, in an order set by its seed (`random.Random(seed).shuffle`). Seeds 1 to 10 were run in
+both modes, so each mode has 10 runs × 21 tasks = 210 tasks, and each run order is the same in both modes. Baseline
+and Meko runs alternated (baseline-s4, meko-s4, baseline-s5, ...), so any drift of the machine hits both modes.
+
+Seeds 1-3 were run first (17 Dec) and were the measured set at first. Seeds 4-10 were added on 18 Dec to reach 10
+runs per mode, with the same model, prompts, settings and decision code; nothing was tuned in between. The only code
+change between the two sets is that a Meko run's checkpoint also stores which lessons were promoted, so that resume
+can restore it; it does not change any prompt or decision. Every one of the 14 added runs was checked to start and
+end on AC power, since on battery the laptop GPU throttles and latency would not be comparable. `docs/RESULTS.md`
+reports both sets and all 10 seeds side by side.
 
 ## What is held fixed
 
@@ -45,14 +53,15 @@ configuration that gives the model the most information, and its quality is the 
   per task and per run. No estimates.
 - **Latency**: wall-clock time per task, from the start of the Scout to the end of the Curator, including every
   Meko call (`meko_ms` is reported separately).
-- **Cost**: tokens priced at a reference API rate, $3 per million input tokens and $15 per million output tokens.
-  The runs ran on a local model and cost nothing.
+- **Cost**: tokens priced at the Anthropic API list price of Claude Sonnet 4.6, $3 per million input tokens and $15
+  per million output tokens, as a public reference; the local runs cost nothing.
 - **Quality**, against the 131 hand labels:
   - *Problem-site F1* (headline): a problem site is a download that is not PINNED. Predicted when the Scout calls
     the line a download and the final class is not PINNED.
   - *Decision accuracy*: share of candidate lines where (download?, class) matches the label.
   - *Repository verdict accuracy*, *Scout F1*, *Verifier class accuracy*.
-- Mean ± standard deviation across the 3 runs of each mode.
+- Mean ± standard deviation across the 10 runs of each mode, and the token reduction and F1 difference paired by
+  seed.
 
 ## Scale
 
@@ -76,9 +85,9 @@ show this.
 ## Reproduce
 
 ```
-py -m pindesk run --mode baseline --seed 1      # and seeds 2, 3
-py -m pindesk run --mode meko --seed 1          # and seeds 2, 3   (tools/run_all.sh 1 2 3 does all six)
+py -m pindesk run --mode baseline --seed 1      # and seeds 2 to 10
+py -m pindesk run --mode meko --seed 1          # and seeds 2 to 10   (tools/run_all.sh 1 2 3 4 5 6 7 8 9 10 does all 20)
 py -m pindesk score                             # docs/RESULTS.md, docs/results.json, docs/tokens-by-scale.png
 ```
 
-The code version of the measured runs is in `runs/CODE_VERSION`.
+The code versions of the measured runs are in `runs/CODE_VERSION`.
