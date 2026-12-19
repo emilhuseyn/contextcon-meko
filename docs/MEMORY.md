@@ -51,6 +51,46 @@ Lessons that changed the most answers (a decision shown two lessons counts for b
 | meko-s6 | 0 | 3 | curl fetching JSON metadata from a version URL: not a download site. fetches JSON data from a version control source, not a binary download. Example: `curl -s -f "${versi |
 | meko-s8 | 0 | 2 | ADD command downloading a libwasmvm binary from a GitHub release page: a download site, class PINNED. the line fetches a binary from a download site, class PINNED. Exampl |
 
+## Meko v2 (post-hoc, see the methodology)
+
+10 runs. Each row is one run over all 21 repositories. *Shown* counts Scout, Verifier and Reviewer decisions whose prompt carried at least one lesson; the replay columns come from `pindesk ablate`, which asks every Scout and Verifier decision that used a lesson again from its Meko prompt artifact with the lessons removed (same model, temperature 0) and scores both answers.
+
+| Run | Corrections | Lessons added | Promoted: taught again | Promoted: confirmed | Duplicates skipped | Decisions shown a lesson | Replayed | Changed | Lessons fixed it | Lessons broke it | Right with / without |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| meko-v2-s1 | 20 | 13 | 2 | 0 | 3 | 50 | 47 | 13 | 13 | 0 | 43 / 30 |
+| meko-v2-s2 | 21 | 15 | 1 | 1 | 1 | 66 | 59 | 15 | 12 | 3 | 53 / 44 |
+| meko-v2-s3 | 18 | 15 | 1 | 4 | 2 | 58 | 54 | 11 | 10 | 1 | 49 / 40 |
+| meko-v2-s4 | 24 | 16 | 3 | 2 | 4 | 53 | 50 | 13 | 10 | 3 | 42 / 35 |
+| meko-v2-s5 | 24 | 18 | 2 | 3 | 3 | 37 | 32 | 5 | 5 | 0 | 27 / 22 |
+| meko-v2-s6 | 23 | 16 | 1 | 4 | 5 | 49 | 43 | 11 | 9 | 2 | 37 / 30 |
+| meko-v2-s7 | 24 | 15 | 2 | 3 | 4 | 37 | 30 | 6 | 6 | 0 | 28 / 22 |
+| meko-v2-s8 | 23 | 15 | 2 | 3 | 4 | 51 | 43 | 12 | 9 | 3 | 40 / 34 |
+| meko-v2-s9 | 20 | 13 | 2 | 4 | 2 | 53 | 49 | 9 | 8 | 1 | 44 / 37 |
+| meko-v2-s10 | 21 | 15 | 0 | 1 | 2 | 41 | 35 | 11 | 11 | 0 | 33 / 22 |
+| **all** | 218 | 151 | 16 | 25 | 30 | 495 | 442 | 106 | 93 | 13 | 396 / 316 |
+
+Over the 10 runs the lessons fixed **93** answers and broke **13**; 396 replayed answers were right with the lessons and 316 without.
+
+By the best match score of the shared-memory lessons the decision was shown (Meko's `memory_search` score; *collective memory only* means the lesson came from the knowledge base after promotion):
+
+| Best lesson score | Replayed | Lessons fixed it | Lessons broke it |
+|---|---|---|---|
+| 0.5 or more | 398 | 90 | 10 |
+| collective memory only | 44 | 3 | 3 |
+
+Lessons that changed the most answers (a decision shown two lessons counts for both):
+
+| Run | Fixed | Broke | Lesson |
+|---|---|---|---|
+| meko-v2-s1 | 4 | 0 | a command to download a binary from a URL without checksum verification: a download site, class NONE. the binary is fetched directly from a URL with no checksum validatio |
+| meko-v2-s1 | 4 | 0 | a command to download a script from a GitHub tag URL with curl: a download site, class NONE. the script is fetched from a tag but not checked for integrity. Example: `cur |
+| meko-v2-s2 | 4 | 0 | a line that downloads an opm binary from a release page without checksum: a download site, class NONE. the line fetches a binary from a GitHub release with no checksum. E |
+| meko-v2-s4 | 4 | 1 | A curl command fetching a binary from a release URL without a checksum: a download site, class NONE. The line downloads a binary from a release site without including a c |
+| meko-v2-s3 | 3 | 0 | A curl command fetching a JSON file from a chain registry: not a download site. It retrieves a JSON file from a chain registry, not a download site. Example: `JUNOD_P2P_S |
+| meko-v2-s4 | 0 | 2 | a wget command downloading a signature file from a URL with a version variable: not a download site. the line downloads a signature file, not a binary, from a versioned U |
+| meko-v2-s8 | 0 | 1 | wget command downloading a binary from: a download site, class SAME_ORIGIN. The binary is fetched from a download site and verified using checksums from the same release. |
+| meko-v2-s6 | 0 | 1 | curl command downloading a binary from a GitHub release with no checksum: a download site, class NONE. the line fetches a binary without a checksum, class NONE. Example:  |
+
 ## Limits
 
 The replay holds everything else fixed (same prompt artifact minus the lessons, temperature 0), so a changed answer is caused by the lessons. It is measured on the same 21 repositories and 131 labels the lessons were learned from, so it shows what memory did inside a run, not how it carries to new repositories.

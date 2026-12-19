@@ -1,0 +1,159 @@
+{
+ "run_id": "meko-v2-s7",
+ "mode": "meko-v2",
+ "seed": 7,
+ "order": [
+  "kube-green",
+  "vault-config-operator",
+  "mysqld_exporter",
+  "postgres",
+  "awx-operator",
+  "gaia",
+  "hcp-terraform-operator",
+  "redis",
+  "osmosis",
+  "stargaze",
+  "argocd-operator",
+  "alertmanager",
+  "prometheus",
+  "neutron",
+  "juno",
+  "onepassword-operator",
+  "golang",
+  "gonka",
+  "blackbox_exporter",
+  "node_exporter",
+  "python"
+ ],
+ "done": [
+  {
+   "repo_id": "kube-green",
+   "verdict": "FAIL",
+   "task_idx": 0
+  },
+  {
+   "repo_id": "vault-config-operator",
+   "verdict": "FAIL",
+   "task_idx": 1
+  },
+  {
+   "repo_id": "mysqld_exporter",
+   "verdict": "FAIL",
+   "task_idx": 2
+  },
+  {
+   "repo_id": "postgres",
+   "verdict": "PASS",
+   "task_idx": 3
+  },
+  {
+   "repo_id": "awx-operator",
+   "verdict": "FAIL",
+   "task_idx": 4
+  },
+  {
+   "repo_id": "gaia",
+   "verdict": "FAIL",
+   "task_idx": 5
+  },
+  {
+   "repo_id": "hcp-terraform-operator",
+   "verdict": "FAIL",
+   "task_idx": 6
+  },
+  {
+   "repo_id": "redis",
+   "verdict": "PASS",
+   "task_idx": 7
+  },
+  {
+   "repo_id": "osmosis",
+   "verdict": "FAIL",
+   "task_idx": 8
+  },
+  {
+   "repo_id": "stargaze",
+   "verdict": "FAIL",
+   "task_idx": 9
+  },
+  {
+   "repo_id": "argocd-operator",
+   "verdict": "FAIL",
+   "task_idx": 10
+  },
+  {
+   "repo_id": "alertmanager",
+   "verdict": "FAIL",
+   "task_idx": 11
+  },
+  {
+   "repo_id": "prometheus",
+   "verdict": "FAIL",
+   "task_idx": 12
+  },
+  {
+   "repo_id": "neutron",
+   "verdict": "FAIL",
+   "task_idx": 13
+  },
+  {
+   "repo_id": "juno",
+   "verdict": "FAIL",
+   "task_idx": 14
+  },
+  {
+   "repo_id": "onepassword-operator",
+   "verdict": "FAIL",
+   "task_idx": 15
+  },
+  {
+   "repo_id": "golang",
+   "verdict": "PASS",
+   "task_idx": 16
+  },
+  {
+   "repo_id": "gonka",
+   "verdict": "FAIL",
+   "task_idx": 17
+  },
+  {
+   "repo_id": "blackbox_exporter",
+   "verdict": "FAIL",
+   "task_idx": 18
+  },
+  {
+   "repo_id": "node_exporter",
+   "verdict": "FAIL",
+   "task_idx": 19
+  },
+  {
+   "repo_id": "python",
+   "verdict": "PASS",
+   "task_idx": 20
+  }
+ ],
+ "memory_support": {
+  "663e1a9e-3b4f-4743-9b1f-4420f503daa7": [
+   "awx-operator",
+   "hcp-terraform-operator"
+  ],
+  "97c8190f-7d9a-4a0e-b044-371a594fcc59": [
+   "osmosis",
+   "stargaze"
+  ],
+  "f937d7ae-75c7-4bac-8460-517b8f5960c5": [
+   "stargaze"
+  ],
+  "848a8482-5b24-453a-af7c-444fc3d811a3": [
+   "alertmanager",
+   "prometheus"
+  ]
+ },
+ "promoted": [
+  "663e1a9e-3b4f-4743-9b1f-4420f503daa7",
+  "848a8482-5b24-453a-af7c-444fc3d811a3",
+  "97c8190f-7d9a-4a0e-b044-371a594fcc59",
+  "a7b62efc-a511-4078-9984-717f58d8fec5",
+  "db514383-f872-4ec7-9007-a8c5fa27e414"
+ ]
+}

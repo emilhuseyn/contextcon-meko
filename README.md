@@ -79,6 +79,15 @@ The first measured set was seeds 1-3 (66.8% fewer tokens, F1 0.922 vs 0.914); se
 same model, prompts and decision code, nothing tuned in between. [docs/RESULTS.md](docs/RESULTS.md) shows both sets
 side by side.
 
+We tried to close the quality gap once, and it did not work. A post-hoc Meko v2, declared in the methodology before
+its 10 runs, always shows the Verifier the handbook's "NONE: common shapes" passage, rewords its search question and
+hides lessons that match below 0.5. It made the gap wider: Verifier class accuracy 85.3% (v1 88.9%, baseline 95.9%),
+21.8 corrections per run (v1 17.5), problem-site F1 unchanged at 0.921, tokens about the same (12,142 per task vs
+11,641). The new search question pulled in more SAME_ORIGIN guidance, and the floor hid the weak "no checksum: NONE"
+lessons that had fixed this error in v1. Measured cause, frontier chart and intervals:
+[docs/RESULTS.md](docs/RESULTS.md#post-hoc-variant-meko-v2). We did not tune a third variant on the same 21
+repositories; v1 stays the result.
+
 Did the shared memory matter? Every Scout and Verifier decision that used a team lesson from Meko was asked again
 without it (1,192 decisions over the 10 Meko runs, same prompt artifact otherwise). 203 answers changed: the lessons
 fixed 142 and broke 53, so 980 answers were right with the lessons and 891 without (`reports/meko-s*/ABLATION.md`).

@@ -1,0 +1,754 @@
+{
+ "summary": {
+  "run": "meko-v2-s8",
+  "replayed": 43,
+  "changed": 12,
+  "helped": 9,
+  "hurt": 3,
+  "neither": 0,
+  "right_with": 40,
+  "right_without": 34,
+  "lesson_tokens": 4483
+ },
+ "decisions": [
+  {
+   "decision_id": "gaia:scout:contrib/get_node.sh",
+   "agent": "scout",
+   "task_idx": 2,
+   "with": [
+    8
+   ],
+   "without": [
+    8
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a tarball from: a download site, class NONE. the tarball has no checksum, so class is NONE. Example: `curl --create-dirs -sSLo $(HELM).tar.gz https://get.helm.sh/helm-$(HELM_VERSION)-$${OS}-$${ARCH}.tar.gz ;\\`"
+   ],
+   "prompt_tokens_with": 1077,
+   "prompt_tokens_without": 983,
+   "message_id": "6c24d7422c60470414b7d74f1a9ac8a0"
+  },
+  {
+   "decision_id": "gaia:verify:contrib/get_node.sh:8",
+   "agent": "verifier",
+   "task_idx": 2,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a tarball from: a download site, class NONE. the tarball has no checksum, so class is NONE. Example: `curl --create-dirs -sSLo $(HELM).tar.gz https://get.helm.sh/helm-$(HELM_VERSION)-$${OS}-$${ARCH}.tar.gz ;\\`"
+   ],
+   "prompt_tokens_with": 1655,
+   "prompt_tokens_without": 1561,
+   "message_id": "508c963bea0cd18bd5b2cc32398ea948"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    34
+   ],
+   "without": [
+    34
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1201,
+   "prompt_tokens_without": 1108,
+   "message_id": "5a3081d1839bd1fb866f7034a118379b"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile.cosmovisor",
+   "agent": "scout",
+   "task_idx": 3,
+   "with": [
+    35
+   ],
+   "without": [
+    35
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1100,
+   "prompt_tokens_without": 1007,
+   "message_id": "234d520257b6fe4af509415c7d60f3cf"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile:34",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1359,
+   "prompt_tokens_without": 1266,
+   "message_id": "b150b8850d8e8d73b3b1cd76e0b02ff0"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile.cosmovisor:35",
+   "agent": "verifier",
+   "task_idx": 3,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1569,
+   "prompt_tokens_without": 1476,
+   "message_id": "513c524c1a123253fce52f78d4ce62a5"
+  },
+  {
+   "decision_id": "juno:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    36
+   ],
+   "without": [
+    36
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a binary from: a download site, class SAME_ORIGIN. The binary is fetched from a download site and verified using checksums from the same release. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1360,
+   "prompt_tokens_without": 1198,
+   "message_id": "d6b545c21c64dc84a415bd7de628a859"
+  },
+  {
+   "decision_id": "juno:scout:proto/Dockerfile",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a tarball from: a download site, class NONE. the tarball has no checksum, so class is NONE. Example: `curl --create-dirs -sSLo $(HELM).tar.gz https://get.helm.sh/helm-$(HELM_VERSION)-$${OS}-$${ARCH}.tar.gz ;\\`",
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1032,
+   "prompt_tokens_without": 879,
+   "message_id": "76bc4a29a4676f9cb5840904d707d65b"
+  },
+  {
+   "decision_id": "juno:scout:scripts/statesync.bash",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    14
+   ],
+   "without": [
+    14,
+    36
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a not-a-download-site: not a download site. The JSON data is not from a binary download site and is used for retrieving peer information. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1081,
+   "prompt_tokens_without": 986,
+   "message_id": "330d22ea3c990ac9e1e7b0434998eb04"
+  },
+  {
+   "decision_id": "juno:verify:Dockerfile:36",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "wget command downloading a binary from: a download site, class SAME_ORIGIN. The binary is fetched from a download site and verified using checksums from the same release. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$ARCH.a \\`",
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1518,
+   "prompt_tokens_without": 1356,
+   "message_id": "e7ba7b6ffb929354ec1295ff2a3156c2"
+  },
+  {
+   "decision_id": "juno:verify:scripts/statesync.bash:14",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a tarball from: a download site, class NONE. the tarball has no checksum, so class is NONE. Example: `curl --create-dirs -sSLo $(HELM).tar.gz https://get.helm.sh/helm-$(HELM_VERSION)-$${OS}-$${ARCH}.tar.gz ;\\`"
+   ],
+   "prompt_tokens_with": 1511,
+   "prompt_tokens_without": 1417,
+   "message_id": "73b692a5fb28844c56a165aa28fc4b8f"
+  },
+  {
+   "decision_id": "neutron:scout:Dockerfile.builder",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    33
+   ],
+   "without": [
+    33
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1213,
+   "prompt_tokens_without": 1120,
+   "message_id": "05a72ed1e87b517de86e0e07b8ba77a2"
+  },
+  {
+   "decision_id": "neutron:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 5,
+   "with": [
+    40
+   ],
+   "without": [
+    40,
+    69
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON data from a not-a-download-site: not a download site. The JSON data is not from a binary download site and is used for retrieving peer information. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1286,
+   "prompt_tokens_without": 1191,
+   "message_id": "cd3b216652886acf30e126bbcb0c3a3a"
+  },
+  {
+   "decision_id": "neutron:verify:Dockerfile.builder:33",
+   "agent": "verifier",
+   "task_idx": 5,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": false,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1319,
+   "prompt_tokens_without": 1226,
+   "message_id": "1dedb1e8c8dd280c5d4999c221ee8338"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    343,
+    382
+   ],
+   "without": [
+    343,
+    382
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1591,
+   "prompt_tokens_without": 1515,
+   "message_id": "5c0b9e238af9f6c0378c2dbba1fab983"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:343",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1649,
+   "prompt_tokens_without": 1573,
+   "message_id": "39dbacd570a0497b4655b22b72269441"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:382",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1666,
+   "prompt_tokens_without": 1590,
+   "message_id": "4b3068ed55b997ca863209cc1f198258"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1795,
+   "prompt_tokens_without": 1715,
+   "message_id": "53f17e1fcd4b6bc13717d239be1a5d5f"
+  },
+  {
+   "decision_id": "mysqld_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1799,
+   "prompt_tokens_without": 1719,
+   "message_id": "4f9511d6cfce5b440421cea88f59e319"
+  },
+  {
+   "decision_id": "stargaze:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    19,
+    20
+   ],
+   "without": [
+    19,
+    20
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget downloading a binary from: a download site, class SAME_ORIGIN. checksums.txt is fetched from the same release at build time. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$(uname -m).a \\`"
+   ],
+   "prompt_tokens_with": 1429,
+   "prompt_tokens_without": 1269,
+   "message_id": "5ffaa48193f1fe243a1f1dfae3aa5136"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/get-buf.sh",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    7
+   ],
+   "without": [
+    7
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command fetching JSON metadata from a version list URL: not a download site. The line fetches JSON data for version information, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading a binary from: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1015,
+   "prompt_tokens_without": 893,
+   "message_id": "2b5e76bd0fadbecd524bb911b10c84a6"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/proto-installer.sh",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    69,
+    81,
+    102
+   ],
+   "without": [
+    69,
+    81,
+    102
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1768,
+   "prompt_tokens_without": 1626,
+   "message_id": "5c5b754b4a9d45e517ac67a35bb25b14"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:19",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget downloading a binary from: a download site, class SAME_ORIGIN. checksums.txt is fetched from the same release at build time. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$(uname -m).a \\`"
+   ],
+   "prompt_tokens_with": 1891,
+   "prompt_tokens_without": 1731,
+   "message_id": "237b226b8181d683807cec941119bd8e"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:20",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. The binary is pinned via SHA256 sum check. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`",
+    "wget downloading a binary from: a download site, class SAME_ORIGIN. checksums.txt is fetched from the same release at build time. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$(uname -m).a \\`"
+   ],
+   "prompt_tokens_with": 1887,
+   "prompt_tokens_without": 1727,
+   "message_id": "124b44c78a10a4bb453770a064734d02"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/get-buf.sh:7",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command fetching JSON metadata from a version list URL: not a download site. The line fetches JSON data for version information, not a binary download. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl command downloading a binary from: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1534,
+   "prompt_tokens_without": 1412,
+   "message_id": "4f4a054f3d0f0c9368bad5302d1e670a"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:69",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1677,
+   "prompt_tokens_without": 1594,
+   "message_id": "143156bafbe3ec16c69412808921eb2b"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:81",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "wget downloading a binary from: a download site, class SAME_ORIGIN. checksums.txt is fetched from the same release at build time. Example: `wget https://github.com/CosmWasm/wasmvm/releases/download/$WASMVM_VERSION/libwasmvm_muslc.$(uname -m).a \\`"
+   ],
+   "prompt_tokens_with": 1697,
+   "prompt_tokens_without": 1488,
+   "message_id": "688a32df6d46ad9fd3ee2a617c663acf"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:102",
+   "agent": "verifier",
+   "task_idx": 10,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1637,
+   "prompt_tokens_without": 1557,
+   "message_id": "eb21fb5f57eb34f3fe1e416e0453660e"
+  },
+  {
+   "decision_id": "alertmanager:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1299,
+   "prompt_tokens_without": 1216,
+   "message_id": "a3216b16e35a80a3acc805aac8ba61d6"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1857,
+   "prompt_tokens_without": 1715,
+   "message_id": "aad4771d3e0847f21624b54fb2fb72ec"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1703,
+   "prompt_tokens_without": 1620,
+   "message_id": "cdb5aa1001eca2d40c8fcf2af6f63ac9"
+  },
+  {
+   "decision_id": "onepassword-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    315,
+    347
+   ],
+   "without": [
+    315,
+    347
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1602,
+   "prompt_tokens_without": 1526,
+   "message_id": "98e5e277f98922a8702352c3a734ab83"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:315",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1657,
+   "prompt_tokens_without": 1581,
+   "message_id": "2946d5fd0c4423da316cf5b7ea26b9f6"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:Makefile:347",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. the binary has no checksum, so class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1731,
+   "prompt_tokens_without": 1655,
+   "message_id": "853bf4f897af1e6d1bad896093982025"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    149
+   ],
+   "without": [
+    149
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 999,
+   "prompt_tokens_without": 916,
+   "message_id": "14c81f6024825215e64fed24acac98b3"
+  },
+  {
+   "decision_id": "node_exporter:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 17,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1578,
+   "prompt_tokens_without": 1495,
+   "message_id": "02d700e354f5d45beacb1417a62326bf"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`",
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1901,
+   "prompt_tokens_without": 1759,
+   "message_id": "a96d3dd86bcd827fa578e2412e52d312"
+  },
+  {
+   "decision_id": "node_exporter:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "curl command downloading an install script from: a download site, class NONE. script is executed directly, not a binary or tarball. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1704,
+   "prompt_tokens_without": 1621,
+   "message_id": "242d65ab1dbae99f3c6be998db804dba"
+  },
+  {
+   "decision_id": "blackbox_exporter:verify:Makefile.common:402",
+   "agent": "verifier",
+   "task_idx": 18,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a buf plugin binary from: a download site, class NONE. No checksum is used for the binary. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`"
+   ],
+   "prompt_tokens_with": 1797,
+   "prompt_tokens_without": 1717,
+   "message_id": "70ff0544537ca7830767751134baad88"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:142",
+   "agent": "verifier",
+   "task_idx": 19,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a tarball from: a download site, class NONE. the tarball has no checksum, so class is NONE. Example: `curl --create-dirs -sSLo $(HELM).tar.gz https://get.helm.sh/helm-$(HELM_VERSION)-$${OS}-$${ARCH}.tar.gz ;\\`"
+   ],
+   "prompt_tokens_with": 1649,
+   "prompt_tokens_without": 1555,
+   "message_id": "8c60f4d324b0b166597e70e0d7206566"
+  },
+  {
+   "decision_id": "kube-green:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 20,
+   "with": [
+    332,
+    348
+   ],
+   "without": [
+    332,
+    348
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. binary downloaded from a download site with no checksum. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1429,
+   "prompt_tokens_without": 1346,
+   "message_id": "8c7248393a0581fe52889d5592043286"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:332",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. binary downloaded from a download site with no checksum. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1654,
+   "prompt_tokens_without": 1571,
+   "message_id": "d4909afde742bf6930c59cca5d1be7f3"
+  },
+  {
+   "decision_id": "kube-green:verify:Makefile:348",
+   "agent": "verifier",
+   "task_idx": 20,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl command downloading a binary from: a download site, class NONE. binary downloaded from a download site with no checksum. Example: `curl -sSLo $(OPM) https://github.com/operator-framework/operator-registry/releases/download/v1.55.0/$(OS)-$(AR`"
+   ],
+   "prompt_tokens_with": 1543,
+   "prompt_tokens_without": 1460,
+   "message_id": "d2abb7eba6cd09ee59ffec5d1e926883"
+  }
+ ]
+}

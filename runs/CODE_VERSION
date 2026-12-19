@@ -1,2 +1,3 @@
 seeds 1-3 (runs/baseline-s1..s3, runs/meko-s1..s3): 10445694ee53ef9dfdcd1032580d8f3afa864955
 seeds 4-10 (runs/baseline-s4..s10, runs/meko-s4..s10): 8253be81a4ea9850a8d427830c5d5b80cd845770 (decision code unchanged; checkpoint also stores promoted lessons)
+meko-v2 seeds 1-10 (runs/meko-v2-s1..s10): fe9c43d0213cff28d7922c39fde5b2504eb638bb (v2 declared in f07dcfa before its runs; fe9c43d only adds the model-client retry)

@@ -111,12 +111,18 @@ def v2_slide(rows: list[dict]) -> str:
     B = [r for r in rows if r["mode"] == "baseline"]
     M = [r for r in rows if r["mode"] == "meko"]
     mean = lambda rs, k: st.mean(r[k] for r in rs)  # noqa: E731
-    return (f"""<h1>Post-hoc Meko v2: tokens against quality</h1><img src="frontier.png" style="max-height:600px">
-    <p class=dim>v2, declared before its {len(v2)} runs: the Verifier always sees the handbook's NONE shapes, lessons
-    below a 0.5 match are not shown. Problem-site F1: baseline {mean(B, 'problem_f1'):.3f}, v1
-    {mean(M, 'problem_f1'):.3f}, v2 {mean(v2, 'problem_f1'):.3f}; tokens per task {mean(B, 'tokens_per_task'):,.0f} /
-    {mean(M, 'tokens_per_task'):,.0f} / {mean(v2, 'tokens_per_task'):,.0f}. Designed after seeing v1's errors on
-    this corpus, so not a clean test; v1 stays the measured result.</p>""")
+    worse = mean(v2, "verifier_accuracy") < mean(M, "verifier_accuracy")
+    return (f"""<h1>We tried to close the quality gap: post-hoc Meko v2</h1>
+    <img src="frontier.png" style="max-height:520px">
+    <p>v2, declared before its {len(v2)} runs: the Verifier always sees the handbook's NONE shapes, a reworded search
+    question, lessons below a 0.5 match hidden. Verifier class accuracy: baseline
+    {mean(B, 'verifier_accuracy') * 100:.1f}%, v1 {mean(M, 'verifier_accuracy') * 100:.1f}%, v2
+    {mean(v2, 'verifier_accuracy') * 100:.1f}%. Corrections per run {mean(B, 'mistakes'):.1f} /
+    {mean(M, 'mistakes'):.1f} / {mean(v2, 'mistakes'):.1f}. Tokens per task {mean(B, 'tokens_per_task'):,.0f} /
+    {mean(M, 'tokens_per_task'):,.0f} / {mean(v2, 'tokens_per_task'):,.0f}.</p>
+    <p class=dim>{"It widened the gap: the new question pulled in more SAME_ORIGIN guidance and the floor hid the "
+    "weak lessons that had fixed this error in v1. " if worse else ""}Designed after seeing v1's errors on this
+    corpus, so not a clean test; v1 stays the measured result.</p>""")
 
 
 def main() -> None:

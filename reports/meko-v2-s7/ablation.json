@@ -1,0 +1,540 @@
+{
+ "summary": {
+  "run": "meko-v2-s7",
+  "replayed": 30,
+  "changed": 6,
+  "helped": 6,
+  "hurt": 0,
+  "neither": 0,
+  "right_with": 28,
+  "right_without": 22,
+  "lesson_tokens": 2964
+ },
+ "decisions": [
+  {
+   "decision_id": "awx-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 4,
+   "with": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "without": [
+    142,
+    158,
+    174,
+    206
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an operator-sdk binary with no checksum: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1962,
+   "prompt_tokens_without": 1880,
+   "message_id": "ae4b14bfaae767fbd62a56620659780f"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:158",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an operator-sdk binary with no checksum: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1635,
+   "prompt_tokens_without": 1553,
+   "message_id": "5a3cbd9334b3356c5219ae35d386b28a"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:174",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an operator-sdk binary with no checksum: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1707,
+   "prompt_tokens_without": 1625,
+   "message_id": "6143fb8bd270bf38c81406a007aa8db1"
+  },
+  {
+   "decision_id": "awx-operator:verify:Makefile:206",
+   "agent": "verifier",
+   "task_idx": 4,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading an operator-sdk binary with no checksum: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1667,
+   "prompt_tokens_without": 1585,
+   "message_id": "3e50749297591db62edc8ba383042971"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:scout:Makefile",
+   "agent": "scout",
+   "task_idx": 6,
+   "with": [
+    343,
+    382
+   ],
+   "without": [
+    343,
+    382
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an operator-sdk binary with no checksum: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1597,
+   "prompt_tokens_without": 1515,
+   "message_id": "d4149c2cf194dc5c5c1945e0e8c46b2c"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:343",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an operator-sdk binary with no checksum: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1655,
+   "prompt_tokens_without": 1573,
+   "message_id": "89be20f0d5dc0fd96544b0edb4260eaa"
+  },
+  {
+   "decision_id": "hcp-terraform-operator:verify:Makefile:382",
+   "agent": "verifier",
+   "task_idx": 6,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an operator-sdk binary with no checksum: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSLo $(OPERATOR_SDK)-$(OPERATOR_SDK_VERSION) https://github.com/operator-framework/operator-sdk/releases`"
+   ],
+   "prompt_tokens_with": 1672,
+   "prompt_tokens_without": 1590,
+   "message_id": "97b03aa87cda9f979a5291bccddff31e"
+  },
+  {
+   "decision_id": "redis:scout:7.2/debian/Dockerfile",
+   "agent": "scout",
+   "task_idx": 7,
+   "with": [
+    45,
+    79
+   ],
+   "without": [
+    44,
+    45,
+    79
+   ],
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "wget downloading a file from a GitHub release URL for signature verification: not a download site. the file is fetched from a download site but used for verification, not execution. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 3993,
+   "prompt_tokens_without": 3897,
+   "message_id": "248f8bcdae369a12cccaf4067851d2a6"
+  },
+  {
+   "decision_id": "redis:verify:7.2/debian/Dockerfile:45",
+   "agent": "verifier",
+   "task_idx": 7,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "wget downloading a file from a GitHub release URL for signature verification: not a download site. the file is fetched from a download site but used for verification, not execution. Example: `wget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch`"
+   ],
+   "prompt_tokens_with": 2742,
+   "prompt_tokens_without": 2646,
+   "message_id": "fae409371a79982eb86ee0be477ec20a"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    34
+   ],
+   "without": [
+    34
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. the binary is fetched from a download site and verified via a hardcoded hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1204,
+   "prompt_tokens_without": 1108,
+   "message_id": "e656a203f2a1a546f3c5bf02c36f8abf"
+  },
+  {
+   "decision_id": "osmosis:scout:Dockerfile.cosmovisor",
+   "agent": "scout",
+   "task_idx": 8,
+   "with": [
+    35
+   ],
+   "without": [
+    35
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. the binary is fetched from a download site and verified via a hardcoded hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1103,
+   "prompt_tokens_without": 1007,
+   "message_id": "b5cb91a3025fdd2aa871c458bfaf5f2d"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile:34",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. the binary is fetched from a download site and verified via a hardcoded hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1362,
+   "prompt_tokens_without": 1266,
+   "message_id": "adaad301622262af36ebff6b6df407c2"
+  },
+  {
+   "decision_id": "osmosis:verify:Dockerfile.cosmovisor:35",
+   "agent": "verifier",
+   "task_idx": 8,
+   "with": "SAME_ORIGIN",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. the binary is fetched from a download site and verified via a hardcoded hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1572,
+   "prompt_tokens_without": 1476,
+   "message_id": "9c2c35f5d3106b58450d1b79ec4d1a35"
+  },
+  {
+   "decision_id": "stargaze:scout:Dockerfile",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    19,
+    20
+   ],
+   "without": [
+    19,
+    20
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. the binary is fetched from a download site and verified via a hardcoded hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1260,
+   "prompt_tokens_without": 1164,
+   "message_id": "01a8de50bf52dec86362439775370872"
+  },
+  {
+   "decision_id": "stargaze:scout:scripts/proto-installer.sh",
+   "agent": "scout",
+   "task_idx": 9,
+   "with": [
+    69,
+    81,
+    102
+   ],
+   "without": [
+    69,
+    81,
+    102
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a buf plugin binary from: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1783,
+   "prompt_tokens_without": 1626,
+   "message_id": "a9865ee0239f0262e5299e8338a7a804"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:19",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. the binary is fetched from a download site and verified via a hardcoded hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1827,
+   "prompt_tokens_without": 1731,
+   "message_id": "4132eef81745fd8dcaa2479e2fb4d203"
+  },
+  {
+   "decision_id": "stargaze:verify:Dockerfile:20",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "PINNED",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "ADD command downloading a binary from: a download site, class PINNED. the binary is fetched from a download site and verified via a hardcoded hash. Example: `ADD https://github.com/CosmWasm/wasmvm/releases/download/${WASMVM_VERSION}/libwasmvm_muslc.x86_64.a /lib/libwa`"
+   ],
+   "prompt_tokens_with": 1823,
+   "prompt_tokens_without": 1727,
+   "message_id": "1812ec3b0434e358607d180af4c462db"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:69",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1689,
+   "prompt_tokens_without": 1594,
+   "message_id": "e8dbda2e7f51470265ae010b5fffc4f8"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:81",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a buf plugin binary from: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1645,
+   "prompt_tokens_without": 1488,
+   "message_id": "569485d13c16d1310383a5dbac27c0b6"
+  },
+  {
+   "decision_id": "stargaze:verify:scripts/proto-installer.sh:102",
+   "agent": "verifier",
+   "task_idx": 9,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a buf plugin binary from: a download site, class NONE. the binary has no checksum, so the class is NONE. Example: `curl -sSOL \"https://github.com/bufbuild/buf/releases/download/v${BUF_VERSION}/protoc-gen-buf-check-breaking-${`",
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1714,
+   "prompt_tokens_without": 1557,
+   "message_id": "3e687be98e0b7d68b3b9535863ac636e"
+  },
+  {
+   "decision_id": "argocd-operator:scout:build/util/Dockerfile",
+   "agent": "scout",
+   "task_idx": 10,
+   "with": [
+    31,
+    37,
+    41
+   ],
+   "without": [
+    31,
+    37,
+    41
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1482,
+   "prompt_tokens_without": 1387,
+   "message_id": "3537a192ee82e5a1b0f31e7a8b3bf614"
+  },
+  {
+   "decision_id": "alertmanager:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 11,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1311,
+   "prompt_tokens_without": 1216,
+   "message_id": "deb63b8e418e476622d60d00fbec7214"
+  },
+  {
+   "decision_id": "alertmanager:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 11,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1715,
+   "prompt_tokens_without": 1620,
+   "message_id": "5646b782af9c540abeffc719b003c095"
+  },
+  {
+   "decision_id": "prometheus:scout:Makefile.common",
+   "agent": "scout",
+   "task_idx": 12,
+   "with": [
+    402,
+    415
+   ],
+   "without": [
+    402,
+    415
+   ],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1311,
+   "prompt_tokens_without": 1216,
+   "message_id": "7c12edafdb5f97b414ca53c5520e09ce"
+  },
+  {
+   "decision_id": "prometheus:verify:Makefile.common:415",
+   "agent": "verifier",
+   "task_idx": 12,
+   "with": "NONE",
+   "without": "SAME_ORIGIN",
+   "right_with": true,
+   "right_without": false,
+   "lessons": [
+    "a curl command downloading an install.sh script from a GitHub raw URL, piped to sh: a download site, class NONE. the script is executed directly from a download site, class NONE. Example: `curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/$(GOLANGCI_LINT_VERSION)/install.sh \\`"
+   ],
+   "prompt_tokens_with": 1715,
+   "prompt_tokens_without": 1620,
+   "message_id": "04294767fd0ffa1ba9a1da4c68dfb8ec"
+  },
+  {
+   "decision_id": "neutron:scout:contrib/statesync.bash",
+   "agent": "scout",
+   "task_idx": 13,
+   "with": [
+    40,
+    69
+   ],
+   "without": [
+    40,
+    69
+   ],
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl fetching JSON data for peer seeds from a chain registry: not a download site. the data is fetched from a chain registry, not a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1282,
+   "prompt_tokens_without": 1191,
+   "message_id": "d0d2bd3a2388545f1f35f4a20228c55f"
+  },
+  {
+   "decision_id": "neutron:verify:contrib/statesync.bash:69",
+   "agent": "verifier",
+   "task_idx": 13,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": false,
+   "right_without": false,
+   "lessons": [
+    "curl fetching JSON data for peer seeds from a chain registry: not a download site. the data is fetched from a chain registry, not a download site. Example: `export OSMOSISD_P2P_SEEDS=$(curl -s https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/cha`"
+   ],
+   "prompt_tokens_with": 1323,
+   "prompt_tokens_without": 1232,
+   "message_id": "e8134641cc0778755202cd326a6bb1bd"
+  },
+  {
+   "decision_id": "juno:scout:proto/Dockerfile",
+   "agent": "scout",
+   "task_idx": 14,
+   "with": [],
+   "without": [],
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version list URL: not a download site. the line fetches JSON metadata, not a downloadable binary. Example: `curl -s -f \"${version_url}\" \\`",
+    "curl downloading a tarball and piping it into tar without checksum: a download site, class NONE. the tarball is fetched from a download site and used directly, class NONE. Example: `curl -sSLo - https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/v5.6.0/kustomize_v5.6.0_`"
+   ],
+   "prompt_tokens_with": 1020,
+   "prompt_tokens_without": 879,
+   "message_id": "b8b90e595e013c85503ae9ff140ea2e7"
+  },
+  {
+   "decision_id": "onepassword-operator:verify:.devcontainer/post-install.sh:8",
+   "agent": "verifier",
+   "task_idx": 15,
+   "with": "NONE",
+   "without": "NONE",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl downloading a tarball and piping it into tar without checksum: a download site, class NONE. the tarball is fetched from a download site and used directly, class NONE. Example: `curl -sSLo - https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/v5.6.0/kustomize_v5.6.0_`"
+   ],
+   "prompt_tokens_with": 1546,
+   "prompt_tokens_without": 1447,
+   "message_id": "739d56aec26140c91b1976d501ed4d3c"
+  },
+  {
+   "decision_id": "gonka:verify:decentralized-api/Makefile:153",
+   "agent": "verifier",
+   "task_idx": 17,
+   "with": "PINNED",
+   "without": "PINNED",
+   "right_with": true,
+   "right_without": true,
+   "lessons": [
+    "curl fetching JSON metadata from a version list URL: not a download site. the line fetches JSON metadata, not a downloadable binary. Example: `curl -s -f \"${version_url}\" \\`"
+   ],
+   "prompt_tokens_with": 1807,
+   "prompt_tokens_without": 1744,
+   "message_id": "c07fae4996ebf0864c0be6397d40beb0"
+  }
+ ]
+}

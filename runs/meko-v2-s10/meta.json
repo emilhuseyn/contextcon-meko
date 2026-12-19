@@ -1,0 +1,78 @@
+{
+  "run_id": "meko-v2-s10",
+  "mode": "meko-v2",
+  "seed": 10,
+  "order": [
+    "onepassword-operator",
+    "awx-operator",
+    "juno",
+    "osmosis",
+    "vault-config-operator",
+    "alertmanager",
+    "neutron",
+    "blackbox_exporter",
+    "mysqld_exporter",
+    "golang",
+    "python",
+    "node_exporter",
+    "postgres",
+    "hcp-terraform-operator",
+    "kube-green",
+    "redis",
+    "prometheus",
+    "argocd-operator",
+    "gaia",
+    "gonka",
+    "stargaze"
+  ],
+  "model": "qwen/qwen3-4b",
+  "price_in_per_m": 3.0,
+  "price_out_per_m": 15.0,
+  "started": "2026-12-20T02:16:20",
+  "setup": {
+    "datapack_id": "aa99ff12-eb11-4bc3-8beb-1a39ddcadc24",
+    "orchestrator_conversation": "a79aa199326556fdc063cee3cdb28748",
+    "handbook": [
+      {
+        "file": "01-policy.md",
+        "state": "completed"
+      },
+      {
+        "file": "02-pinned-idioms.md",
+        "state": "completed"
+      },
+      {
+        "file": "03-weak-checks.md",
+        "state": "completed"
+      },
+      {
+        "file": "04-not-downloads.md",
+        "state": "completed"
+      },
+      {
+        "file": "05-fix-templates.md",
+        "state": "completed"
+      }
+    ],
+    "setup_ms": 10641
+  },
+  "versions": {
+    "python": "3.13.7",
+    "meko": "meko 1.20261215.0 (commit 073f3bb)",
+    "model": {
+      "id": "qwen/qwen3-4b",
+      "object": "model",
+      "type": "llm",
+      "publisher": "qwen",
+      "arch": "qwen3",
+      "compatibility_type": "gguf",
+      "quantization": "Q4_K_M",
+      "state": "loaded",
+      "max_context_length": 32768,
+      "loaded_context_length": 24832,
+      "capabilities": [
+        "tool_use"
+      ]
+    }
+  }
+}

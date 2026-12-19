@@ -91,7 +91,7 @@ def main(run_id: str) -> None:
     red = (1 - tot["meko"] / tot["baseline"]) * 100
     mean = lambda m, k: st.mean(r[k] for r in agg[m])  # noqa: E731
     shutil.copy(ROOT / "docs" / "tokens-by-scale.png", SITE / "tokens-by-scale.png")
-    for f in ("PinDesk-slides.pdf",):
+    for f in ("PinDesk-slides.pdf", "frontier.png"):
         if (ROOT / "docs" / f).exists():
             shutil.copy(ROOT / "docs" / f, SITE / f)
     results_md = (ROOT / "docs" / "RESULTS.md").read_text(encoding="utf-8")
@@ -124,7 +124,7 @@ def main(run_id: str) -> None:
     memory, conversations with decision traces, artifacts. A YugabyteDB ledger holds every decision.</p>
     <div class=cards>{cards}</div>
     <h2>Look at the output</h2><ul>
-    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, {len(agg['meko'])} runs each, every run covers all 21 repositories): the factor by scale, Meko's own counter, paired 95% intervals and where quality dropped</li>
+    <li><a href="results.html">Results table and methodology numbers</a> (baseline vs Meko, {len(agg['meko'])} runs each, every run covers all 21 repositories): the factor by scale, Meko's own counter, paired 95% intervals and where quality dropped, and a post-hoc Meko v2 that tried to close the quality gap and widened it</li>
     <li><a href="audit.html">Audit report for run {e(run_id)}</a>, built from Meko trace data and the YugabyteDB
     ledger</li>
     <li><a href="memory.html">Shared memory across all runs</a>: how lessons are written, shared, promoted to
@@ -138,6 +138,7 @@ def main(run_id: str) -> None:
     <li>Source, setup and architecture: <a href="https://github.com/emilhuseyn/contextcon-meko">
     github.com/emilhuseyn/contextcon-meko</a></li></ul>
     <h2>Tokens by scale</h2><img src="tokens-by-scale.png" alt="Cumulative tokens by repositories audited">
+    {'<h2>Tokens against quality</h2><img src="frontier.png" alt="Tokens per task against F1 and decision accuracy, one dot per run">' if (ROOT / "docs" / "frontier.png").exists() else ''}
     <p>Everything here was generated from the measured runs in the repository's <code>runs/</code> folder.</p>"""
     (SITE / "index.html").write_text(page("PinDesk", body), encoding="utf-8")
     print("wrote", SITE, len(explains), "explain pages")

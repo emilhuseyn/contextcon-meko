@@ -92,6 +92,53 @@ Final class of every download site the Scout found, against the maintainer's lab
 - NONE called SAME_ORIGIN: baseline 0, Meko 49. Both classes are problem sites, so this lowers Verifier class accuracy and adds maintainer corrections but not problem-site F1. Meko makes 50 more wrong classes than the baseline in all; this confusion is 49 of them.
 - Repository verdicts: 17 of 21 repositories are FAIL by the labels, so always answering FAIL would score 81%. Wrong verdicts over all runs: baseline 7 (postgres: PASS said FAIL), Meko 0 (none). Every wrong verdict is on postgres.
 
+## Post-hoc variant: Meko v2
+
+Declared in `docs/METHODOLOGY.md` before its runs and designed after seeing v1's errors on this same corpus, so it is not a clean test. 10 runs (seeds 1, 2, 3, 4, 5, 6, 7, 8, 9, 10), compared with the same baseline runs. v1 stays the measured result.
+
+| | Baseline (no Meko) | Meko v1 (measured) | Meko v2 (post-hoc) |
+|---|---|---|---|
+| Tokens per task | 34,597 ± 985 | 11,641 ± 225 | 12,142 ± 191 |
+| Latency per task, s | 12.8 ± 0.9 | 17.8 ± 1.2 | 17.9 ± 0.8 |
+| Problem-site F1 | 0.936 ± 0.018 | 0.921 ± 0.016 | 0.921 ± 0.011 |
+| Decision accuracy | 0.913 ± 0.018 | 0.866 ± 0.025 | 0.834 ± 0.016 |
+| Verifier class accuracy | 0.959 ± 0.026 | 0.889 ± 0.038 | 0.853 ± 0.020 |
+| Repository verdict accuracy | 0.967 ± 0.023 | 1.000 ± 0.000 | 0.986 ± 0.023 |
+| Maintainer corrections per run | 11.4 ± 2.4 | 17.5 ± 3.2 | 21.8 ± 2.1 |
+| Fewer tokens than the baseline (mean tokens per task) | | 66.4% (2.97x) | 64.9% (2.85x) |
+
+Paired by seed, 95% intervals:
+
+| Measure | v2 minus baseline | v2 minus v1 |
+|---|---|---|
+| Problem-site F1 | -0.014 (-0.029 to +0.000) | +0.000 (-0.013 to +0.013) |
+| Decision accuracy, points | -7.9 (-9.8 to -6.1) | -3.3 (-5.2 to -1.3) |
+| Verifier class accuracy, points | -10.6 (-13.0 to -8.2) | -3.5 (-6.3 to -0.8) |
+| Maintainer corrections per run | +10.4 (+7.9 to +12.9) | +4.3 (+1.7 to +6.9) |
+| Tokens per task | -22,455 (-23,159 to -21,750) | +501 (+327 to +675) |
+
+v2 Verifier, summed over its runs: NONE called SAME_ORIGIN 87 times (v1: 49), unsafe downloads called PINNED 4 (v1: 5), wrong repository verdicts 3.
+
+![Tokens against quality](frontier.png)
+
+### Why v2 did worse
+
+v2 was meant to fix v1's main error (unchecked downloads called SAME_ORIGIN) and made it more common. What its Verifier was shown, against v1 on the same seeds:
+
+| Verifier prompts that carried | v1 | v2 |
+|---|---|---|
+| A SAME_ORIGIN passage of the handbook | 100% | 93% |
+| "How to tell SAME_ORIGIN from PINNED quickly" | 0% | 64% |
+| "NONE: common shapes" | 0% | 100% |
+| "grep of a literal hash" (a PINNED idiom) | 59% | 5% |
+| At least one team lesson | 95% | 29% |
+
+Both changes contributed, and they were made together, so their shares cannot be separated exactly:
+
+- The handbook passages. The rewritten search question names all three classes; it brings in "How to tell SAME_ORIGIN from PINNED quickly" and pushes out the PINNED idioms. The model then gives reasons like "the hash is fetched from the same release" for lines that fetch no hash. Lines labelled NONE that v2 called SAME_ORIGIN in most runs: vault-config-operator Makefile:747 (10 of 10; v1's own prompt with its lessons removed answers NONE in 10 of 10 replays), gonka inference-chain/Makefile:261 (10 of 10; v1's own prompt with its lessons removed answers NONE in 0 of 10 replays), gonka inference-chain/Makefile:278 (10 of 10; v1's own prompt with its lessons removed answers NONE in 10 of 10 replays), gaia contrib/devtools/Makefile:106 (10 of 10; v1's own prompt with its lessons removed answers NONE in 5 of 9 replays).
+- The 0.5 floor on lessons. It hid most of them (the last row above). On lines labelled NONE, v2's Verifier answered SAME_ORIGIN in 80 of 383 decisions without a lesson (21%) and 7 of 173 with one (4%; not a controlled comparison, since lessons exist only for some lines). The lessons v2 kept were more precise in the replay (fixed 93, broke 13 of 442; v1: fixed 142, broke 53 of 1192), but there were far fewer of them.
+- A further variant tuned on the same 21 repositories would be a third look at the same data. We stop here and keep v1 as the result.
+
 ## By seed set
 
 The first three seeds were the whole measured set at first; they stay here so the numbers can be compared.

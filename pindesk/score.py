@@ -351,8 +351,100 @@ def v2_section(agg: dict, labs: dict, out_dir: Path) -> list[str]:
                   f"{sum(r['confusion'].get('NONE>PINNED', 0) + r['confusion'].get('SAME_ORIGIN>PINNED', 0) for r in agg['meko'])}"
                   f"), wrong repository verdicts {sum(len(r['verdict_errors']) for r in v2)}.", "",
               "![Tokens against quality](frontier.png)"]
+    lines += _v2_why(dirs, labs)
     frontier(G, out_dir / "frontier.png")
     return lines
+
+
+def _verifier_context(run_dirs: list[Path]) -> dict:
+    n, sec, lesson = 0, defaultdict(int), 0
+    for d in run_dirs:
+        for c in (json.loads(x) for x in (d / "calls.jsonl").read_text(encoding="utf-8").splitlines() if x):
+            if c["agent"] != "verifier":
+                continue
+            n += 1
+            ss = {s.split(" > ", 1)[-1] for s in c["refs"].get("kb_sections", [])}
+            for s in ss:
+                sec[s] += 1
+            sec["any SAME_ORIGIN passage"] += any("SAME_ORIGIN" in s for s in ss)
+            lesson += bool(c["refs"].get("memories"))
+    return {"n": n, "sec": sec, "lesson": lesson}
+
+
+def _ablation_totals(names: list[str]) -> tuple[int, int, int]:
+    sm = [json.loads(p.read_text(encoding="utf-8"))["summary"] for n in names
+          if (p := ROOT / "reports" / n / "ablation.json").exists()]
+    return sum(x["replayed"] for x in sm), sum(x["helped"] for x in sm), sum(x["hurt"] for x in sm)
+
+
+def _v2_why(v2_dirs: list[Path], labs: dict) -> list[str]:
+    v1_dirs = [RUNS / f"meko-s{d.name.rsplit('-s', 1)[1]}" for d in v2_dirs]
+    v1_dirs = [d for d in v1_dirs if (d / "calls.jsonl").exists()]
+    a, b = _verifier_context(v1_dirs), _verifier_context(v2_dirs)
+    pct = lambda x, k: f"{x['sec'].get(k, 0) / x['n'] * 100:.0f}%" if x["n"] else "-"  # noqa: E731
+    always = defaultdict(int)
+    for d in v2_dirs:
+        for t in (json.loads(x) for x in (d / "tasks.jsonl").read_text(encoding="utf-8").splitlines() if x):
+            for key, cls in t.get("verifier", {}).items():
+                lab = labs.get(f"{t['repo_id']}|{key}")
+                if lab and lab["download"] and lab["verify"] == "NONE" and cls == "SAME_ORIGIN":
+                    always[f"{t['repo_id']} {key.replace('|', ':')}"] += 1
+    worst = sorted(always.items(), key=lambda kv: -kv[1])[:4]
+    r1, h1, b1 = _ablation_totals([d.name for d in v1_dirs])
+    r2, h2, b2 = _ablation_totals([d.name for d in v2_dirs])
+    by_lesson = defaultdict(lambda: [0, 0])
+    for d in v2_dirs:
+        for c in (json.loads(x) for x in (d / "calls.jsonl").read_text(encoding="utf-8").splitlines() if x):
+            if c["agent"] != "verifier":
+                continue
+            rid, _, path, line = c["decision_id"].split(":", 3)
+            lab = labs.get(f"{rid}|{path}|{line}")
+            if lab and lab["download"] and lab["verify"] == "NONE":
+                k = bool(c["refs"].get("memories"))
+                by_lesson[k][0] += 1
+                by_lesson[k][1] += c["output"].get("class") == "SAME_ORIGIN"
+    replay = defaultdict(lambda: [0, 0])
+    for d in v1_dirs:
+        p = ROOT / "reports" / d.name / "ablation.json"
+        if not p.exists():
+            continue
+        for x in json.loads(p.read_text(encoding="utf-8"))["decisions"]:
+            if x["agent"] != "verifier":
+                continue
+            rid, _, path, line = x["decision_id"].split(":", 3)
+            k = f"{rid} {path}:{line}"
+            if k in dict(worst):
+                replay[k][0] += 1
+                replay[k][1] += x["without"] == "NONE"
+    rows = [("A SAME_ORIGIN passage of the handbook", "any SAME_ORIGIN passage"),
+            ("\"How to tell SAME_ORIGIN from PINNED quickly\"", "How to tell SAME_ORIGIN from PINNED quickly"),
+            ("\"NONE: common shapes\"", "NONE: common shapes"),
+            ("\"grep of a literal hash\" (a PINNED idiom)", "grep of a literal hash")]
+    out = ["", "### Why v2 did worse", "",
+           "v2 was meant to fix v1's main error (unchecked downloads called SAME_ORIGIN) and made it more common. "
+           "What its Verifier was shown, against v1 on the same seeds:", "",
+           "| Verifier prompts that carried | v1 | v2 |", "|---|---|---|"]
+    out += [f"| {label} | {pct(a, k)} | {pct(b, k)} |" for label, k in rows]
+    out.append(f"| At least one team lesson | {a['lesson'] / a['n'] * 100:.0f}% | {b['lesson'] / b['n'] * 100:.0f}% |")
+    no, yes = by_lesson[False], by_lesson[True]
+    out += ["",
+            "Both changes contributed, and they were made together, so their shares cannot be separated exactly:", "",
+            "- The handbook passages. The rewritten search question names all three classes; it brings in \"How to "
+            "tell SAME_ORIGIN from PINNED quickly\" and pushes out the PINNED idioms. The model then gives reasons "
+            "like \"the hash is fetched from the same release\" for lines that fetch no hash. Lines labelled NONE "
+            "that v2 called SAME_ORIGIN in most runs: " + ", ".join(
+                f"{k} ({v} of {len(v2_dirs)}"
+                + (f"; v1's own prompt with its lessons removed answers NONE in {replay[k][1]} of {replay[k][0]} "
+                   f"replays" if replay[k][0] else "") + ")" for k, v in worst) + ".",
+            f"- The 0.5 floor on lessons. It hid most of them (the last row above). On lines labelled NONE, v2's "
+            f"Verifier answered SAME_ORIGIN in {no[1]} of {no[0]} decisions without a lesson "
+            f"({no[1] / no[0] * 100:.0f}%) and {yes[1]} of {yes[0]} with one ({yes[1] / yes[0] * 100:.0f}%; not a "
+            f"controlled comparison, since lessons exist only for some lines). The "
+            f"lessons v2 kept were more precise in the replay (fixed {h2}, broke {b2} of {r2}; v1: fixed {h1}, broke "
+            f"{b1} of {r1}), but there were far fewer of them.",
+            "- A further variant tuned on the same 21 repositories would be a third look at the same data. We stop "
+            "here and keep v1 as the result."]
+    return out
 
 
 def frontier(G: dict, path: Path) -> None:

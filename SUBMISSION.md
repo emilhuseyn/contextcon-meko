@@ -54,7 +54,9 @@ and code: Meko cut tokens 2.97x, by 66.4% (7,265,364 to 2,444,700; 34,597 to 11,
 "up to 15x"; the factor rises from 2.82x on a run's first repository to 3.17x on its 21st. Quality is not
 equal and the write-up says so: paired by seed, problem-site F1 is 0.014 lower with Meko (95% CI 0.005-0.024)
 and Verifier class accuracy 7.1 points lower, mostly from one confusion (NONE called SAME_ORIGIN); Meko
-called fewer unsafe downloads PINNED (5 against 12) and got every repository verdict right. Replaying every decision that used a lesson without it
+called fewer unsafe downloads PINNED (5 against 12) and got every repository verdict right. A post-hoc v2,
+declared before its 10 runs, tried to close the gap and widened it (Verifier 85.3% vs v1's 88.9%); the measured
+cause is in the results, and v1 stays the result. Replaying every decision that used a lesson without it
 (1,192 decisions over the 10 Meko runs): the lessons fixed 142 answers and broke 53. Every one of 155
 decisions in the audited run has a Meko trace; the audit report, plain-language explain pages, replay and
 resume are built from that trace data.
