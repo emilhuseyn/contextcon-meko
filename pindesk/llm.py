@@ -7,7 +7,9 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
@@ -41,11 +43,22 @@ class LLMError(RuntimeError):
     pass
 
 
-def _post(payload: dict, timeout: int = 600) -> dict:
+def _post(payload: dict, timeout: int = 600, tries: int = 4) -> dict:
+    """POST to the model server. An HTTP error is retried after a pause (the server can drop a request while
+    the GPU changes power state); the server's own error text is kept for the log."""
     req = urllib.request.Request(f"{BASE_URL}/chat/completions", data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            body = e.read().decode("utf-8", "replace")[:500] if isinstance(e, urllib.error.HTTPError) else ""
+            print(f"model server error (try {attempt + 1}/{tries}): {e} {body}", file=sys.stderr, flush=True)
+            if attempt == tries - 1:
+                raise LLMError(f"model server: {e} {body}") from e
+            time.sleep(15 * (attempt + 1))
+    raise RuntimeError("unreachable")
 
 
 def _parse(text: str) -> dict:

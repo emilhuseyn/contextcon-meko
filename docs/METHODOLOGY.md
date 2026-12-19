@@ -121,6 +121,12 @@ runs on two repositories (alertmanager, juno) checked the code path; the first s
 retrieve the passage, so change 2 was added. Nothing was changed after that. v2 then runs once on seeds 1-10
 against the same baseline runs (the baseline code path is unchanged), followed by the same lesson ablation.
 
+One restart, not a method change: the first attempt at v2 seed 1 stopped at repository 11 of 21 when the model
+server answered one request with HTTP 400 (the laptop had just moved between battery and mains). That attempt and
+its Meko datapack were deleted, the model client was changed to retry a failed request after a pause and log the
+server's error text (`pindesk/llm.py`; prompts, settings and scoring unchanged), and seed 1 was run again from
+the start.
+
 ## Reproduce
 
 ```
