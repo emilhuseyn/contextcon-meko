@@ -368,8 +368,11 @@ def s_v2(mv: Movie, D: dict) -> None:
         print("no v2 results yet")
         return
     v2 = json.loads(p.read_text(encoding="utf-8"))
-    img, d = base(f"Post-hoc Meko v2 ({len(v2)} runs), declared before its runs: the Verifier always sees the handbook's "
-                  "NONE shapes, weak lessons are not shown. Designed after seeing v1's errors, so not a clean test.",
+    v1 = [r for r in D["rows"] if r["mode"] == "meko"]
+    a2, a1 = (st.mean(r["verifier_accuracy"] for r in rs) * 100 for rs in (v2, v1))
+    img, d = base(f"We tried to close the gap: a post-hoc Meko v2 ({len(v2)} runs, declared before them) always shows the "
+                  f"Verifier the handbook's NONE shapes and hides weak lessons. It {'widened' if a2 < a1 else 'changed'} "
+                  f"the gap (Verifier {a2:.1f}% vs v1's {a1:.1f}%). v1 stays the result.",
                   "Tokens against quality")
     fit_shot(img, ROOT / "docs" / "frontier.png", (80, 100, 1840, 880))
     mv.add(img, 12)
