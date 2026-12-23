@@ -13,7 +13,8 @@ What the rules ask for: a video under 5 minutes, given as a URL; a presentation,
 a public or open-source repository with setup and run instructions; documentation (optional). The entrant must be
 18 or older; teams are 1-4 people. The pages set no licence or AI-use rule. The repository is Apache-2.0, like Meko.
 
-Only VIDEO_URL is still to be filled in below. The repository is public and the demo site is live (23 Dec).
+Every field is filled in below. The repository is public and the demo site is live (23 Dec). The form fields
+below follow the live HackerEarth form as it was on 23 Dec.
 
 ## Theme (select one)
 
@@ -31,7 +32,7 @@ tokens over 210 audits, measured against a baseline.
 
 ## 1. Video URL (under 5 minutes)
 
-VIDEO_URL
+https://youtu.be/WXHnfik6bYs
 
 File to upload: `video/pindesk-demo.mp4`. It runs 3:57 at 1920x1080 and 30 fps, with captions and no voice. Rebuild
 it with `py video/render_demo.py video/frames video/pindesk-demo.mp4`.
@@ -51,7 +52,26 @@ Actions tab after any change to `site/`).
 
 https://github.com/emilhuseyn/contextcon-meko
 
-## 5. Documentation (optional)
+## 5. Source Code (file upload, required by the form)
+
+A zip of the repository at the submitted commit, made with
+`git archive --format=zip --prefix=contextcon-meko/ -o contextcon-meko-src.zip HEAD` (about 3.4 MB). It holds
+exactly what the public repository holds.
+
+## 6. Instructions to Run (form field)
+
+Setup: Python 3.11+ (`py -m pip install -r requirements.txt`), a local Meko (`meko start`), a model behind an
+OpenAI-compatible API (the runs used LM Studio with qwen/qwen3-4b), and YugabyteDB in Docker for the ledger. The
+README's Setup section has the exact commands and environment variables.
+
+Run one audit without and with Meko: `py -m pindesk run --mode baseline --seed 1` and
+`py -m pindesk run --mode meko --seed 1`. The measured set is `bash tools/run_all.sh 1 2 3 4 5 6 7 8 9 10`. Score
+every run with `py -m pindesk score` (writes docs/RESULTS.md), load the ledger with `py -m pindesk ledger`, and
+inspect a run with `py -m pindesk audit meko-s1`, `py -m pindesk explain meko-s1 <decision>` and
+`py -m pindesk replay meko-s1 <decision> --without-memory`. All 30 measured runs (10 baseline, 10 Meko, 10 Meko v2) are committed under runs/, so
+scoring and the reports work without rerunning the models.
+
+## 7. Documentation (optional)
 
 If the field takes a link, use https://github.com/emilhuseyn/contextcon-meko#readme
 
@@ -131,7 +151,7 @@ Every chapter is at least 10 seconds long, as YouTube requires.
 
 1. Done 23 Dec: the repository is public.
 2. Done 23 Dec: GitHub Pages from the "pages" workflow; the demo site opens.
-3. Upload `video/pindesk-demo.mp4` to YouTube with the text above, and put its link in VIDEO_URL.
+3. `video/pindesk-demo.mp4` uploaded to YouTube as https://youtu.be/WXHnfik6bYs, visibility Public.
 4. Open every link above in a signed-out window.
-5. On HackerEarth: Submit Now, select Challenge 8, paste the fields, attach `docs/PinDesk-slides.pdf`, then
-   Publish Now, before 17 Jan, 21:30 Baku.
+5. On HackerEarth: My Dashboard, New Submission, select Challenge 8, paste the fields, upload
+   `docs/PinDesk-slides.pdf` and the source zip, then Submit, before 17 Jan, 21:30 Baku.
