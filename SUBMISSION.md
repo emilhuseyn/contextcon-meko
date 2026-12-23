@@ -13,7 +13,7 @@ What the rules ask for: a video under 5 minutes, given as a URL; a presentation,
 a public or open-source repository with setup and run instructions; documentation (optional). The entrant must be
 18 or older; teams are 1-4 people. The pages set no licence or AI-use rule. The repository is Apache-2.0, like Meko.
 
-Only VIDEO_URL is still to be filled in below. The demo URL works once GitHub Pages is on.
+Only VIDEO_URL is still to be filled in below. The repository is public and the demo site is live (23 Dec).
 
 ## Theme (select one)
 
@@ -44,8 +44,8 @@ it with `py video/render_demo.py video/frames video/pindesk-demo.mp4`.
 
 https://emilhuseyn.github.io/contextcon-meko/
 
-This is the static site in `site/`, deployed by `.github/workflows/pages.yml`. It is live only after the repository
-is public and the workflow has run.
+This is the static site in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml` (run it again from the
+Actions tab after any change to `site/`).
 
 ## 4. Repository URL
 
@@ -129,9 +129,8 @@ Every chapter is at least 10 seconds long, as YouTube requires.
 
 ## Before publishing
 
-1. Make the repository public.
-2. Turn on GitHub Pages: Settings, Pages, Source "GitHub Actions". Then run the "pages" workflow from the Actions
-   tab and check that https://emilhuseyn.github.io/contextcon-meko/ opens.
+1. Done 23 Dec: the repository is public.
+2. Done 23 Dec: GitHub Pages from the "pages" workflow; the demo site opens.
 3. Upload `video/pindesk-demo.mp4` to YouTube with the text above, and put its link in VIDEO_URL.
 4. Open every link above in a signed-out window.
 5. On HackerEarth: Submit Now, select Challenge 8, paste the fields, attach `docs/PinDesk-slides.pdf`, then
